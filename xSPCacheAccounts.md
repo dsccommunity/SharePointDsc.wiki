@@ -1,9 +1,9 @@
 **Parameters**
 
- - WebAppUrl
- - SuperUserAlias
- - SuperReaderAlias
- - InstallAccount
+ - WebAppUrl (key, string)
+ - SuperUserAlias (required, string)
+ - SuperReaderAlias (required, string)
+ - InstallAccount (required, PSCredential)
 
 **Description**
 
