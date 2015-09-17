@@ -16,3 +16,17 @@ This module depends on the prerequisites already being installed, which can be d
         BinaryDir  = "C:\SPInstall"
         ProductKey = $ProductKey
     }
+
+**Installing SharePoint Foundation 2013**
+
+Currently SharePoint Foundation is not supported by xSPInstall (see [Issue #81](https://github.com/PowerShell/xSharePoint/issues/81) for the details). A workaround for this is to use the package resource as demonstrated below.
+
+    Package InstallSharePointFoundation
+    {
+        Ensure             = "Present"
+        Name               = "Microsoft SharePoint Foundation 2013 Core"
+        Path               = "E:\SharePoint2013\Setup.exe"
+        Arguments          = "/config E:\SharePoint2013\files\setupfarmsilent\config.xml"
+        ProductID          = "90150000-1014-0000-1000-0000000FF1CE"
+        ReturnCode         = 0
+    }
