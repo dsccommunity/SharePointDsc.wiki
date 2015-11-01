@@ -24,7 +24,7 @@ As the xSharePoint module is still in pre-release phase, testing has been limite
 
 The xSharePoint module includes the following DSC resources
 
- - [xBCSServiceApp](xBCSServiceApp)
+ - [xSPBCSServiceApp](xSPBCSServiceApp)
  - [xSPCacheAccounts](xSPCacheAccounts)
  - [xSPClearRemoteSessions](xSPClearRemoteSessions)
  - [xSPCreateFarm](xSPCreateFarm)
