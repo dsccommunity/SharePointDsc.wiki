@@ -1,10 +1,10 @@
-**Parameters:**
+﻿**Parameters**
 
  - Name (Key, string)
- - ApplicationPool (Required, string)
- - DatabaseName (Required, string)
- - DatabaseServer (Required, string)
- - InstallAccount (Required, PSCredential)
+ - ApplicationPool (Required, String)
+ - DatabaseName (Write, string)
+ - DatabaseServer (Write, String)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -23,3 +23,4 @@ Database names or server name will not be changed if the configuration does not 
         DatabaseServer  = $DatabaseServer
         InstallAccount  = $InstallAccount
     }
+

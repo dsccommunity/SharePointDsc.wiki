@@ -1,6 +1,8 @@
-**Parameters**
- - BinaryDir (Key, string)
- - ProductKey (Required, string)
+﻿**Parameters**
+
+ - BinaryDir (Key, String)
+ - ProductKey (Required, String)
+ - Ensure (Required, string, Allowed values: Present, Absent)
 
 **Description**
 
@@ -30,3 +32,4 @@ Currently SharePoint Foundation is not supported by xSPInstall (see [Issue #81](
         ProductID          = "90150000-1014-0000-1000-0000000FF1CE"
         ReturnCode         = 0
     }
+

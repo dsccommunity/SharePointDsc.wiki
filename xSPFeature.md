@@ -1,10 +1,10 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - FeatureScope (Required, string)
+ - FeatureScope (Required, string, Allowed values: Farm, WebApplication, Site, Web)
  - Url (Key, string)
- - InstallAccount (Required, PSCredential)
- - Ensure (Required, string)
+ - InstallAccount (Write, String)
+ - Ensure (Required, string, Allowed values: Present, Absent)
 
 **Description**
 
@@ -16,9 +16,10 @@ The name property is the name of the feature based on its folder name in the FEA
 
     xSPFeature EnableViewFormsLockDown
     {
-        Name = "ViewFormPagesLockDown"
-        Url = "http://www.contoso.com"
-        Ensure = "Present"
-        Scope = "Site"
-        InstallAccount = $InstallAccount        
+        Name                 = "ViewFormPagesLockDown"
+        Url                  = "http://www.contoso.com"
+        Ensure               = "Present"
+        Scope                = "Site"
+        PsDscRunAsCredential = $SetupAccuount     
     }
+

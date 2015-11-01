@@ -1,9 +1,10 @@
-**Parameters**
+﻿**Parameters**
 
- - DatabaseServer (key, string)
- - FarmConfigDatabaseName (key, string)
- - Passphrase (required, string)
- - InstallAccount (required, PSCredential)
+ - FarmConfigDatabaseName (Key, string)
+ - DatabaseServer (Key, string)
+ - InstallAccount (Write, String)
+ - Passphrase (Required, string)
+ - ServerRole (Write, string, Allowed values: Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd)
 
 **Description**
 
@@ -18,5 +19,6 @@ After the server has joined the farm, the process will wait for 5 minutes to all
         DatabaseServer           = $DatabaseServer
         FarmConfigDatabaseName   = "SP_Config"
         Passphrase               = $FarmPassPhrase
-        InstallAccount           = $InstallAccount
+        PsDscRunAsCredential     = $InstallAccount
     }
+

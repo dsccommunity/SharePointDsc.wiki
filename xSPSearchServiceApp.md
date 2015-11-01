@@ -1,10 +1,10 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
  - ApplicationPool (Required, string)
- - DatabaseServer (Write, string)
  - DatabaseName (Write, string)
- - InstallAccount (Required, PSCredential)
+ - DatabaseServer (Write, string)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -20,8 +20,9 @@ This is something that is coming in a future release.
 
     xSPSearchServiceApp SearchServiceApp
     {  
-        Name            = "Search Service Application"
-        DatabaseName    = "SP_Search"
-        ApplicationPool = "SharePoint Service Applications"
-        InstallAccount  = $InstallAccount
+        Name                  = "Search Service Application"
+        DatabaseName          = "SP_Search"
+        ApplicationPool       = "SharePoint Service Applications"
+        PsDscRunAsCredential  = $InstallAccount
     }
+

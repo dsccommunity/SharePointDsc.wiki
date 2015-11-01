@@ -1,10 +1,10 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - DatabaseCredentials (Write, string)
- - DatabaseName (Write, string)
+ - DatabaseCredentials (Write, String)
+ - DatabaseName (Required, string)
  - DatabaseServer (Write, string)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -15,8 +15,8 @@ The database specific parameters are only used during initial provisioning of th
 
     xSPStateServiceApp StateServiceApp
     {
-        Name           = "State Service Application"
-        DatabaseName   = "SP_State"
-        InstallAccount = $InstallAccount
+        Name                 = "State Service Application"
+        DatabaseName         = "SP_State"
+        PsDscRunAsCredential = $InstallAccount
     }
 

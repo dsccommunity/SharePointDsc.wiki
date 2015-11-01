@@ -1,4 +1,4 @@
-**Parameters**
+﻿**Parameters**
 
  - Url (Key, string)
  - OwnerAlias (Required, string)
@@ -6,14 +6,14 @@
  - ContentDatabase (Write, string)
  - Description (Write, string)
  - HostHeaderWebApplication (Write, string)
- - Language (write, uint32)
+ - Language (Write, uint32)
  - Name (Write, string)
  - OwnerEmail (Write, string)
  - QuotaTemplate (Write, string)
  - SecondaryEmail (Write, string)
  - SecondaryOwnerAlias (Write, string)
  - Template (Write, string)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -27,9 +27,10 @@ The current version of xSharePoint is only able to check for the existence of a 
     xSPSite TeamSite
     {
         Url                      = "http://sharepoint.contoso.com"
-        OwnerAlias               = $InstallAccount.UserName
+        OwnerAlias               = "CONTOSO\ExampleUser"
         HostHeaderWebApplication = "http://spsites.contoso.com"
         Name                     = "Team Sites"
         Template                 = "STS#0"
-        InstallAccount           = $InstallAccount
+        PsDscRunAsCredential     = $InstallAccount
     }
+

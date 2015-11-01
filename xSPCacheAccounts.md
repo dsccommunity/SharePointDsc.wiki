@@ -1,9 +1,9 @@
-**Parameters**
+﻿**Parameters**
 
- - WebAppUrl (key, string)
- - SuperUserAlias (required, string)
- - SuperReaderAlias (required, string)
- - InstallAccount (required, PSCredential)
+ - WebAppUrl (Key, string)
+ - SuperUserAlias (Required, string)
+ - SuperReaderAlias (Required, string)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -13,8 +13,9 @@ This resource is used to set the "super user" and "super reader" cache accounts 
 
     xSPCacheAccounts SetCacheAccounts
     {
-        WebAppUrl        = "http://sharepoint.contoso.com"
-        SuperUserAlias   = "DEMO\svcSPSuperUser"
-        SuperReaderAlias = "DEMO\svcSPReader"
-        InstallAccount   = $InstallAccount
+        WebAppUrl            = "http://sharepoint.contoso.com"
+        SuperUserAlias       = "DEMO\svcSPSuperUser"
+        SuperReaderAlias     = "DEMO\svcSPReader"
+        PsDscRunAsCredential = $InstallAccount
     }
+

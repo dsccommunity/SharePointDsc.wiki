@@ -1,7 +1,9 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
  - ApplicationPool (Required, string)
+ - FarmAccount (Required, String)
+ - InstallAccount (Write, String)
  - MySiteHostLocation (Write, string)
  - ProfileDBName (Write, string)
  - ProfileDBServer (Write, string)
@@ -9,8 +11,6 @@
  - SocialDBServer (Write, string)
  - SyncDBName (Write, string)
  - SyncDBServer (Write, string)
- - FarmAccount (Required, PSCredential)
- - InstallAccount (Required, PSCredential)
 
 **Description**
 
@@ -23,15 +23,16 @@ This is done to ensure that the databases are created with the correct schema ow
 
     xSPUserProfileServiceApp UserProfileServiceApp
     {
-        Name                = "User Profile Service Application"
-        ApplicationPool     = "SharePoint Service Applications"
-        MySiteHostLocation = "http://$MySiteHostUrl"
-        ProfileDBName       = "SP_UserProfiles"
-        ProfileDBServer     = $DatabaseServer
-        SocialDBName        = "SP_Social"
-        SocialDBServer      = $DatabaseServer
-        SyncDBName          = "SP_ProfileSync"
-        SyncDBServer        = $DatabaseServer
-        FarmAccount         = $FarmAccount
-        InstallAccount      = $InstallAccount
+        Name                 = "User Profile Service Application"
+        ApplicationPool      = "SharePoint Service Applications"
+        MySiteHostLocation   = "http://my.sharepoint.contoso.local"
+        ProfileDBName        = "SP_UserProfiles"
+        ProfileDBServer      = "SQL.contoso.local\SQLINSTANCE"
+        SocialDBName         = "SP_Social"
+        SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
+        SyncDBName           = "SP_ProfileSync"
+        SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
+        FarmAccount          = $FarmAccount
+        PsDscRunAsCredential = $SetupAccount
     }
+

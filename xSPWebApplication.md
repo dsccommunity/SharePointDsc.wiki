@@ -1,17 +1,17 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
  - ApplicationPool (Required, string)
  - ApplicationPoolAccount (Required, string)
- - Url (Write, string)
+ - Url (Required, string)
  - AllowAnonymous (Write, boolean)
- - AuthenticationMethod (Write, string)
+ - AuthenticationMethod (Write, string, Allowed values: NTLM, Kerberos)
  - DatabaseName (Write, string)
  - DatabaseServer (Write, string)
  - HostHeader (Write, string)
  - Path (Write, string)
  - Port (Write, string)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -24,12 +24,13 @@ The resource will provision the web application with all of the current settings
     {
         Name                   = "SharePoint Sites"
         ApplicationPool        = "SharePoint Sites"
-        ApplicationPoolAccount = $WebPoolManagedAccount.UserName
+        ApplicationPoolAccount = "CONTOSO\svcSPWebApp"
         AllowAnonymous         = $false
         AuthenticationMethod   = "NTLM"
         DatabaseName           = "SP_Content_01"
-        DatabaseServer         = $DatabaseServer
-        Url                    = $WebAppUrl
+        DatabaseServer         = "SQL.contoso.local\SQLINSTANCE"
+        Url                    = "http://example.contoso.local"
         Port                   = 80
-        InstallAccount         = $InstallAccount
+        PsDscRunAsCredential   = $InstallAccount
     }
+

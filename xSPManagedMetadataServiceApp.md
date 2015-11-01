@@ -1,8 +1,8 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - InstallAccount (Required, PSCredential)
- - ApplicationPool (Write, string)
+ - InstallAccount (Write, String)
+ - ApplicationPool (Required, string)
  - DatabaseServer (Write, string)
  - DatabaseName (Write, string)
 
@@ -22,3 +22,4 @@ The database server and database name properties are only used during provisioni
         DatabaseServer    = $DatabaseServer
         DatabaseName      = "SP_ManagedMetadata"
     }
+

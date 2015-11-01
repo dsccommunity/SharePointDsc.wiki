@@ -1,7 +1,7 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
  - DatabaseName (Write, string)
  - DatabasePassword (Write, string)
  - DatabaseServer (Write, string)
@@ -28,3 +28,4 @@ The database settings are only used for initial provisioning, but the usage sett
         UsageLogMaxFileSizeKB = 1024
         InstallAccount        = $InstallAccount
     }
+

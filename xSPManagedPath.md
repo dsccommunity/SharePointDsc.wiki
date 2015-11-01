@@ -1,7 +1,7 @@
-**Parameters**
+﻿**Parameters**
 
  - WebAppUrl (Key, string)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
  - RelativeUrl (Key, string)
  - Explicit (Required, boolean)
  - HostHeader (Required, boolean)
@@ -23,3 +23,4 @@ If you are using host named site collections set HostHeader to true and the path
         Explicit       = $false
         HostHeader     = $true
     }
+

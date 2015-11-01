@@ -1,8 +1,8 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - ServiceAccount (Key, string)
- - InstallAccount (Required,PSCredential)
+ - ServiceAccount (Required, string)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -17,3 +17,4 @@ The account used for the service account must already be registered as a managed
         ServiceAccount = "Demo\ServiceAccount"
         InstallAccount = $InstallAccount
     }
+

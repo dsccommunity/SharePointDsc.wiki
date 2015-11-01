@@ -1,24 +1,24 @@
-**Parameters**
+﻿**Parameters**
 
- - LogPath (key, string)
- - LogSpaceInGB (required, uint32)
- - AppAnalyticsAutomaticUploadEnabled (write, boolean)
- - CustomerExperienceImprovementProgramEnabled (write, boolean)
- - DaysToKeepLogs (write, uint32) 
- - DownloadErrorReportingUpdatesEnabled (write, boolean)
- - ErrorReportingAutomaticUploadEnabled (write, boolean)
- - ErrorReportingEnabled (write, boolean)
- - EventLogFloodProtectionEnabled (write, boolean)
- - EventLogFloodProtectionNotifyInterval (write, uint32)
- - EventLogFloodProtectionQuietPeriod (write, uint32)
- - EventLogFloodProtectionThreshold (write, uint32)
- - EventLogFloodProtectionTriggerPeriod (write, uint32)
- - LogCutInterval (write, uint32)
- - LogMaxDiskSpaceUsageEnabled (write, boolean)
- - ScriptErrorReportingDelay (write, uint32)
- - ScriptErrorReportingEnabled (write, boolean)
- - ScriptErrorReportingRequireAuth (write, boolean)
- - InstallAccount (required, PSCredential)
+ - LogPath (Key, string)
+ - LogSpaceInGB (Required, uint32)
+ - AppAnalyticsAutomaticUploadEnabled (Write, boolean)
+ - CustomerExperienceImprovementProgramEnabled (Write, boolean)
+ - DaysToKeepLogs (Write, uint32)
+ - DownloadErrorReportingUpdatesEnabled (Write, boolean)
+ - ErrorReportingAutomaticUploadEnabled (Write, boolean)
+ - ErrorReportingEnabled (Write, boolean)
+ - EventLogFloodProtectionEnabled (Write, boolean)
+ - EventLogFloodProtectionNotifyInterval (Write, uint32)
+ - EventLogFloodProtectionQuietPeriod (Write, uint32)
+ - EventLogFloodProtectionThreshold (Write, uint32)
+ - EventLogFloodProtectionTriggerPeriod (Write, uint32)
+ - LogCutInterval (Write, uint32)
+ - LogMaxDiskSpaceUsageEnabled (Write, boolean)
+ - ScriptErrorReportingDelay (Write, uint32)
+ - ScriptErrorReportingEnabled (Write, boolean)
+ - ScriptErrorReportingRequireAuth (Write, boolean)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -29,7 +29,7 @@ These settings are applied to the diagnostic logging service for the farm and do
 
     xSPDiagnosticLoggingSettings ApplyDiagnosticLogSettings
     {
-        InstallAccount                              = $InstallAccount
+        PsDscRunAsCredential                        = $InstallAccount
         LogPath                                     = "L:\ULSLogs"
         LogSpaceInGB                                = 10
         AppAnalyticsAutomaticUploadEnabled          = $false
@@ -49,3 +49,4 @@ These settings are applied to the diagnostic logging service for the farm and do
         ScriptErrorReportingEnabled                 = $true
         ScriptErrorReportingRequireAuth             = $true
     }
+

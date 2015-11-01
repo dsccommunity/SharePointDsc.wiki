@@ -1,18 +1,21 @@
-**Parameters**
+﻿**Parameters**
 
- - InstallerPath (Key, string)
- - OnlineMode (required, boolean) 
- - SQLNCli (write, string)
- - PowerShell (write, string)
- - NETFX (write, string)
- - IDFX (write, string)
- - Sync (write, string)
- - AppFabric (write, string)
- - IDFX11 (write, string)
- - MSIPCClient (write, string)
- - WCFDataServices (write, string)
- - KB2671763 (write, string)
- - WCFDataServices56 (write, string)
+ - InstallerPath (Key, String)
+ - OnlineMode (Required, Boolean)
+ - SQLNCli (Write, String)
+ - PowerShell (Write, String)
+ - NETFX (Write, String)
+ - IDFX (Write, String)
+ - Sync (Write, String)
+ - AppFabric (Write, String)
+ - IDFX11 (Write, String)
+ - MSIPCClient (Write, String)
+ - WCFDataServices (Write, String)
+ - KB2671763 (Write, String)
+ - WCFDataServices56 (Write, String)
+ - KB2898850 (Write, String)
+ - MSVCRT12 (Write, String)
+ - Ensure (Required, string, Allowed values: Present, Absent)
 
 **Description**
 

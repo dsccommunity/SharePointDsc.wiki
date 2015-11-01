@@ -1,8 +1,8 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
- - InstallAccount (Required, PSCredential)
- - Ensure (Required, string)
+ - InstallAccount (Write, String)
+ - Ensure (Required, string, Allowed values: Present, Absent)
 
 **Description**
 
@@ -24,3 +24,4 @@ The name is the display name of the service as shown in the Central Admin websit
         Ensure         = "Absent"
         InstallAccount = $InstallAccount
     }
+

@@ -1,18 +1,18 @@
-**Parameters**
+﻿**Parameters**
 
  - Name (Key, string)
  - ApplicationPool (Required, string)
  - AuditingEnabled (Required, boolean)
  - AuditlogMaxSize (Write, uint32)
- - DatabaseCredentials (Write, PSCredential)
- - DatabaseName (Write, string) 
+ - DatabaseCredentials (Write, String)
+ - DatabaseName (Write, string)
  - DatabasePassword (Write, string)
  - DatabaseServer (Write, string)
  - DatabaseUsername (Write, string)
  - FailoverDatabaseServer (Write, string)
  - PartitionMode (Write, boolean)
  - Sharing (Write, boolean)
- - InstallAccount (Required, PSCredential)
+ - InstallAccount (Write, String)
 
 **Description**
 
@@ -30,3 +30,4 @@ The parameters passed in (except those related to database specifics) are valida
         DatabaseName    = "SP_SecureStore"
         InstallAccount  = $InstallAccount
     }
+

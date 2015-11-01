@@ -1,10 +1,11 @@
-**Parameters**
- - Account (Required, PSCredential)
- - InstallAccount (Required, PSCredential)
- - EmailNotification (write, uint32)
- - PreExpireDays (write, uint32)
- - Schedule (string)
+﻿**Parameters**
+
  - AccountName (Key, string)
+ - Account (Required, String)
+ - InstallAccount (Write, String)
+ - EmailNotification (Write, Uint32)
+ - PreExpireDays (Write, Uint32)
+ - Schedule (Write, string)
 
 **Description**
 
@@ -16,7 +17,8 @@ The settings for EmailNotification, PreExpireDays and Schedule all relate to ena
 
     xSPManagedAccount WebPoolManagedAccount
     {
-        AccountName    = $WebPoolManagedAccount.UserName
-        Account        = $WebPoolManagedAccount
-        InstallAccount = $InstallAccount
+        AccountName          = $WebPoolManagedAccount.UserName
+        Account              = $WebPoolManagedAccount
+        PsDscRunAsCredential = $InstallAccount
     }
+

@@ -1,11 +1,11 @@
-**Parameters**
+﻿**Parameters**
 
- - Name (Key, string)
- - Ensure (Required, string)
- - CacheSizeInMB (Required, uint32)
- - ServiceAccount (Required, string)
- - InstallAccount (Required, PSCredential)
- - createFirewallRules (Required, boolean)
+ - Name (Key, String)
+ - Ensure (Required, string, Allowed values: Present, Absent)
+ - CacheSizeInMB (Required, UInt32)
+ - ServiceAccount (Required, String)
+ - InstallAccount (Write, String)
+ - CreateFirewallRules (Required, Boolean)
 
 **Description**
 
@@ -25,3 +25,4 @@ The property createFirewallRules is used to determine if exceptions should be ad
         InstallAccount      = $InstallAccount
         CreateFirewallRules = $true
     }
+
