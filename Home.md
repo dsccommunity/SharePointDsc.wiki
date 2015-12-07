@@ -10,26 +10,29 @@ Please leave comments, feature requests, and bug reports in the [issues section]
 
 ### Getting started
 
-To get started download xSharePoint.zip from the [releases section](../releases) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules). You can validate the installation by opening a new PowerShell session and running Get-DSCResource. Look for the resources in the xSharePoint module to confirm that it has been placed in the correct directory.
+To get started download xSharePoint.zip from the [releases section](../releases) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules). You can validate the installation by opening a new PowerShell session and running Get-DSCResource. Look for the resources in the xSharePoint module to confirm that it has been placed in the correct directory. xSharePoint can also be installed through PowerShell if PowerShell 5.0 is installed by executing the following command:
+
+    Install-Module xSharePoint 
 
 **DSC requirements**
 
-To run PowerShell DSC you need to have PowerShell 4.0 or higher (which includes Windows Management Framework 4.0 or higher). This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher. To use DSC on earlier versions of Windows install the Windows Management Framework 4.0. 
+To run PowerShell DSC you need to have PowerShell 4.0 or higher (which is included in Windows Management Framework 4.0 or higher). This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher. To use DSC on earlier versions of Windows install the Windows Management Framework 4.0. It is strongly recommended that PowerShell 5.0 is used however as it adds support for the PsDscRunAsCredentail parameter. The logic behind this is explained on the page "[Remote-sessions-and-the-InstallAccount-variable](Remote-sessions-and-the-InstallAccount-variable)" page.
 
 **Supported SharePoint versions**
 
-As the xSharePoint module is still in pre-release phase, testing has been limited to SharePoint 2013 SP1 running on Windows Server 2012 R2. Further to this, to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is required (if you are installing SharePoint via the DSC resources you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation). 
+As the xSharePoint module is still in pre-release phase, testing has been limited to SharePoint 2013 SP1 running on Windows Server 2012 R2. Further to this, to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is required (if you are installing SharePoint via the DSC resources you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation). Work has been done to support the SharePoint 2016 preview, currently the supported version is beta 2. The present beta is supported by xSharePoint on Windows Server 2012 R2 (Windows Server 2016 Technical Preview 4 support will be added in a future release).
 
 ### Included resources
 
 The xSharePoint module includes the following DSC resources
 
+ - [xSPAntivirusSettings](xSPAntivirusSettings)
  - [xSPBCSServiceApp](xSPBCSServiceApp)
  - [xSPCacheAccounts](xSPCacheAccounts)
- - [xSPClearRemoteSessions](xSPClearRemoteSessions)
  - [xSPCreateFarm](xSPCreateFarm)
  - [xSPDiagnosticLoggingSettings](xSPDiagnosticLoggingSettings)
  - [xSPDistributedCacheService](xSPDistributedCacheService)
+ - [xSPFarmAdministrators](xSPFarmAdministrators)
  - [xSPFeature](xSPFeature)
  - [xSPInstall](xSPInstall)
  - [xSPInstallPreReqs](xSPInstallPreReqs)
@@ -37,6 +40,8 @@ The xSharePoint module includes the following DSC resources
  - [xSPManagedAccount](xSPManagedAccount)
  - [xSPManagedMetadataServiceApp](xSPManagedMetadataServiceApp)
  - [xSPManagedPath](xSPManagedPath)
+ - [xSPOutgoingEmailSettings](xSPOutgoingEmailSettings)
+ - [xSPPasswordChangeSettings](xSPPasswordChangeSettings)
  - [xSPSearchServiceApp](xSPSearchServiceApp)
  - [xSPSecureStoreServiceApp](xSPSecureStoreServiceApp)
  - [xSPServiceAppPool](xSPServiceAppPool)
@@ -46,4 +51,8 @@ The xSharePoint module includes the following DSC resources
  - [xSPUsageApplication](xSPUsageApplication)
  - [xSPUserProfileServiceApp](xSPUserProfileServiceApp)
  - [xSPUserProfileSyncService](xSPUserProfileSyncService)
+ - [xSPWebAppBlockedFileTypes](xSPWebAppBlockedFileTypes)
+ - [xSPWebAppGeneralSettings](xSPWebAppGeneralSettings)
  - [xSPWebApplication](xSPWebApplication)
+ - [xSPWebAppThrottlingSettings](xSPWebAppThrottlingSettings)
+ - [xSPWebAppWorkflowSettings](xSPWebAppWorkflowSettings)

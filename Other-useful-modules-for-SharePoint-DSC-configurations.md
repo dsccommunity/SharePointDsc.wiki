@@ -21,9 +21,9 @@ Available at [https://github.com/PowerShell/xCredSSP](https://github.com/PowerSh
 
 The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote sessions and the InstallAccount variable) for more information on this.
 
-## xDisk
+## xStorage
 
-Available at: [https://github.com/PowerShell/xDisk](https://github.com/PowerShell/xDisk)
+Available at: [https://github.com/PowerShell/xStorage](https://github.com/PowerShell/xStorage)
 
 This resource can be useful to ensure that attached disks are mounted to the correct drive letter, which can be important if you plan to move items such as ULS logs or search indexes on to separate drive letters. 
 

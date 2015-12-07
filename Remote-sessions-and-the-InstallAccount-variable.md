@@ -1,4 +1,6 @@
-By default the normal behavior of the [local configuration manager](https://technet.microsoft.com/en-us/library/dn249922.aspx) in DSC is to execute configuration elements in the context of the local system account. 
+## PowerShell 4
+
+In PowerShell 4, by default the normal behavior of the [local configuration manager](https://technet.microsoft.com/en-us/library/dn249922.aspx) in DSC is to execute configuration elements in the context of the local system account. 
 This presents an issue in a SharePoint environment as all access to SharePoint databases and resources is managed by allowing the appropriate service accounts permission to do so, and these service accounts are domain accounts, not local machine accounts. 
 
 To get around this for the resources that manipulate SharePoint content, we need to impersonate another account to execute the commands. 
@@ -25,3 +27,23 @@ This is done through the use of the [xCredSSP](https://github.com/PowerShell/xCr
     xCredSSP CredSSPClient { Ensure = "Present"; Role = "Client"; DelegateComputers = $CredSSPDelegates }
 
 In the above example $CredSSPDelegates can be a wildcard name (such as "*.contoso.com" to allow all servers in the contoso.com domain), or a list of specific servers (such as "server1", "server 2" to allow only specific servers). 
+
+## PowerShell 5
+
+PowerShell 5 offers a different approach to how impersonation is done. With WMF 5 installed all DSC resources (not just those in xSharePoint) can add a parameter called PsDscRunAsCredential. 
+This property tells the LCM to run that specific resource with the credential that is supplied instead of the local system account. 
+This removes the need have InstallAccount on xSharePoint resources - however instead of removing it, logic was added that would allow you to use either InstallAccount or PsDscRunAsCredential. 
+The xSharePoint resources will detect if they are running as the local system account or not and will only use a "remote" session as described above where it is needed. 
+
+Also note that some resources in xSharePoint still use the above described remote session technique to simulate other others regardless of whether or not PsDscRunAsCredential is used.
+An example of this is [xSPUserProfileSyncService](xSPUserProfileSyncService) which uses this approach to run as the farm account value.
+
+An example of how to use this property in PowerShell 5 is shown below:
+
+    xSPCacheAccounts SetCacheAccounts
+    {
+        WebAppUrl            = "http://sharepoint.contoso.com"
+        SuperUserAlias       = "DEMO\svcSPSuperUser"
+        SuperReaderAlias     = "DEMO\svcSPReader"
+        PsDscRunAsCredential = $InstallAccount
+    }
