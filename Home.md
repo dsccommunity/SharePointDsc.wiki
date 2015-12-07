@@ -16,7 +16,7 @@ To get started download xSharePoint.zip from the [releases section](../releases)
 
 **DSC requirements**
 
-To run PowerShell DSC you need to have PowerShell 4.0 or higher (which is included in Windows Management Framework 4.0 or higher). This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher. To use DSC on earlier versions of Windows install the Windows Management Framework 4.0. It is strongly recommended that PowerShell 5.0 is used however as it adds support for the PsDscRunAsCredentail parameter. The logic behind this is explained on the page "[Remote-sessions-and-the-InstallAccount-variable](Remote-sessions-and-the-InstallAccount-variable)" page.
+To run PowerShell DSC you need to have PowerShell 4.0 or higher (which is included in Windows Management Framework 4.0 or higher). This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher. To use DSC on earlier versions of Windows install the Windows Management Framework 4.0. It is strongly recommended that PowerShell 5.0 is used however as it adds support for the PsDscRunAsCredentail parameter. The logic behind this is explained on the page "[Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)" page.
 
 **Supported SharePoint versions**
 
