@@ -30,7 +30,7 @@ This means you need to use [xSPDistributedCacheService](xSPDistributedCacheServi
         FarmAccount               = $FarmAccount
         PsDscRunAsCredential      = $SetupAccount
         AdminContentDatabaseName  = "SP_AdminContent"
-		CentralAdministrationPort = 2000
-		ServerRole                = Custom
+        CentralAdministrationPort = 2000
+        ServerRole                = Custom
     }
 

@@ -11,7 +11,7 @@
  - HostHeader (Write, string)
  - Path (Write, string)
  - Port (Write, string)
- - InstallAccount (Write, String)
+ - InstallAccount (Write, string)
 
 **Description**
 

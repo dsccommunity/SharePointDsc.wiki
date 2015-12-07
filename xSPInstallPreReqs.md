@@ -15,6 +15,8 @@
  - WCFDataServices56 (Write, String)
  - KB2898850 (Write, String)
  - MSVCRT12 (Write, String)
+ - ODBC (Write, String)
+ - DotNet452 (Write, String)
  - Ensure (Required, string, Allowed values: Present, Absent)
 
 **Description**
