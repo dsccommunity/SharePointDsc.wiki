@@ -1,23 +1,27 @@
 ﻿**Parameters**
 
- - InstallerPath (Key, String)
- - OnlineMode (Required, Boolean)
- - SQLNCli (Write, String)
- - PowerShell (Write, String)
- - NETFX (Write, String)
- - IDFX (Write, String)
- - Sync (Write, String)
- - AppFabric (Write, String)
- - IDFX11 (Write, String)
- - MSIPCClient (Write, String)
- - WCFDataServices (Write, String)
- - KB2671763 (Write, String)
- - WCFDataServices56 (Write, String)
- - KB2898850 (Write, String)
- - MSVCRT12 (Write, String)
- - ODBC (Write, String)
- - DotNet452 (Write, String)
- - Ensure (Required, string, Allowed values: Present, Absent)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe | |
+| **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not | |
+| **SQLNCli** | Write | String | The path to the installer for this prerequisite | |
+| **PowerShell** | Write | String | The path to the installer for this prerequisite | |
+| **NETFX** | Write | String | The path to the installer for this prerequisite | |
+| **IDFX** | Write | String | The path to the installer for this prerequisite | |
+| **Sync** | Write | String | The path to the installer for this prerequisite | |
+| **AppFabric** | Write | String | The path to the installer for this prerequisite | |
+| **IDFX11** | Write | String | The path to the installer for this prerequisite | |
+| **MSIPCClient** | Write | String | The path to the installer for this prerequisite | |
+| **WCFDataServices** | Write | String | The path to the installer for this prerequisite | |
+| **KB2671763** | Write | String | The path to the installer for this prerequisite | |
+| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite | |
+| **KB2898850** | Write | String | The path to the installer for this prerequisite | |
+| **MSVCRT11** | Write | String | The path to the installer for this prerequisite | |
+| **MSVCRT14** | Write | String | The path to the installer for this prerequisite | |
+| **KB3092423** | Write | String | The path to the installer for this prerequisite | |
+| **ODBC** | Write | String | The path to the installer for this prerequisite | |
+| **DotNet452** | Write | String | The path to the installer for this prerequisite | |
+| **Ensure** | Required | string | Present to install the prerequisites. Absent is currently not supported | Present, Absent|
 
 **Description**
 

@@ -1,8 +1,10 @@
 ﻿**Parameters**
 
- - BinaryDir (Key, String)
- - ProductKey (Required, String)
- - Ensure (Required, string, Allowed values: Present, Absent)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **BinaryDir** | Key | String | The direcotry that contains all of the SharePoint binaries | |
+| **ProductKey** | Required | String | The product key to use during the installation | |
+| **Ensure** | Required | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
 
 **Description**
 

@@ -1,16 +1,18 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ApplicationPool (Required, string)
- - FarmAccount (Required, String)
- - InstallAccount (Write, String)
- - MySiteHostLocation (Write, string)
- - ProfileDBName (Write, string)
- - ProfileDBServer (Write, string)
- - SocialDBName (Write, string)
- - SocialDBServer (Write, string)
- - SyncDBName (Write, string)
- - SyncDBServer (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the user profile service | |
+| **ApplicationPool** | Required | string | The name of the application pool to run the service app in | |
+| **FarmAccount** | Required | String | The farm account to use when provisioning the app | |
+| **MySiteHostLocation** | Write | string | The URL of the my site host collection | |
+| **ProfileDBName** | Write | string | The name of the profile database | |
+| **ProfileDBServer** | Write | string | The name of the server to host the profile database | |
+| **SocialDBName** | Write | string | The name of the social database | |
+| **SocialDBServer** | Write | string | The name of the database server to host the social database | |
+| **SyncDBName** | Write | string | The name of the sync database | |
+| **SyncDBServer** | Write | string | The name of the database server to host the sync database | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

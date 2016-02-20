@@ -1,19 +1,21 @@
 ﻿**Parameters**
 
- - Url (Key, string)
- - OwnerAlias (Required, string)
- - CompatibilityLevel (Write, uint32)
- - ContentDatabase (Write, string)
- - Description (Write, string)
- - HostHeaderWebApplication (Write, string)
- - Language (Write, uint32)
- - Name (Write, string)
- - OwnerEmail (Write, string)
- - QuotaTemplate (Write, string)
- - SecondaryEmail (Write, string)
- - SecondaryOwnerAlias (Write, string)
- - Template (Write, string)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The URL of the site collection | |
+| **OwnerAlias** | Required | string | The username of the site collection administrator | |
+| **CompatibilityLevel** | Write | uint32 | The compatability level of the site | |
+| **ContentDatabase** | Write | string | The name of the content database to create the site in | |
+| **Description** | Write | string | The description to apply to the site collection | |
+| **HostHeaderWebApplication** | Write | string | The URL of the host header web application to crete this site in | |
+| **Language** | Write | uint32 | The language code of the site | |
+| **Name** | Write | string | The display name of the site collection | |
+| **OwnerEmail** | Write | string | The email address of the site collection administrator | |
+| **QuotaTemplate** | Write | string | The quota template to apply to the site collection | |
+| **SecondaryEmail** | Write | string | The secondary site collection admin email address | |
+| **SecondaryOwnerAlias** | Write | string | The secondary site collection admin username | |
+| **Template** | Write | string | The template to apply to the site collection | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

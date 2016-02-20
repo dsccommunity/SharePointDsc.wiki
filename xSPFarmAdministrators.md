@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Name (Key, String)
- - Members[] (Write, String)
- - MembersToInclude[] (Write, String)
- - MembersToExclude[] (Write, String)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | A generic name for this resource, its value is not important | |
+| **Members** | Write | String | A list of members to set the group to. Those not in this list will be removed | |
+| **MembersToInclude** | Write | String | A list of members to add. Members not in this list will be left in the group | |
+| **MembersToExclude** | Write | String | A list of members to remove. Members not in this list will be left in the group | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

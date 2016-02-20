@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ApplicationPool (Required, String)
- - DatabaseName (Write, string)
- - DatabaseServer (Write, String)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the BCS service app | |
+| **ApplicationPool** | Required | String | The application pool it should run in | |
+| **DatabaseName** | Write | string | Name of the database to create for the service app | |
+| **DatabaseServer** | Write | String | Name of the database server to host the database on | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

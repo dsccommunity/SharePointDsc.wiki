@@ -1,11 +1,13 @@
 ﻿**Parameters**
 
- - Name (Key, String)
- - Ensure (Required, string, Allowed values: Present, Absent)
- - CacheSizeInMB (Required, UInt32)
- - ServiceAccount (Required, String)
- - InstallAccount (Write, String)
- - CreateFirewallRules (Required, Boolean)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | A name to assign to this resource - not really used. For example - AppFabricCachingService | |
+| **Ensure** | Required | string | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | Present, Absent|
+| **CacheSizeInMB** | Required | UInt32 | How many MB should be used for the cache. The maximum supported is 16384 | |
+| **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint | |
+| **CreateFirewallRules** | Required | Boolean | Should the Windows Firewall rules for distributed cache be created? | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

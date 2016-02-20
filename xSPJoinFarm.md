@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - FarmConfigDatabaseName (Key, string)
- - DatabaseServer (Key, string)
- - InstallAccount (Write, String)
- - Passphrase (Required, string)
- - ServerRole (Write, string, Allowed values: Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FarmConfigDatabaseName** | Key | string | The name of the config database to connect to | |
+| **DatabaseServer** | Key | string | The server that hosts the config database | |
+| **Passphrase** | Required | string | The passphrase that should be used to join the farm | |
+| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as | Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

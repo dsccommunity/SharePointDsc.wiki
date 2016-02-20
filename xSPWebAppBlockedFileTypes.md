@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Url (Key, string)
- - Blocked[] (write, string)
- - EnsureBlocked[] (write, string)
- - EnsureAllowed[] (write, string)
- - InstallAccount (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The URL of the web application to set blocked file types for | |
+| **Blocked** | write | string | This is a fixed list to use for blocked file types in this web app | |
+| **EnsureBlocked** | write | string | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list | |
+| **EnsureAllowed** | write | string | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 
@@ -18,7 +20,7 @@ Both of these properties will only make changes to the file types in their list 
 
 **Example**
 
-    xSPBlockedFileTypes PrimaryWebAppBlockedFileTypes
+    xSPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
     {
         Url                    = "Shttp://exmaple.contoso.local"
         EnsureBlocked          = @("exe", "dll", "msi")

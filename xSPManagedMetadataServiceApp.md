@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - InstallAccount (Write, String)
- - ApplicationPool (Required, string)
- - DatabaseServer (Write, string)
- - DatabaseName (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the managed metadata service application | |
+| **ApplicationPool** | Required | string | The application pool that the service app will use | |
+| **DatabaseServer** | Write | string | The name of the database server which will host the application | |
+| **DatabaseName** | Write | string | The name of the database for the service application | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

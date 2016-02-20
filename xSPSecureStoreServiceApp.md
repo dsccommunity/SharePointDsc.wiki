@@ -1,17 +1,19 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ApplicationPool (Required, string)
- - AuditingEnabled (Required, boolean)
- - AuditlogMaxSize (Write, uint32)
- - DatabaseCredentials (Write, String)
- - DatabaseName (Write, string)
- - DatabaseServer (Write, string)
- - DatabaseAuthenticationType (Write, string, Allowed values: te,  ValueMap {Windows, SQL)
- - FailoverDatabaseServer (Write, string)
- - PartitionMode (Write, boolean)
- - Sharing (Write, boolean)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the sercure store service app | |
+| **ApplicationPool** | Required | string | The name of the application pool it will run in | |
+| **AuditingEnabled** | Required | boolean | Is auditing enabled for this service app | |
+| **AuditlogMaxSize** | Write | uint32 | What is the maximum size of the audit log in MB | |
+| **DatabaseCredentials** | Write | String | What SQL credentials should be used to access the database | |
+| **DatabaseName** | Write | string | The name of the database for the service app | |
+| **DatabaseServer** | Write | string | The name of the database server to host the database | |
+| **DatabaseAuthenticationType** | Write | string | What type of authentication should be used to access the database | Windows, SQL|
+| **FailoverDatabaseServer** | Write | string | The name of the database server hosting a failover instance of the database | |
+| **PartitionMode** | Write | boolean | Is partition mode enabled for this service app | |
+| **Sharing** | Write | boolean | Is sharing enabled for this service app | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

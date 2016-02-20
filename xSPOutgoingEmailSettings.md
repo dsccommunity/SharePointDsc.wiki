@@ -1,11 +1,13 @@
 ﻿**Parameters**
 
- - WebAppUrl (key, string)
- - SMTPServer (Required, string)
- - FromAddress (Required, string)
- - ReplyToAddress (Required, string)
- - CharacterSet (Required, string)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **WebAppUrl** | key | string | The URL of the web application. If you want to set the global settings use the Central Admin URL | |
+| **SMTPServer** | Required | string | The SMTP server for outgoing mail | |
+| **FromAddress** | Required | string | The from address to put on messages | |
+| **ReplyToAddress** | Required | string | The email address that replies should be directed to | |
+| **CharacterSet** | Required | string | The character set to use on messages | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

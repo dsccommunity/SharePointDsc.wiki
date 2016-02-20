@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Url (Key, string)
- - ExternalWorkflowParticipantsEnabled (write, boolean)
- - UserDefinedWorkflowsEnabled (write, boolean)
- - EmailToNoPermissionWorkflowParticipantsEnable (write, boolean)
- - InstallAccount (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The URL of the web application | |
+| **ExternalWorkflowParticipantsEnabled** | Write | boolean | Are external workflow participants enabled in the web app | |
+| **UserDefinedWorkflowsEnabled** | Write | boolean | Are user defined workflows enabled in this web app | |
+| **EmailToNoPermissionWorkflowParticipantsEnable** | Write | boolean | Are documents sent via email to external participants of workflow | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

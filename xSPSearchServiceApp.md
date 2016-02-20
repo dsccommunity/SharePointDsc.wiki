@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ApplicationPool (Required, string)
- - DatabaseName (Write, string)
- - DatabaseServer (Write, string)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the search service application | |
+| **ApplicationPool** | Required | string | The application pool that it should run in | |
+| **DatabaseName** | Write | string | The name of the database (noting that some search databases will use this as a prefix) | |
+| **DatabaseServer** | Write | string | The server that host the databases for this service application | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

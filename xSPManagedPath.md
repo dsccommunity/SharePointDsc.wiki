@@ -1,10 +1,12 @@
 ﻿**Parameters**
 
- - WebAppUrl (Key, string)
- - InstallAccount (Write, String)
- - RelativeUrl (Key, string)
- - Explicit (Required, boolean)
- - HostHeader (Required, boolean)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **WebAppUrl** | Key | string | The URL of the web application to apply the managed path to - this is ignored for host header web applications | |
+| **RelativeUrl** | Key | string | The relative URL of the managed path | |
+| **Explicit** | Required | boolean | Should the host header be explicit? If false then it is a wildcard | |
+| **HostHeader** | Required | boolean | Is this a host header web application? | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

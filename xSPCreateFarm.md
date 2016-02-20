@@ -1,13 +1,15 @@
 ﻿**Parameters**
 
- - FarmConfigDatabaseName (Key, String)
- - DatabaseServer (Key, String)
- - FarmAccount (Required, String)
- - InstallAccount (Write, String)
- - Passphrase (Required, String)
- - AdminContentDatabaseName (Required, String)
- - CentralAdministrationPort (Write, uint32)
- - ServerRole (Write, string, Allowed values: Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FarmConfigDatabaseName** | Key | String | Name of the configuration database | |
+| **DatabaseServer** | Key | String | Server that will host the configuration and admin content databases | |
+| **FarmAccount** | Required | String | The account to use as the main farm account | |
+| **Passphrase** | Required | String | THe passphrase to use to allow servers to join this farm | |
+| **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
+| **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 | |
+| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as | Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

@@ -1,11 +1,13 @@
 ﻿**Parameters**
 
- - AccountName (Key, string)
- - Account (Required, String)
- - InstallAccount (Write, String)
- - EmailNotification (Write, Uint32)
- - PreExpireDays (Write, Uint32)
- - Schedule (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **AccountName** | Key | string | The username of the account | |
+| **Account** | Required | String | The credential with password of the account | |
+| **EmailNotification** | Write | Uint32 | How many days before a password change should an email be sent | |
+| **PreExpireDays** | Write | Uint32 | How many days before a passowrd expires should it be changed | |
+| **Schedule** | Write | string | What is the schedule for the password reset | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

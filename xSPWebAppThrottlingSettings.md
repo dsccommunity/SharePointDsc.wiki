@@ -1,18 +1,20 @@
 ﻿**Parameters**
 
- - Url (Key, string)
- - ListViewThreshold (write, uint32)
- - AllowObjectModelOverride (write, boolean)
- - AdminThreshold (write, uint32)
- - ListViewLookupThreshold (write, uint32)
- - HappyHourEnabled (write, boolean)
- - HappyHour (Write, string)
- - UniquePermissionThreshold (write, uint32)
- - RequestThrottling (write, boolean)
- - ChangeLogEnabled (write, boolean)
- - ChangeLogExpiryDays (write, uint32)
- - EventHandlersEnabled (write, boolean)
- - InstallAccount (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The URL of the web application | |
+| **ListViewThreshold** | Write | uint32 | What should the list view threshold for this site be set to | |
+| **AllowObjectModelOverride** | Write | boolean | Should object model code be able to be override the list view threshold | |
+| **AdminThreshold** | Write | uint32 | What is the list view threshold for site administrators | |
+| **ListViewLookupThreshold** | Write | uint32 | What is the maximum number of lookup fields in a single list view | |
+| **HappyHourEnabled** | Write | boolean | Should the happy hour window be enabled for this web app | |
+| **HappyHour** | Write | string | The time window for happy hour | |
+| **UniquePermissionThreshold** | Write | uint32 | What is the limit for unique permissions on a single object in this web app | |
+| **RequestThrottling** | Write | boolean | Is request throttling enabled on this web app | |
+| **ChangeLogEnabled** | Write | boolean | Is the change log enabled for this web app | |
+| **ChangeLogExpiryDays** | Write | uint32 | How many days does the change log store data for | |
+| **EventHandlersEnabled** | Write | boolean | Are event handlers enabled in the web application | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

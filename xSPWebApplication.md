@@ -1,17 +1,19 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ApplicationPool (Required, string)
- - ApplicationPoolAccount (Required, string)
- - Url (Required, string)
- - AllowAnonymous (Write, boolean)
- - AuthenticationMethod (Write, string, Allowed values: NTLM, Kerberos)
- - DatabaseName (Write, string)
- - DatabaseServer (Write, string)
- - HostHeader (Write, string)
- - Path (Write, string)
- - Port (Write, string)
- - InstallAccount (Write, string)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of the web application | |
+| **ApplicationPool** | Required | string | The name of the application pool to run this site in | |
+| **ApplicationPoolAccount** | Required | string | The name of the managed account to run the app pool with | |
+| **Url** | Required | string | The URL of the web application | |
+| **AllowAnonymous** | Write | boolean | Should anonymous access be enabled for this web app | |
+| **AuthenticationMethod** | Write | string | What authentication mode should be used for the web app | NTLM, Kerberos|
+| **DatabaseName** | Write | string | The name of the default content database for the web app | |
+| **DatabaseServer** | Write | string | The name of the database server to host the default content DB | |
+| **HostHeader** | Write | string | The host header to use for the web app | |
+| **Path** | Write | string | The path on the local servers to host the IIS web site from | |
+| **Port** | Write | string | The port to run the site on | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 

@@ -1,8 +1,10 @@
 ﻿**Parameters**
 
- - Name (Key, string)
- - ServiceAccount (Required, string)
- - InstallAccount (Write, String)
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | string | The name of application pool | |
+| **ServiceAccount** | Required | string | The name of the managed account to run this service account as | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
 
