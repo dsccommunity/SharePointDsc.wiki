@@ -11,11 +11,14 @@
 
 This resource is responsible for creating Excel Services Application instances within the local SharePoint farm.
 The resource will provision and configure the Excel Services Service Application.
+
 **Example**
+
     xSPExcelServiceApp ExcelServices
     {
         Name = "Excel Services Service Application"
         ApplicationPool = "SharePoint Web Services"
         InstallAccount  = $InstallAccount
     }
+
 
