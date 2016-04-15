@@ -7,7 +7,7 @@
 | **StorageWarningInMB** | Write | uint32 | The amount of storage for sites of this template that triggers a warning | |
 | **MaximumUsagePointsSolutions** | Write | uint32 | The maximum number of performance points for sandbox solutions for this template | |
 | **WarningUsagePointsSolutions** | Write | uint32 | The warning number of performance points for sandbox solutions for this template | |
-| **Ensure** | Required | string | Present to create this tempalte, absent to ensure it does not exist | Present, Absent|
+| **Ensure** | Write | string | Present to create this template, absent to ensure it does not exist | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

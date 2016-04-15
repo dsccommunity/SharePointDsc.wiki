@@ -5,9 +5,10 @@
 | **FarmConfigDatabaseName** | Key | String | Name of the configuration database | |
 | **DatabaseServer** | Key | String | Server that will host the configuration and admin content databases | |
 | **FarmAccount** | Required | String | The account to use as the main farm account | |
-| **Passphrase** | Required | String | THe passphrase to use to allow servers to join this farm | |
+| **Passphrase** | Required | String | The passphrase to use to allow servers to join this farm | |
 | **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
 | **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 | |
+| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | NTLM, Kerberos|
 | **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as | Application, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, SpecialLoad, WebFrontEnd|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
@@ -17,10 +18,14 @@ This resource is used to provision a new SharePoint farm.
 It should only be used on the first server in the farm to create the configuration database, all servers to join the farm after the first server creates the configuration database should use [xSPJoinFarm](xSPJoinFarm). 
 Once the config DB has been created, the resource will install local help collections, secure resources, activate features and provision the central admin site.
 
+The passphrase is passed as a Credential object. The username of this credential is ignored, only the value of the password is used as the farm passphrase.
+
 The port of the Central Admin website can be set by using the CentralAdministrationPort property, if this is not defined the site will be provisioned on port 9999.
 However this setting will not impact existing deployments that already have Central Admin provisioned on another port.
 Also when a farm is created, the current behavior is to not enroll the server as a cache server (which is the default behavior of SharePoint).
 This means you need to use [xSPDistributedCacheService](xSPDistributedCacheService) on at least one server in the farm to designate it as a cache server.
+
+CentralAdministrationAuth can be specified as "NTLM" or "KERBEROS". If not specified, it defaults to NTLM. If using Kerberos, make sure to have appropriate SPNs setup for Farm account and Central Administration URI.
 
 **Example**
 
@@ -28,11 +33,12 @@ This means you need to use [xSPDistributedCacheService](xSPDistributedCacheServi
     {
         DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
         FarmConfigDatabaseName    = "SP_Config"
-        Passphrase                = "Example Passphrase"
+        Passphrase                = $FarmPassPhrase
         FarmAccount               = $FarmAccount
         PsDscRunAsCredential      = $SetupAccount
         AdminContentDatabaseName  = "SP_AdminContent"
         CentralAdministrationPort = 2000
+        CentralAdministrationAuth = "Kerberos"
         ServerRole                = Custom
     }
 

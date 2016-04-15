@@ -2,7 +2,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | the URL of the web application | |
+| **Url** | Key | string | The URL of the web application | |
 | **SendUnusedSiteCollectionNotifications** | Write | boolean | Should emails be sent to notify site owners of unused site collections | |
 | **UnusedSiteNotificationPeriod** | Write | uint32 | How many days should pass before a site is flagged as unused | |
 | **AutomaticallyDeleteUnusedSiteCollections** | Write | boolean | Should unused site collection be automatically deleted | |

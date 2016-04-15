@@ -5,7 +5,7 @@
 | **Name** | Key | string | The filename of the WSP package | |
 | **LiteralPath** | Required | string | The full path to the WSP file | |
 | **WebApplications** | Write | string | A list of the web applications to deploy this to | |
-| **Ensure** | Write | string | Present if the WSP should be deployed, or Absent if it should be removed | |
+| **Ensure** | Write | string | Present if the WSP should be deployed, or Absent if it should be removed | Present, Absent|
 | **Version** | Write | string | The version of the package that is being modified | |
 | **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |

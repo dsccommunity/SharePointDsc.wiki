@@ -4,7 +4,8 @@
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | string | The URL of the web application to set the accounts for | |
 | **SuperUserAlias** | Required | string | The account name for the super user | |
-| **SuperReaderAlias** | Required | string | The account name fo the super reader | |
+| **SuperReaderAlias** | Required | string | The account name for the super reader | |
+| **SetWebAppPolicy** | Write | boolean | Should the web app policy be set for these accounts? | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

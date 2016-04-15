@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the service instance to manage | |
-| **Ensure** | Required | string | Present to ensure it runs on this server, or absent to ensure it is stopped | Present, Absent|
+| **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

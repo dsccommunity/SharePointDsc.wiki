@@ -6,6 +6,7 @@
 | **ApplicationPool** | Required | String | The name of the application pool the service app runs in | |
 | **DatabaseName** | Write | string | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the database server | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

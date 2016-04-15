@@ -7,7 +7,7 @@
 | **UserProfileService** | Required | string | The name of the user profile service that this connection is attached to | |
 | **ConnectionCredentials** | Required | string | The credentials to connect to Active Directory with | |
 | **IncludedOUs** | Required | string | A listo f the OUs to import users from | |
-| **ExcludedOUs** | Write | string | A list of the OUs to ignroe users from | |
+| **ExcludedOUs** | Write | string | A list of the OUs to ignore users from | |
 | **Server** | Write | string | The specific AD server to connect to | |
 | **UseSSL** | Write | boolean | Should SSL be used for the connection | |
 | **Force** | Write | boolean | Set to true to run the set method on every call to this resource | |

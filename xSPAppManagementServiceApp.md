@@ -6,6 +6,7 @@
 | **ApplicationPool** | Required | String | The app pool that should be used to run the service app | |
 | **DatabaseName** | Write | string | The name of the database for the service application | |
 | **DatabaseServer** | Write | String | The name of the server for the database | |
+| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -19,9 +20,10 @@ Database names or server name will not be changed if the configuration does not 
 
    xSPAppManagementServiceApp AppManagementServiceApp
     {
-        Name = "App Management Service Application"
-        AppPool = "SharePoint web services"
+        Name           = "App Management Service Application"
+        AppPool        = "SharePoint web services"
         DatabaseServer = "SQL01.contoso.com"
-        DatabaseName = "SP_ManagedMetadata"
+        DatabaseName   = "SP_ManagedMetadata"
+        Ensure         = "Present"
 }
 

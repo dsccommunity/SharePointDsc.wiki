@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **UserProfileServiceAppName** | Key | string | The name of the user profile service for this sync instance | |
-| **Ensure** | Required | string | Present to ensure the service is running, absent to ensure it is not | Present, Absent|
+| **Ensure** | Write | string | Present to ensure the service is running, absent to ensure it is not | Present, Absent|
 | **FarmAccount** | Required | String | The farm account, which is needed to provision the service app | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 

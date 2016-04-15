@@ -4,8 +4,11 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the search service application | |
 | **ApplicationPool** | Required | string | The application pool that it should run in | |
+| **SearchCenterUrl** | Write | string | The URL of the enterprise search center site collection | |
 | **DatabaseName** | Write | string | The name of the database (noting that some search databases will use this as a prefix) | |
 | **DatabaseServer** | Write | string | The server that host the databases for this service application | |
+| **DefaultContentAccessAccount** | Write | String | The default content access account for this search service app | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

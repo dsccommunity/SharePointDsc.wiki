@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | string | The name of the database for the service | |
 | **DatabaseServer** | Key | string | The name of the database server for the database | |
-| **Enabled** | Required | boolean | Is the state service enabled | |
+| **Ensure** | Write | string | Present is the state service should be enabled, absent if it should be disabled | Present, Absent|
 | **SessionTimeout** | Write | uint32 | What is the timeout on sessions | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
@@ -20,7 +20,7 @@ If session timeout is not provided it will default to 60.
     {
         DatabaseName         = "SP_StateService"
         DatabaseServer       = "SQL.test.domain"
-        Enabled              = $true
+        Ensure               = "Present"
         PsDscRunAsCredential = $InstallAccount
     }
 

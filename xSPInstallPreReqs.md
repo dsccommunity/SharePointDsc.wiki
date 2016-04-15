@@ -4,6 +4,7 @@
 | --- | --- | --- | --- | --- |
 | **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe | |
 | **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not | |
+| **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update | |
 | **SQLNCli** | Write | String | The path to the installer for this prerequisite | |
 | **PowerShell** | Write | String | The path to the installer for this prerequisite | |
 | **NETFX** | Write | String | The path to the installer for this prerequisite | |
@@ -21,7 +22,7 @@
 | **KB3092423** | Write | String | The path to the installer for this prerequisite | |
 | **ODBC** | Write | String | The path to the installer for this prerequisite | |
 | **DotNet452** | Write | String | The path to the installer for this prerequisite | |
-| **Ensure** | Required | string | Present to install the prerequisites. Absent is currently not supported | Present, Absent|
+| **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported | Present, Absent|
 
 **Description**
 
@@ -29,7 +30,8 @@ This resource is responsible for ensuring the installation of all SharePoint pre
 It makes use of the PrerequisiteInstaller.exe file that is part of the SharePoint binaries, and will install the required Windows features as well as additional software.
 The OnlineMode boolean will tell the prerequisite installer which mode to run in, if it is online you do not need to list any other parameters for this resource.
 If you do not use online mode, you must include all other parameters to specify where the installation files are located. 
-These additional parameters map directly to the options passed to prerequisiteinstaller.exe.
+These additional parameters map directly to the options passed to prerequisiteinstaller.exe. 
+For installations with no connectivity to Windows Update, use the SXSpath parameter to specify the path to the SXS store of your Windows Server install media.
 
 Additionally, the process of installing the prerequisites on a Windows Server usually results in 2-3 restarts of the system being required. To ensure the DSC configuration is able to restart the server when needed, ensure the below settings for the local configuration manager are included in your DSC file.
 
@@ -54,6 +56,7 @@ Offline example:
     {
         InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
         OnlineMode        = $false
+        SXSpath          = "c:\SPInstall\Windows2012r2-SXS"
         SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
         PowerShell        = "C:\SPInstall\prerequisiteinstallerfiles\Windows6.1-KB2506143-x64.msu"
         NETFX             = "C:\SPInstall\prerequisiteinstallerfiles\dotNetFx45_Full_setup.exe"

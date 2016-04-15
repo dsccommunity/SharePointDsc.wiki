@@ -2,9 +2,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **BinaryDir** | Key | String | The direcotry that contains all of the SharePoint binaries | |
+| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries | |
 | **ProductKey** | Required | String | The product key to use during the installation | |
-| **Ensure** | Required | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
+| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
+| **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults | |
+| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
 
 **Description**
 
@@ -23,7 +25,8 @@ This module depends on the prerequisites already being installed, which can be d
 
 **Installing SharePoint Foundation 2013**
 
-Currently SharePoint Foundation is not supported by xSPInstall (see [Issue #81](https://github.com/PowerShell/xSharePoint/issues/81) for the details). A workaround for this is to use the package resource as demonstrated below.
+SharePoint Foundation 2013 is not supported by xSPInstall (see [Issue #81](https://github.com/PowerShell/xSharePoint/issues/81) for the details). 
+A workaround for this is to use the package resource as demonstrated below.
 
     Package InstallSharePointFoundation
     {

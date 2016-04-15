@@ -6,6 +6,7 @@
 | **ApplicationPool** | Required | String | The application pool it should run in | |
 | **DatabaseName** | Write | string | Name of the database to create for the service app | |
 | **DatabaseServer** | Write | String | Name of the database server to host the database on | |
+| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -24,5 +25,6 @@ Database names or server name will not be changed if the configuration does not 
         DatabaseName    = "SP_BCS"
         DatabaseServer  = $DatabaseServer
         InstallAccount  = $InstallAccount
+        Ensure          = "Present"
     }
 

@@ -6,6 +6,8 @@
 | **ApplicationPool** | Required | string | The application pool that the service app will use | |
 | **DatabaseServer** | Write | string | The name of the database server which will host the application | |
 | **DatabaseName** | Write | string | The name of the database for the service application | |
+| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
+| **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**

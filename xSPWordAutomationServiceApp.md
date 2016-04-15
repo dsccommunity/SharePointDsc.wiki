@@ -3,7 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | THe name of the service application | |
-| **Ensure** | Required | string | Present to ensure the app exists, absent to ensure that it does not | Present, Absent|
+| **Ensure** | Write | string | Present to ensure the app exists, absent to ensure that it does not | Present, Absent|
 | **ApplicationPool** | Write | string | The name of the application pool to run the service app in | |
 | **DatabaseName** | Write | string | The name of the database for the service app | |
 | **DatabaseServer** | Write | string | The name of the server that will host the database | |

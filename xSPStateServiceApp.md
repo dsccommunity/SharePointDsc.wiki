@@ -6,6 +6,7 @@
 | **DatabaseCredentials** | Write | String | The database credentials for accessing the database | |
 | **DatabaseName** | Required | string | The name of the database for the service app | |
 | **DatabaseServer** | Write | string | The name of the database server | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -19,6 +20,7 @@ The database specific parameters are only used during initial provisioning of th
     {
         Name                 = "State Service Application"
         DatabaseName         = "SP_State"
+        Ensure               = "Present"
         PsDscRunAsCredential = $InstallAccount
     }
 

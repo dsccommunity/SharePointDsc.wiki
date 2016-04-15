@@ -11,6 +11,7 @@
 | **UsageLogLocation** | Write | string | The location on each server to store the log files | |
 | **UsageLogMaxFileSizeKB** | Write | uint32 | The maximum file size for log files in KB | |
 | **UsageLogMaxSpaceGB** | Write | uint32 | The total space of all log files on disk in GB | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -27,6 +28,7 @@ The database settings are only used for initial provisioning, but the usage sett
         UsageLogCutTime       = 5
         UsageLogLocation      = "L:\UsageLogs"
         UsageLogMaxFileSizeKB = 1024
+        Ensure                = "Present"
         InstallAccount        = $InstallAccount
     }
 

@@ -4,10 +4,10 @@
 | --- | --- | --- | --- | --- |
 | **Url** | Key | string | The URL of the site collection | |
 | **OwnerAlias** | Required | string | The username of the site collection administrator | |
-| **CompatibilityLevel** | Write | uint32 | The compatability level of the site | |
+| **CompatibilityLevel** | Write | uint32 | The compatibility level of the site | |
 | **ContentDatabase** | Write | string | The name of the content database to create the site in | |
 | **Description** | Write | string | The description to apply to the site collection | |
-| **HostHeaderWebApplication** | Write | string | The URL of the host header web application to crete this site in | |
+| **HostHeaderWebApplication** | Write | string | The URL of the host header web application to create this site in | |
 | **Language** | Write | uint32 | The language code of the site | |
 | **Name** | Write | string | The display name of the site collection | |
 | **OwnerEmail** | Write | string | The email address of the site collection administrator | |

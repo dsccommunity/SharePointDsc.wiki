@@ -3,12 +3,12 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the work management service application | |
-| **Ensure** | write | string | Present to ensure the app exists, absent to ensure it is removed | Present, Absent|
-| **ApplicationPool** | write | String | The name of the application pool this will run in | |
-| **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | uint32 | The minimum amount of time bween EWA sync subscription searches | |
+| **Ensure** | Write | string | Present to ensure the app exists, Absent to ensure it is removed | Present, Absent|
+| **ApplicationPool** | Write | String | The name of the application pool this will run in | |
+| **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | uint32 | The minimum amount of time bween EWS sync subscription searches | |
 | **MinimumTimeBetweenProviderRefreshes** | Write | uint32 | The minimum time between provider refreshes | |
 | **MinimumTimeBetweenSearchQueries** | Write | uint32 | The minimum time between search queries | |
-| **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | uint32 | The number of sunscription syncronisations per EWS sync run | |
+| **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | uint32 | The number of subscription syncronisations per EWS sync run | |
 | **NumberOfUsersEwsSyncWillProcessAtOnce** | Write | uint32 | How many users will EWS calls include at once | |
 | **NumberOfUsersPerEwsSyncBatch** | Write | uint32 | How many users are included in a batch for EWS | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |

@@ -2,7 +2,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the sercure store service app | |
+| **Name** | Key | string | The name of the secure store service app | |
 | **ApplicationPool** | Required | string | The name of the application pool it will run in | |
 | **AuditingEnabled** | Required | boolean | Is auditing enabled for this service app | |
 | **AuditlogMaxSize** | Write | uint32 | What is the maximum size of the audit log in MB | |
@@ -13,6 +13,7 @@
 | **FailoverDatabaseServer** | Write | string | The name of the database server hosting a failover instance of the database | |
 | **PartitionMode** | Write | boolean | Is partition mode enabled for this service app | |
 | **Sharing** | Write | boolean | Is sharing enabled for this service app | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -30,5 +31,6 @@ The parameters passed in (except those related to database specifics) are valida
         AuditlogMaxSize = 30
         DatabaseName    = "SP_SecureStore"
         InstallAccount  = $InstallAccount
+        Ensure          = "Present"
     }
 

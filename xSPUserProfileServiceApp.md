@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the user profile service | |
 | **ApplicationPool** | Required | string | The name of the application pool to run the service app in | |
-| **FarmAccount** | Required | String | The farm account to use when provisioning the app | |
+| **FarmAccount** | Write | String | The farm account to use when provisioning the app | |
 | **MySiteHostLocation** | Write | string | The URL of the my site host collection | |
 | **ProfileDBName** | Write | string | The name of the profile database | |
 | **ProfileDBServer** | Write | string | The name of the server to host the profile database | |
@@ -12,6 +12,7 @@
 | **SocialDBServer** | Write | string | The name of the database server to host the social database | |
 | **SyncDBName** | Write | string | The name of the sync database | |
 | **SyncDBServer** | Write | string | The name of the database server to host the sync database | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
