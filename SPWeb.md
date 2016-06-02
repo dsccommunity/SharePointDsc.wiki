@@ -1,0 +1,35 @@
+﻿**Parameters**
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The URL of the web | |
+| **Ensure** | Write | string | Present if the web should exist or Absent if it should be removed | Present, Absent|
+| **Description** | Write | string | The description to apply to the web | |
+| **Name** | Write | string | The Name of the web | |
+| **Language** | Write | uint32 | The Lanhuage (LCID) of the web | |
+| **Template** | Write | string | The WebTemplate to use to create the web | |
+| **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. | |
+| **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. | |
+| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
+| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+
+**Description**
+
+This resource will provision a SPWeb based on the settings that are passed through. 
+These settings map to the New-SPWeb cmdlet and accept the same values and types. 
+
+**Example**
+
+    SPWeb TeamSite
+    {
+        Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
+        Name                     = "Team Sites"
+        Ensure                   = "Present"
+        Description              = "A place to share documents with your team."
+        Template                 = "STS#0"
+        Language                 = 1033
+        AddToTopNav              = $true
+        PsDscRunAsCredential     = $InstallAccount
+    }
+

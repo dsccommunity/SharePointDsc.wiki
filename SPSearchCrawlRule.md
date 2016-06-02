@@ -1,0 +1,42 @@
+﻿**Parameters**
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Path** | Key | string | The name of the search service application | |
+| **ServiceAppName** | Required | string | The name of the search service application | |
+| **AuthenticationType** | Write | string | Authentication type used by the crawl rule | DefaultRuleAccess, BasicAccountRuleAccess, CertificateRuleAccess, NTLMAccountRuleAccess, FormRuleAccess, CookieRuleAccess, AnonymousAccess|
+| **RuleType** | Write | string | The type of the rule | InclusionRule, ExclusionRule|
+| **CrawlConfigurationRules** | Write | string | The configuration options for this rule | FollowLinksNoPageCrawl, CrawlComplexUrls, CrawlAsHTTP|
+| **AuthenticationCredentials** | Write | String | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) | |
+| **CertificateName** | Write | string | The certificate used for this crawl rule (used for type CertificateRuleAccess) | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+
+**Description**
+
+This resource is responsible for managing the search crawl rules in the search service application.
+You can create new rules, change existing rules and remove existing rules.
+
+**Example**
+
+    SPSearchCrawlRule IntranetCrawlAccount
+    {
+        Path = "https://intranet.sharepoint.contoso.com"
+        ServiceAppName = "Search Service Application"
+        Ensure = "Present"
+        RuleType = "InclusionRule"
+        CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
+        AuthenticationType = "DefaultRuleAccess"
+    }
+
+    SPSearchCrawlRule IntranetCrawlAccountCertificate
+    {
+        Path = "https://intranet.sharepoint.contoso.com"
+        ServiceAppName = "Search Service Application"
+        Ensure = "Present"
+        RuleType = "InclusionRule"
+        CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
+        AuthenticationType = "CertificateRuleAccess"
+        CertificateName = "Certificate Name"
+    }
+

@@ -1,4 +1,4 @@
-If you are keen to make xSharePoint better, why not consider contributing your work to the project? Every little change helps us make a better resource for everyone to use, and we would love to have contributions from the community. 
+If you are keen to make SharePointDsc better, why not consider contributing your work to the project? Every little change helps us make a better resource for everyone to use, and we would love to have contributions from the community. 
 
 ## Use GitHub, Git, and this repository
 
