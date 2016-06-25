@@ -1,0 +1,28 @@
+﻿**Parameters**
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Zone** | Key | string | The zone for this binding | Internal-HTTP, Internal-HTTPS, External-HTTP, External-HTTPS|
+| **DnsName** | Required | string | The DNS name of the server/s that are running Office Web Apps | |
+| **Ensure** | Write | string | Present ensures the binding for this zone exists, absent ensures it doesn't | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+
+**Description**
+
+This resource will create a binding to an Office Online Server (formerly known as Office Web Apps). 
+The DnsName property can be a single server name, or a FQDN of a load balanced end point that will direct traffic to a farm.
+
+NOTE: This resource is designed to be used where all WOPI bindings will be targeted to the same Office Online Server farm.
+If used on a clean environment, the new bindings will all point to the one DNS Name.
+If used on an existing configuration that does not follow this rule, it will match only the first DNS name it finds in the list of bindings.
+
+**Example**
+
+    SPOfficeOnlineServerBinding OosBinding 
+    {
+        Zone                 = "internal-https"
+        DnsName              = "webapps.contoso.com"
+        Ensure               = "Present"
+        PsDscRunAsCredential = $SetupAccount
+    }
+
