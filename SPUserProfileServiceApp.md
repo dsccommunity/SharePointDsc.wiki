@@ -12,6 +12,7 @@
 | **SocialDBServer** | Write | string | The name of the database server to host the social database | |
 | **SyncDBName** | Write | string | The name of the sync database | |
 | **SyncDBServer** | Write | string | The name of the database server to host the sync database | |
+| **EnableNetBIOS** | Write | boolean | Whether Farm should resolve NetBIOS domain names | |
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
@@ -35,6 +36,7 @@ This is done to ensure that the databases are created with the correct schema ow
         SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
         SyncDBName           = "SP_ProfileSync"
         SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
+        EnableNetBIOS        = $false
         FarmAccount          = $FarmAccount
         PsDscRunAsCredential = $SetupAccount
     }

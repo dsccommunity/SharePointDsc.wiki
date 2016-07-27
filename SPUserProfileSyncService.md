@@ -5,6 +5,7 @@
 | **UserProfileServiceAppName** | Key | string | The name of the user profile service for this sync instance | |
 | **Ensure** | Write | string | Present to ensure the service is running, absent to ensure it is not | Present, Absent|
 | **FarmAccount** | Required | String | The farm account, which is needed to provision the service app | |
+| **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
 
 **Description**
@@ -21,6 +22,7 @@ Therefore this resource will add the FarmAccount credential to the local adminis
         UserProfileServiceAppName   = "User Profile Service Application"
         Ensure                      = "Present"
         FarmAccount                 = $FarmAccount
+        RunOnlyWhenWriteable        = $true
         InstallAccount              = $InstallAccount
     }
 

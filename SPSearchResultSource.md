@@ -1,0 +1,25 @@
+﻿**Parameters**
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | The name of the result source | |
+| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with | |
+| **Query** | Required | String | The query to pass to the provider source | |
+| **ProviderType** | Required | String | The provider type to use for the result source | Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
+| **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
+| **Ensure** | Write | string | Present if the result source should exist, absent if it should not | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+
+**Description**
+
+This resoruce 
+**Example**
+
+    SPSearchResultSource RemoteSharePointFarm
+    {
+        Name = "External SharePoint results"
+        SearchServiceAppName = "Search Service Application"
+        Query = "{searchTerms}"
+        ProviderType = "Remote SharePoint Provider"
+    }
+
