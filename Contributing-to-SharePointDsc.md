@@ -8,10 +8,13 @@ We follow all of the standard contribution guidelines for DSC resources [outline
 
 ### Dynamic documentation
 
-In the resources provided by SharePointDsc, we include additional documentation as comments inside the schema mof files ([this example from SPCreateFarm](https://github.com/PowerShell/xSharePoint/blob/dev/Modules/SharePointDsc/DSCResources/MSFT_SPCreateFarm/MSFT_SPCreateFarm.schema.mof) demonstrates this). This is then used along with the description and other metadata properties in the schema to dynamically generate our wiki page content as well as the help inside the PowerShell module. Any changes that add or modify a DSC resource schema should ensure the schema has the following:
+With over 70 resources in our module, we want to keep the documentation work light. To aid this, we are generating our documentation dynamically. Therefore for each DSC resource we have, the following items must be completed so we can generate these.
 
- * A commented section directly above the schema it described that uses markdown formatting to include a description and an example of how this resource is used
- * Description properties on all properties that explain what the property does
+1. in the folder for the resource place a readme.md file that contains heading 'Description' and a text description of the module
+2. in the schema.mof file for the resource ensure that there are description attributes on all properties
+3. generate examples for the resource in the Examples/resources/[resource name] folder, using PowerShell help syntax to describe the example at the top of the file. These should be a complete configuration that can run, the configuration must be called "example" and it must only take parameters of PSCredential types. This will allow our unit tests to validate the examples as part of our build process
+
+With these items in place, we can dynamically generate the help files for PowerShell as well as this wiki if these items are completed.
 
 ### Testing against SharePoint 2013 and SharePoint 2016
 
