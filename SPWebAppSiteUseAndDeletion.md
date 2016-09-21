@@ -7,22 +7,43 @@
 | **UnusedSiteNotificationPeriod** | Write | uint32 | How many days should pass before a site is flagged as unused | |
 | **AutomaticallyDeleteUnusedSiteCollections** | Write | boolean | Should unused site collection be automatically deleted | |
 | **UnusedSiteNotificationsBeforeDeletion** | Write | uint32 | How many days before an unused site is deleted should an email be sent to the owner | |
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is responsible for controlling the Site Use and Deletion settings on a specific web application.
-You can enable or disable the Site Use and Deletion feature, specify the amount of days after which the alerts are being send, if sites have to be deleted automatically and if so after how many days this has to be done.
+This resource is responsible for controlling the Site Use and Deletion settings on a 
+specific web application. You can enable or disable the Site Use and Deletion feature, 
+specify the amount of days after which the alerts are being send, if sites have to be 
+deleted automatically and if so after how many days this has to be done.
 
-**Example**
+**Examples**
 
-    SPWebAppSiteUseAndDeletion ConfigureSiteUseAndDeletion
+
+***Example 1***
+
+This example shows how to apply site use and deletion settings to the specified web applicaiton
+
+
+    Configuration Example 
     {
-        Url                                      = "http://example.contoso.local"
-        SendUnusedSiteCollectionNotifications    = $true
-        UnusedSiteNotificationPeriod             = 90
-        AutomaticallyDeleteUnusedSiteCollections = $true
-        UnusedSiteNotificationsBeforeDeletion    = 24
-        PsDscRunAsCredential                     = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWebAppSiteUseAndDeletion ConfigureSiteUseAndDeletion
+            {
+                Url                                      = "http://example.contoso.local"
+                SendUnusedSiteCollectionNotifications    = $true
+                UnusedSiteNotificationPeriod             = 90
+                AutomaticallyDeleteUnusedSiteCollections = $true
+                UnusedSiteNotificationsBeforeDeletion    = 24
+                PsDscRunAsCredential                     = $SetupAccount
+            }
+        }
     }
+
 

@@ -8,49 +8,95 @@
 | **MembersToExclude** | Write | String | List of all accounts that are not allowed to have Shell Admin permissions | |
 | **ContentDatabases** | Write | String | Shell Admin configuration of Content Databases | |
 | **AllContentDatabases** | Write | Boolean | Specify if all content databases must get the same config as the general config | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is used to manage the users with Shell Admin permissions.
-There are a number of approaches to how this can be implemented.
-The "Members" property will set a specific list of members for the group, making sure that every user/group in the list is in the group and all others that are members and who are not in this list will be removed.
-The "MembersToInclude" and "MembersToExclude" properties will allow you to control a specific set of users to add or remove, without changing any other members that are in the group already that may not be specified here, allowing for some manual management outside of this configuration resource.
-The "ContentDatabases" and "AllContentDatabases" properties will allow you to control the permissions on Content Databases.
+This resource is used to manage the users with Shell Admin permissions. There are a 
+number of approaches to how this can be implemented. The "Members" property will set 
+a specific list of members for the group, making sure that every user/group in the 
+list is in the group and all others that are members and who are not in this list will 
+be removed. The "MembersToInclude" and "MembersToExclude" properties will allow you to 
+control a specific set of users to add or remove, without changing any other members 
+that are in the group already that may not be specified here, allowing for some manual 
+management outside of this configuration resource. The "ContentDatabases" and 
+"AllContentDatabases" properties will allow you to control the permissions on Content 
+Databases.
 
 Requirements:
-At least one of the Members, MemberToInclude or MembersToExclude properties needs to be specified.
-Do not combine the Members property with the MemberToInclude and MembersToExclude properties.
-Do not combine the ContentDatabase property with the AllContentDatabases property.
+ * At least one of the Members, MemberToInclude or MembersToExclude properties needs to 
+ be specified.
+ * Do not combine the Members property with the MemberToInclude and MembersToExclude 
+ properties.
+ * Do not combine the ContentDatabase property with the AllContentDatabases property.
 
 Notes:
-1.) If a content database is created using the Central Admin, the farm account is the owner of that content database in SQL Server.
-When this is true, you cannot add it to the Shell Admins (common for AllContentDatabases parameter) and the resource will throw an error.
-Workaround: Change database owner in SQL Server.
+1.) If a content database is created using the Central Admin, the farm account is the 
+owner of that content database in SQL Server. When this is true, you cannot add it to 
+the Shell Admins (common for AllContentDatabases parameter) and the resource will throw 
+an error. Workaround: Change database owner in SQL Server.
 
-**Example**
+**Examples**
 
-    SPShellAdmins ShellAdmins
+
+***Example 1***
+
+This example gives admin access to the specified users for the local farm as well as
+all content databases in the local farm.
+
+
+    Configuration Example 
     {
-        Name                = "Shell Admins"
-        Members             = "CONTOSO\user1", "CONTOSO\user2"
-        AllContentDatabases = $true
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPShellAdmins ShellAdmins
+            {
+                Name                = "Shell Admins"
+                Members             = "CONTOSO\user1", "CONTOSO\user2"
+                AllContentDatabases = $true
+            }
+        }
     }
 
-    SPShellAdmins ShellAdmins
+
+***Example 2***
+
+This example gives admin access to the specified users for the local farm as well as
+all content databases in the local farm.
+
+
+    Configuration Example 
     {
-        Name                = "Shell Admins"
-        Members             = "CONTOSO\user1", "CONTOSO\user2"
-        ContentDatabases    = @(
-            @(MSFT_SPContentDatabasePermissions {
-                Name = "SharePoint_Content_1"
-                Members = "CONTOSO\user2", "CONTOSO\user3"
-            })
-            @(MSFT_SPContentDatabasePermissions {
-                Name = "SharePoint_Content_2"
-                Members = "CONTOSO\user3", "CONTOSO\user4"
-            })
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
         )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPShellAdmins ShellAdmins
+            {
+                Name                = "Shell Admins"
+                Members             = "CONTOSO\user1", "CONTOSO\user2"
+                ContentDatabases    = @(
+                    @(MSFT_SPContentDatabasePermissions {
+                        Name = "SharePoint_Content_1"
+                        Members = "CONTOSO\user2", "CONTOSO\user3"
+                    })
+                    @(MSFT_SPContentDatabasePermissions {
+                        Name = "SharePoint_Content_2"
+                        Members = "CONTOSO\user3", "CONTOSO\user4"
+                    })
+                )
+            }
+        }
     }
 
 

@@ -6,25 +6,76 @@
 | **Blocked** | write | string | This is a fixed list to use for blocked file types in this web app | |
 | **EnsureBlocked** | write | string | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list | |
 | **EnsureAllowed** | write | string | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list | |
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is responsible for controlling the blocked file type setting on a specific web application.
-It has two modes of operation, the first is to use the "blocked" property, where you are able to define a specific list of file types that will be blocked.
-In this mode when it is detected that the list does not match the local farm, it is set to match this list exactly.
-The second mode is to use the "EnsureBlocked" and "EnsureAllowed" properties.
-EnsureBlocked will check to make sure that the specified file types are on the list, and if not they will be added.
-EnsureAllowed checks to make sure that a file type is not on the list, and if it is it will be removed.
-Both of these properties will only make changes to the file types in their list and will leave the full list as it is otherwise, whereas the blocked property resets the list in full.
+This resource is responsible for controlling the blocked file type setting on a 
+specific web application. It has two modes of operation, the first is to use the 
+"blocked" property, where you are able to define a specific list of file types that 
+will be blocked. In this mode when it is detected that the list does not match the 
+local farm, it is set to match this list exactly. The second mode is to use the 
+"EnsureBlocked" and "EnsureAllowed" properties. EnsureBlocked will check to make 
+sure that the specified file types are on the list, and if not they will be added. 
+EnsureAllowed checks to make sure that a file type is not on the list, and if it is 
+it will be removed. Both of these properties will only make changes to the file types 
+in their list and will leave the full list as it is otherwise, whereas the blocked 
+property resets the list in full.
 
-**Example**
+**Examples**
 
-    SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
+
+***Example 1***
+
+This example shows how to ensure that specific file types are always blocked while 
+others will always be allowed. Any file types not mentioned in this config will be
+able to be managed manually.
+
+
+    Configuration Example 
     {
-        Url                    = "Shttp://exmaple.contoso.local"
-        EnsureBlocked          = @("exe", "dll", "msi")
-        EnsureAllowed          = @("pdf", "docx", "xlsx")
-        PsDscRunAsCredential   = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
+            {
+                Url                    = "http://exmaple.contoso.local"
+                EnsureBlocked          = @("exe", "dll", "msi")
+                EnsureAllowed          = @("pdf", "docx", "xlsx")
+                PsDscRunAsCredential   = $SetupAccount
+            }
+        }
     }
+
+
+***Example 2***
+
+This example shows how to ensure that the blocked file type list always
+specifically matches this list.
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
+            {
+                Url                    = "http://exmaple.contoso.local"
+                Blocked                = @("exe", "dll", "msi")
+                PsDscRunAsCredential   = $SetupAccount
+            }
+        }
+    }
+
 

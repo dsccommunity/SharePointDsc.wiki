@@ -8,21 +8,41 @@
 | **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning | |
 | **TimeoutDuration** | Write | Uint16 | What is the timeout for an AV scan in seconds | |
 | **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is used to set the global antivirus settings for the local farm.
-These settings will be used to control the behavior of an external anti-virus scanning tool that is able to integrate with SharePoint.
-Note that this will not scan documents for viruses on it's own, an external tool still needs to be installed on the servers that integrates with SharePoint.
+This resource is used to set the global antivirus settings for the local farm. These settings 
+will be used to control the behavior of an external anti-virus scanning tool that is able to 
+integrate with SharePoint. Note that this will not scan documents for viruses on it's own, an 
+external tool still needs to be installed on the servers that integrates with SharePoint.
 
-**Example**
+**Examples**
 
-    SPAntivirusSettings AVSettings
+
+***Example 1***
+
+This example shows how to apply specific anti-virus configuration to the farm
+
+
+    Configuration Example 
     {
-        ScanOnDownload        = $true
-        ScanOnUpload          = $true
-        AllowDownloadInfected = $false
-        AttemptToClean        = $false
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPAntivirusSettings AVSettings
+            {
+                ScanOnDownload        = $true
+                ScanOnUpload          = $true
+                AllowDownloadInfected = $false
+                AttemptToClean        = $false
+            }
+        }
     }
+
 

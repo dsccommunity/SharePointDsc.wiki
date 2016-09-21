@@ -5,18 +5,38 @@
 | **Ensure** | Key | String | Enable or Disable IRM on this farm | Present, Absent|
 | **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
 | **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
 This resource is used to manipulate the IRM settings in SharePoint, integrating it with AD RMS
 
-**Example**
+**Examples**
 
-    SPIrmSettings ContosoRMS
+
+***Example 1***
+
+This example shows how to apply the RMS settings to a local farm, pointing to
+a specific RMS server
+
+
+    Configuration Example 
     {
-      Ensure = "Present"
-      RMSserver = "https://rms.contoso.com"    
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPIrmSettings RMSSettings
+            {
+                Ensure               = "Present"
+                RMSserver            = "https://rms.contoso.com"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
 
 

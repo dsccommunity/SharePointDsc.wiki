@@ -6,20 +6,67 @@
 | **Zone** | Key | String | The Zone to use for the alternate URL | Default, Intranet, Extranet, Custom, Internet|
 | **Url** | Write | String | The new alternate URL | |
 | **Ensure** | Write | string | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is used to define an alternate access mapping URL for a specified web application.
+This resource is used to define an alternate access mapping URL for a specified web application. 
+These can be assigned to specific zones for each web application. Alternatively a URL can be 
+removed from a zone to ensure that it will remain empty and have no alternate URL. 
+
+**Examples**
 
 
-**Example**
+***Example 1***
 
-    SPAlternateUrl CentralAdminAAM
+This example shows how to add a new alternate URL to a specific web application
+
+
+    Configuration Example 
     {
-        WebAppUrl            = "http://sharepoint1:9999"
-        Zone                 = "Intranet"
-        Url                  = "https://admin.sharepoint.contoso.com"
-        PsDscRunAsCredential = $SPSetupAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPAlternateUrl CentralAdminAAM
+            {
+                WebAppUrl            = "http://sharepoint1:9999"
+                Zone                 = "Intranet"
+                Url                  = "https://admin.sharepoint.contoso.com"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
+
+***Example 2***
+
+This example shows how to remove an alternate URL from a specified zone for a specific
+web application.
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPAlternateUrl CentralAdminAAM
+            {
+                WebAppUrl            = "http://sharepoint1:9999"
+                Zone                 = "Intranet"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+
 

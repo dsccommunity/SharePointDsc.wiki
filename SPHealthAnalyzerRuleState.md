@@ -7,22 +7,41 @@
 | **RuleScope** | Write | String | What is the scope of this rule | All Servers, Any Server|
 | **Schedule** | Write | String | How often should the rule check | Hourly, Daily, Weekly, Monthly, OnDemandOnly|
 | **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is used to configure Health Analyzer rules for the local farm.
-The resource is able to enable/disable and configure the specified rule.
+This resource is used to configure Health Analyzer rules for the local farm. The 
+resource is able to enable/disable and configure the specified rule.
 
-**Example**
+**Examples**
 
-    SPHealthAnalyzerRuleState DisableDiskSpaceRule
+
+***Example 1***
+
+This example shows how to disable a health analyzer rule 
+
+
+    Configuration Example 
     {
-        Name = "Drives are at risk of running out of free space."
-        Enabled = $true
-        RuleScope   = "All Servers"
-        Schedule = "Daily"
-        FixAutomatically = $false
-        InstallAccount = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPHealthAnalyzerRuleState DisableDiskSpaceRule
+            {
+                Name = "Drives are at risk of running out of free space."
+                Enabled = $false
+                RuleScope   = "All Servers"
+                Schedule = "Daily"
+                FixAutomatically = $false
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
 

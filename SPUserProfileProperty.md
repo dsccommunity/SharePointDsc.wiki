@@ -25,46 +25,70 @@
 | **TermStore** | Write | string | The name of the term store to look up managed terms from | |
 | **TermGroup** | Write | string | The name of the term store group that terms are in for this field | |
 | **TermSet** | Write | string | The name of the term set to allow values to be selected from | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource will create a property in a user profile service application. 
-It creates, update or delete a property using the parameters that are passed in to it .
+This resource will create a property in a user profile service application. It 
+creates, update or delete a property using the parameters that are passed in to 
+it.
 
-The parameter DisplayOrder is absolute. ie.: If you want it to be placed as the 5th field of section Bla, which has propertyName value of 5000 then your DisplayOrder needs to be 5005
-If no DisplayOrder is added then SharePoint adds it as the last property of section X.
+The parameter DisplayOrder is absolute. ie.: If you want it to be placed as the 
+5th field of section Bla, which has propertyName value of 5000 then your DisplayOrder 
+needs to be 5005. If no DisplayOrder is added then SharePoint adds it as the last 
+property of section X.
 
 Length is only relevant if Field type is "String".
 
-This Resource  doesn't currently support removing existing user profile properties
+This Resource doesn't currently support removing existing user profile properties.
 
-**Example**
-SPUserProfileProperty WorkEmailProperty
-{
-    Name = "WorkEmail2"
-    Ensure = "Present"
-    UserProfileService = "User Profile Service Application"
-    DisplayName = "Work Email"
-    Type = "Email"
-    Description = "" #implementation isn't using it yet
-    PolicySetting = "Mandatory"
-    PrivacySetting = "Public"
-    MappingConnectionName = "contoso.com"
-    MappingPropertyName = "mail"
-    MappingDirection = "Import"
-    Length = 10
-    DisplayOrder =25 
-    IsEventLog =$false
-    IsVisibleOnEditor=$true
-    IsVisibleOnViewer = $true
-    IsUserEditable = $true
-    IsAlias = $false 
-    IsSearchable = $false 
-    TermStore = ""
-    TermGroup = ""
-    TermSet = "" 
-    UserOverridePrivacy = $false
-}
+**Examples**
+
+
+***Example 1***
+
+This example deploys/updates the WorkEmail2 property in the user profile service
+app
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPUserProfileProperty WorkEmailProperty
+            {
+                Name = "WorkEmail2"
+                Ensure = "Present"
+                UserProfileService = "User Profile Service Application"
+                DisplayName = "Work Email"
+                Type = "Email"
+                Description = "" #implementation isn't using it yet
+                PolicySetting = "Mandatory"
+                PrivacySetting = "Public"
+                MappingConnectionName = "contoso.com"
+                MappingPropertyName = "mail"
+                MappingDirection = "Import"
+                Length = 10
+                DisplayOrder =25 
+                IsEventLog =$false
+                IsVisibleOnEditor=$true
+                IsVisibleOnViewer = $true
+                IsUserEditable = $true
+                IsAlias = $false 
+                IsSearchable = $false 
+                TermStore = ""
+                TermGroup = ""
+                TermSet = "" 
+                UserOverridePrivacy = $false
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
 
 

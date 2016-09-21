@@ -12,26 +12,52 @@
 | **UseSSL** | Write | boolean | Should SSL be used for the connection | |
 | **Force** | Write | boolean | Set to true to run the set method on every call to this resource | |
 | **ConnectionType** | Write | string | The type of the connection - currently only Active Directory is supported | ActiveDirectory, BusinessDataCatalog|
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource will ensure a specifc user profile sync connection is in place and that it is configured accordingly to its definition
+This resource will ensure a specifc user profile sync connection is in place and 
+that it is configured accordingly to its definition
 
 This resource currently supports AD only.
-**Example**
+**Examples**
 
-  SPUserProfileSyncConnection MainDomain
+
+***Example 1***
+
+This example adds a new user profile sync connection to the specified user 
+profile service app
+
+
+    Configuration Example 
     {
-        UserProfileService = "User Profile Service Application"
-        Forest = "contoso.com"
-        Name = "Contoso"
-        ConnectionCredentials = $connectionCredential
-        Server = "server.contoso.com"
-        UseSSL = $false
-        IncludedOUs = @("OU=SharePoint Users,DC=Contoso,DC=com")
-        ExcludedOUs = @("OU=Notes Usersa,DC=Contoso,DC=com")
-        Force = $false
-        ConnectionType = "ActiveDirectory"
-}
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount,
+
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $ConnectionAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPUserProfileSyncConnection MainDomain
+            {
+                UserProfileService = "User Profile Service Application"
+                Forest = "contoso.com"
+                Name = "Contoso"
+                ConnectionCredentials = $ConnectionAccount
+                Server = "server.contoso.com"
+                UseSSL = $false
+                IncludedOUs = @("OU=SharePoint Users,DC=Contoso,DC=com")
+                ExcludedOUs = @("OU=Notes Usersa,DC=Contoso,DC=com")
+                Force = $false
+                ConnectionType = "ActiveDirectory"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+
 

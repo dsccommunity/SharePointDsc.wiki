@@ -3,6 +3,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the secure store service app | |
+| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | string | The name of the application pool it will run in | |
 | **AuditingEnabled** | Required | boolean | Is auditing enabled for this service app | |
 | **AuditlogMaxSize** | Write | uint32 | What is the maximum size of the audit log in MB | |
@@ -14,23 +15,72 @@
 | **PartitionMode** | Write | boolean | Is partition mode enabled for this service app | |
 | **Sharing** | Write | boolean | Is sharing enabled for this service app | |
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is responsible for provisioning and configuring the secure store service application. 
-The parameters passed in (except those related to database specifics) are validated and set when the resource is run, the database values are only used in provisioning of the service application. 
+This resource is responsible for provisioning and configuring the secure store 
+service application. The parameters passed in (except those related to database 
+specifics) are validated and set when the resource is run, the database values 
+are only used in provisioning of the service application. 
 
-**Example**
+**Examples**
 
-    SPSecureStoreServiceApp SecureStoreServiceApp
+
+***Example 1***
+
+This example creates a new secure store service app.
+
+
+    Configuration Example 
     {
-        Name            = "Secure Store Service Application"
-        ApplicationPool = "SharePoint Service Applications"
-        AuditingEnabled = $true
-        AuditlogMaxSize = 30
-        DatabaseName    = "SP_SecureStore"
-        InstallAccount  = $InstallAccount
-        Ensure          = "Present"
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSecureStoreServiceApp SecureStoreServiceApp
+            {
+                Name            = "Secure Store Service Application"
+                ApplicationPool = "SharePoint Service Applications"
+                AuditingEnabled = $true
+                AuditlogMaxSize = 30
+                DatabaseName    = "SP_SecureStore"
+                InstallAccount  = $SetupAccount
+            }
+        }
     }
+
+
+***Example 2***
+
+This example removes a secure store service app. The ApplicationPool and
+AuditingEnabled parameters are required, but are not used so their values
+are able to be set to anything.
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSecureStoreServiceApp SecureStoreServiceApp
+            {
+                Name            = "Secure Store Service Application"
+                ApplicationPool = "n/a"
+                AuditingEnabled = $false
+                InstallAccount  = $SetupAccount
+                Ensure          = "Absent"
+            }
+        }
+    }
+
 

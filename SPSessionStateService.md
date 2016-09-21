@@ -6,21 +6,40 @@
 | **DatabaseServer** | Key | string | The name of the database server for the database | |
 | **Ensure** | Write | string | Present is the state service should be enabled, absent if it should be disabled | Present, Absent|
 | **SessionTimeout** | Write | uint32 | What is the timeout on sessions | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource will provision a state service app to the local farm. 
-Specify the name of the database server and database name to provision the app with, and optionally include the session timeout value.
-If session timeout is not provided it will default to 60.
+This resource will provision a state service app to the local farm. Specify the name of 
+the database server and database name to provision the app with, and optionally include 
+the session timeout value. If session timeout is not provided it will default to 60.
 
-**Example**
+**Examples**
 
-    SPSessionStateService StateServiceApp
+
+***Example 1***
+
+This example creates a new session state service on the local farm.
+
+
+    Configuration Example 
     {
-        DatabaseName         = "SP_StateService"
-        DatabaseServer       = "SQL.test.domain"
-        Ensure               = "Present"
-        PsDscRunAsCredential = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSessionStateService StateServiceApp
+            {
+                DatabaseName         = "SP_StateService"
+                DatabaseServer       = "SQL.test.domain"
+                Ensure               = "Present"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
 

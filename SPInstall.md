@@ -10,31 +10,93 @@
 
 **Description**
 
-This resource is used to install the SharePoint binaries.
-The BinaryDir parameter should point to the path that setup.exe is located (not to setup.exe itself).
-The ProductKey parameter is used to inject in to the configuration file and validate the license key during the installation process. 
-This module depends on the prerequisites already being installed, which can be done through the use of [SPInstallPreReqs](SPInstallPreReqs).
+This resource is used to install the SharePoint binaries. The BinaryDir parameter should 
+point to the path that setup.exe is located (not to setup.exe itself). The ProductKey 
+parameter is used to inject in to the configuration file and validate the license key 
+during the installation process. This module depends on the prerequisites already being 
+installed, which can be done through the use of SPInstallPreReqs.
 
-**Example**
+**Examples**
 
-    SPInstall InstallBinaries
+
+***Example 1***
+
+    This module will install SharePoint to the default locations. The binaries for
+    SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
+    C:\SPInstall\Setup.exe)
+
+
+    Configuration Example 
     {
-        BinaryDir  = "C:\SPInstall"
-        ProductKey = $ProductKey
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPInstall InstallBinaries
+            {
+                BinaryDir  = "C:\SPInstall"
+                ProductKey = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+            }
+        }
     }
 
-**Installing SharePoint Foundation 2013**
 
-SharePoint Foundation 2013 is not supported by SPInstall (see [Issue #81](https://github.com/PowerShell/xSharePoint/issues/81) for the details). 
-A workaround for this is to use the package resource as demonstrated below.
+***Example 2***
 
-    Package InstallSharePointFoundation
+This module will install SharePoint to the specific locations set for the
+InstallPath and DataPath directories. 
+
+
+    Configuration Example 
     {
-        Ensure             = "Present"
-        Name               = "Microsoft SharePoint Foundation 2013 Core"
-        Path               = "E:\SharePoint2013\Setup.exe"
-        Arguments          = "/config E:\SharePoint2013\files\setupfarmsilent\config.xml"
-        ProductID          = "90150000-1014-0000-1000-0000000FF1CE"
-        ReturnCode         = 0
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPInstall InstallBinaries
+            {
+                BinaryDir   = "D:\SharePoint\Binaries"
+                InstallPath = "D:\SharePoint\Install"
+                DataPath    = "D:\SharePoint\Data"
+                ProductKey  = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+            }
+        }
     }
+
+
+***Example 3***
+
+This module will install SharePoint Foundation 2013 to the local server
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName PSDesiredStateConfiguration
+
+        node localhost {
+            Package InstallSharePointFoundation
+            {
+                Ensure             = "Present"
+                Name               = "Microsoft SharePoint Foundation 2013 Core"
+                Path               = "E:\SharePoint2013\Setup.exe"
+                Arguments          = "/config E:\SharePoint2013\files\setupfarmsilent\config.xml"
+                ProductID          = "90150000-1014-0000-1000-0000000FF1CE"
+                ReturnCode         = 0
+            }
+        }
+    }
+
 

@@ -12,24 +12,43 @@
 | **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. | |
 | **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
 | **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
 This resource will provision a SPWeb based on the settings that are passed through. 
 These settings map to the New-SPWeb cmdlet and accept the same values and types. 
 
-**Example**
+**Examples**
 
-    SPWeb TeamSite
+
+***Example 1***
+
+This example deploys a subsite in a specific location
+
+
+    Configuration Example 
     {
-        Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
-        Name                     = "Team Sites"
-        Ensure                   = "Present"
-        Description              = "A place to share documents with your team."
-        Template                 = "STS#0"
-        Language                 = 1033
-        AddToTopNav              = $true
-        PsDscRunAsCredential     = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWeb TeamSite
+            {
+                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
+                Name                     = "Team Sites"
+                Ensure                   = "Present"
+                Description              = "A place to share documents with your team."
+                Template                 = "STS#0"
+                Language                 = 1033
+                AddToTopNav              = $true
+                PsDscRunAsCredential     = $SetupAccount
+            }
+        }
     }
+
 

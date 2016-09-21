@@ -4,21 +4,38 @@
 | --- | --- | --- | --- | --- |
 | **AppDomain** | Key | string | The domain name for apps to use in this farm | |
 | **Prefix** | Required | string | The prefix to go on to app URLs | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource will set the value for the app domain settings at the farm level.
-You can set the domain name and the prefix that is to be used for app URLs.
+This resource will set the value for the app domain settings at the farm level. You can set the 
+domain name and the prefix that is to be used for app URLs.
+
+**Examples**
 
 
-**Example**
+***Example 1***
 
-    SPAppDomain LocalFarmAppUrls
+This example shows how to apply app URLs to the current farm. 
+
+
+    Configuration Example 
     {
-        AppDomain = "contosointranetapps.com"
-        Prefix = "app"
-        PsDscRunAsCredential = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPAppDomain LocalFarmAppUrls
+            {
+                AppDomain            = "contosointranetapps.com"
+                Prefix               = "app"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
 
 

@@ -8,18 +8,48 @@
 | **ProviderType** | Required | String | The provider type to use for the result source | Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
 | **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
 | **Ensure** | Write | string | Present if the result source should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+** Description **
 
-This resoruce 
-**Example**
+This resource is used to configure search result sources in the SharePoint search
+service application. Result sources can be configured to be of the following 
+provider types:
 
-    SPSearchResultSource RemoteSharePointFarm
+ * Exchange Search Provider
+ * Local People Provider
+ * Local SharePoint Provider
+ * OpenSearch Provider
+ * Remote People Provider
+ * Remote SharePoint Provider
+
+**Examples**
+
+
+***Example 1***
+
+This example shows how to create a remote sharepoint search result source
+
+
+    Configuration Example 
     {
-        Name = "External SharePoint results"
-        SearchServiceAppName = "Search Service Application"
-        Query = "{searchTerms}"
-        ProviderType = "Remote SharePoint Provider"
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+    
+        node localhost {
+            SPSearchResultSource RemoteSharePointFarm
+            {
+                Name = "External SharePoint results"
+                SearchServiceAppName = "Search Service Application"
+                Query = "{searchTerms}"
+                ProviderType = "Remote SharePoint Provider"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
 

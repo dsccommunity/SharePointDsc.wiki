@@ -15,24 +15,46 @@
 | **SecondaryEmail** | Write | string | The secondary site collection admin email address | |
 | **SecondaryOwnerAlias** | Write | string | The secondary site collection admin username | |
 | **Template** | Write | string | The template to apply to the site collection | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource will provision a site collection to the current farm, based on the settings that are passed through. 
-These settings map to the New-SPSite cmdlet and accept the same values and types. 
+This resource will provision a site collection to the current farm, based on 
+the settings that are passed through. These settings map to the New-SPSite 
+cmdlet and accept the same values and types. 
 
-The current version of SharePointDsc is only able to check for the existence of a site collection, the additional parameters are not checked for yet, but will be in a later release
+The current version of SharePointDsc is only able to check for the existence 
+of a site collection, the additional parameters are not checked for yet, but 
+will be in a later release
 
-**Example**
+**Examples**
 
-    SPSite TeamSite
+
+***Example 1***
+
+This example creates a site collection with the provided details
+
+
+    Configuration Example 
     {
-        Url                      = "http://sharepoint.contoso.com"
-        OwnerAlias               = "CONTOSO\ExampleUser"
-        HostHeaderWebApplication = "http://spsites.contoso.com"
-        Name                     = "Team Sites"
-        Template                 = "STS#0"
-        PsDscRunAsCredential     = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSite TeamSite
+            {
+                Url                      = "http://sharepoint.contoso.com"
+                OwnerAlias               = "CONTOSO\ExampleUser"
+                HostHeaderWebApplication = "http://spsites.contoso.com"
+                Name                     = "Team Sites"
+                Template                 = "STS#0"
+                PsDscRunAsCredential     = $SetupAccount
+            }
+        }
     }
+
 

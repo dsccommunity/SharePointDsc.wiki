@@ -11,18 +11,39 @@
 **Description**
 
 This resource will apply permissions to a user profile service application. 
-These can control access to create my sites, use social features, and use tagging.
-If you want to allow all users the ability to use a specific permisisons include "Everyone" as a user in the corresponding property.
-To specify that there should be no permissions on a type, use "none"
+These can control access to create my sites, use social features, and use 
+tagging. If you want to allow all users the ability to use a specific 
+permisisons include "Everyone" as a user in the corresponding property. To 
+specify that there should be no permissions on a type, use "none"
 
-**Example**
+**Examples**
 
-    SPUserProfileServiceAppPermissions UPAPermissions
+
+***Example 1***
+
+This example applies permissions for the user profile service application to limit
+access to specific features.
+
+
+    Configuration Example 
     {
-        ProxyName            = "User Profile Service Application Proxy"
-        CreatePersonalSite   = @("DEMO\Group", "DEMO\User1")
-        FollowAndEditProfile = @("Everyone")
-        UseTagsAndNotes      = @("None")
-        PsDscRunAsCredential = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPUserProfileServiceAppPermissions UPAPermissions
+            {
+                ProxyName            = "User Profile Service Application Proxy"
+                CreatePersonalSite   = @("DEMO\Group", "DEMO\User1")
+                FollowAndEditProfile = @("Everyone")
+                UseTagsAndNotes      = @("None")
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
 

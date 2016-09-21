@@ -10,33 +10,73 @@
 | **AuthenticationCredentials** | Write | String | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) | |
 | **CertificateName** | Write | string | The certificate used for this crawl rule (used for type CertificateRuleAccess) | |
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource is responsible for managing the search crawl rules in the search service application.
-You can create new rules, change existing rules and remove existing rules.
+This resource is responsible for managing the search crawl rules in the search 
+service application. You can create new rules, change existing rules and remove 
+existing rules.
 
-**Example**
+**Examples**
 
-    SPSearchCrawlRule IntranetCrawlAccount
+
+***Example 1***
+
+This example shows how to apply settings to a sepcific URL in search
+
+
+    Configuration Example 
     {
-        Path = "https://intranet.sharepoint.contoso.com"
-        ServiceAppName = "Search Service Application"
-        Ensure = "Present"
-        RuleType = "InclusionRule"
-        CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
-        AuthenticationType = "DefaultRuleAccess"
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSearchCrawlRule IntranetCrawlAccount
+            {
+                Path = "https://intranet.sharepoint.contoso.com"
+                ServiceAppName = "Search Service Application"
+                Ensure = "Present"
+                RuleType = "InclusionRule"
+                CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
+                AuthenticationType = "DefaultRuleAccess"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
 
-    SPSearchCrawlRule IntranetCrawlAccountCertificate
+
+***Example 2***
+
+This example shows how to set a certificate for authentication to a content source
+
+
+    Configuration Example 
     {
-        Path = "https://intranet.sharepoint.contoso.com"
-        ServiceAppName = "Search Service Application"
-        Ensure = "Present"
-        RuleType = "InclusionRule"
-        CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
-        AuthenticationType = "CertificateRuleAccess"
-        CertificateName = "Certificate Name"
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSearchCrawlRule IntranetCrawlAccountCertificate
+            {
+                Path = "https://intranet.sharepoint.contoso.com"
+                ServiceAppName = "Search Service Application"
+                Ensure = "Present"
+                RuleType = "InclusionRule"
+                CrawlConfigurationRules = "FollowLinksNoPageCrawl","CrawlComplexUrls", "CrawlAsHTTP"
+                AuthenticationType = "CertificateRuleAccess"
+                CertificateName = "Certificate Name"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
     }
+
 

@@ -12,23 +12,43 @@
 | **UsageLogMaxFileSizeKB** | Write | uint32 | The maximum file size for log files in KB | |
 | **UsageLogMaxSpaceGB** | Write | uint32 | The total space of all log files on disk in GB | |
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 **Description**
 
-This resource provisions an instance of the usage and health monitoring service application.
-The database settings are only used for initial provisioning, but the usage settings can be changed and will be enforced as the resource is executed. 
+This resource provisions an instance of the usage and health monitoring service 
+application. The database settings are only used for initial provisioning, but 
+the usage settings can be changed and will be enforced as the resource is executed. 
 
-**Example**
+**Examples**
 
-    SPUsageApplication UsageApplication 
+
+***Example 1***
+
+This example deploys a usage application to the local farm
+
+
+    Configuration Example 
     {
-        Name                  = "Usage Service Application"
-        DatabaseName          = "SP_Usage"
-        UsageLogCutTime       = 5
-        UsageLogLocation      = "L:\UsageLogs"
-        UsageLogMaxFileSizeKB = 1024
-        Ensure                = "Present"
-        InstallAccount        = $InstallAccount
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPUsageApplication UsageApplication 
+            {
+                Name                  = "Usage Service Application"
+                DatabaseName          = "SP_Usage"
+                UsageLogCutTime       = 5
+                UsageLogLocation      = "L:\UsageLogs"
+                UsageLogMaxFileSizeKB = 1024
+                Ensure                = "Present"
+                InstallAccount        = $SetupAccount
+            }
+        }
     }
+
 
