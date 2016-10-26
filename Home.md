@@ -41,6 +41,7 @@ The SharePointDsc module includes the following DSC resources
  - [SPAppCatalog](SPAppCatalog)
  - [SPAppDomain](SPAppDomain)
  - [SPAppManagementServiceApp](SPAppManagementServiceApp)
+ - [SPAppStoreSettings](SPAppStoreSettings)
  - [SPBCSServiceApp](SPBCSServiceApp)
  - [SPBlobCacheSettings](SPBlobCacheSettings)
  - [SPCacheAccounts](SPCacheAccounts)

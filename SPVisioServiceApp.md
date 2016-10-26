@@ -4,6 +4,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the service application | |
 | **ApplicationPool** | Required | string | The name of the application pool to run the service app in | |
+| **ProxyName** | Write | string | The name of the Visio Service Application Proxy | |
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 

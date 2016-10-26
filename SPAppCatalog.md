@@ -16,7 +16,7 @@ the correct template (APPCATALOG#0).
 
 ***Example 1***
 
-This example shows how to apply specific anti-virus configuration to the farm
+This example shows how to configure the AppCatalog in the farm
 
 
     Configuration Example 
