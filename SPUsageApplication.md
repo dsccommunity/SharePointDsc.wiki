@@ -14,11 +14,11 @@
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource provisions an instance of the usage and health monitoring service 
-application. The database settings are only used for initial provisioning, but 
-the usage settings can be changed and will be enforced as the resource is executed. 
+This resource provisions an instance of the usage and health monitoring service
+application. The database settings are only used for initial provisioning, but
+the usage settings can be changed and will be enforced as the resource is
 
 **Examples**
 

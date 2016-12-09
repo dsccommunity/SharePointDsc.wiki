@@ -11,12 +11,13 @@
 | **Ensure** | Write | string | Present to create this database, absent to ensure it does not exist | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to add and remove Content Databases to web applications and configure 
-these databases. Note: The resource cannot be used to move the database to a different 
-SQL instance. It will throw an error when it detects that the specified SQL instance is a 
-different instance that is currently in use. 
+This resource is used to add and remove Content Databases to web applications
+and configure these databases. Note: The resource cannot be used to move the
+database to a different SQL instance. It will throw an error when it detects
+that the specified SQL instance is a different instance that is currently in
+use.
 
 **Examples**
 

@@ -6,10 +6,10 @@
 | **Prefix** | Required | string | The prefix to go on to app URLs | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will set the value for the app domain settings at the farm level. You can set the 
-domain name and the prefix that is to be used for app URLs.
+This resource will set the value for the app domain settings at the farm level.
+You can set the domain name and the prefix that is to be used for app URLs.
 
 **Examples**
 

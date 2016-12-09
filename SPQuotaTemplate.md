@@ -10,11 +10,11 @@
 | **Ensure** | Write | string | Present to create this template, absent to ensure it does not exist | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to configure quota templates in the farm. These settings will 
-be used to make sure a certain quota template exists or not. When it exists, it will 
-also make sure the settings are configured as specified.
+This resource is used to configure quota templates in the farm. These settings
+will be used to make sure a certain quota template exists or not. When it
+exists, it will also make sure the settings are configured as specified.
 
 **Examples**
 

@@ -9,12 +9,12 @@
 | **UnusedSiteNotificationsBeforeDeletion** | Write | uint32 | How many days before an unused site is deleted should an email be sent to the owner | |
 | **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for controlling the Site Use and Deletion settings on a 
-specific web application. You can enable or disable the Site Use and Deletion feature, 
-specify the amount of days after which the alerts are being send, if sites have to be 
-deleted automatically and if so after how many days this has to be done.
+This resource is responsible for controlling the Site Use and Deletion
+settings on a specific web application. You can enable or disable the Site Use
+and Deletion feature, specify the amount of days after which the alerts are
+being send, if sites have to be deleted automatically and if so after how many
 
 **Examples**
 

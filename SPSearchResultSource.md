@@ -10,18 +10,18 @@
 | **Ensure** | Write | string | Present if the result source should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-** Description **
+# Description
 
-This resource is used to configure search result sources in the SharePoint search
-service application. Result sources can be configured to be of the following 
-provider types:
+This resource is used to configure search result sources in the SharePoint
+search service application. Result sources can be configured to be of the
+following provider types:
 
- * Exchange Search Provider
- * Local People Provider
- * Local SharePoint Provider
- * OpenSearch Provider
- * Remote People Provider
- * Remote SharePoint Provider
+* Exchange Search Provider
+* Local People Provider
+* Local SharePoint Provider
+* OpenSearch Provider
+* Remote People Provider
+* Remote SharePoint Provider
 
 **Examples**
 

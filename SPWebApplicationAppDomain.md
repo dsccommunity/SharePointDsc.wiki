@@ -9,13 +9,13 @@
 | **SSL** | Write | boolean | Should apps run under SSL | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will configure the App Domain at a specific zone for the given Web 
-Application. The configuration is done per zone on the specified web application, 
-allowing for the setting of unique app domains for each extension of a web 
-application. The app prefix should still be set using the SPAppDomain resource 
-before this is applied to customise a specific zone. 
+This resource will configure the App Domain at a specific zone for the given
+Web Application. The configuration is done per zone on the specified web
+application, allowing for the setting of unique app domains for each extension
+of a web application. The app prefix should still be set using the SPAppDomain
+resource before this is applied to customise a specific zone.
 
 **Examples**
 

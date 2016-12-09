@@ -22,12 +22,12 @@
 | **ScriptErrorReportingRequireAuth** | Write | boolean | Require users to be authenticated to allow script errors to be reported | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for configuring settings to do with the diagnostic 
-(ULS) logging on servers in the farm. These settings are applied to the diagnostic 
-logging service for the farm and do not need to be applied to each server individually, 
-the settings will be propagated throughout the farm when they are set. 
+This resource is responsible for configuring settings to do with the diagnostic
+(ULS) logging on servers in the farm. These settings are applied to the
+diagnostic logging service for the farm and do not need to be applied to each
+server individually, the settings will be propagated throughout the farm when
 
 **Examples**
 

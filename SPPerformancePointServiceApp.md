@@ -10,10 +10,10 @@
 | **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for creating Performance Point Service Application 
-instances within the local SharePoint farm. The resource will provision and 
+This resource is responsible for creating Performance Point Service Application
+instances within the local SharePoint farm. The resource will provision and
 configure the Performance Point Service Application.
 
 **Examples**

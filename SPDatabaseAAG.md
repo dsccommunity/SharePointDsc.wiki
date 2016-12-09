@@ -8,11 +8,20 @@
 | **Ensure** | Write | string | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will allow specifying which SQL Server AlwaysOn Availability group a 
-resource should be in. This resource does not configure the Availability Groups on 
-SQL Server, they must already exist. It simply adds the specified database to the group.
+This resource will allow specifying which SQL Server AlwaysOn Availability
+group a resource should be in. This resource does not configure the
+Availability Groups on SQL Server, they must already exist. It simply adds
+the specified database to the group.
+
+You can add a single database name by specifying the database name, or
+multiple databases by specifying wildcards. For example:
+SP_Content* or *Content*
+
+Important:
+This resource requires the April 2014 CU to be installed. The required
+cmdlets have been added in this CU: http://support.microsoft.com/kb/2880551
 
 **Examples**
 
@@ -45,6 +54,33 @@ SQL Server, they must already exist. It simply adds the specified database to th
 
 
 ***Example 2***
+
+    This example takes existing SharePoint databases, based on the database name pattern, and puts
+    them in to the specified AlwaysOn Availability Group (AAG).
+
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPDatabaseAAG ConfigDBAAG
+            {
+                DatabaseName         = "*Content*"
+                AGName               = "MyAvailabilityGroup"
+                FileShare            = "\\SQL\Backups"
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+
+
+***Example 3***
 
     This example removes a database from the specified AlwaysOn Availability Group (AAG)
 

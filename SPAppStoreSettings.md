@@ -7,9 +7,10 @@
 | **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will configure the ability to purchase apps for both SharePoint and Office apps.
+This resource will configure the ability to purchase apps for both SharePoint
+and Office apps.
 
 **Examples**
 

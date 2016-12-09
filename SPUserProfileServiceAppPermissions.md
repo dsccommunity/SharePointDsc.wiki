@@ -8,12 +8,12 @@
 | **UseTagsAndNotes** | Required | string | A list of user principals that will have the Use tags and notes permission | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will apply permissions to a user profile service application. 
-These can control access to create my sites, use social features, and use 
-tagging. If you want to allow all users the ability to use a specific 
-permisisons include "Everyone" as a user in the corresponding property. To 
+This resource will apply permissions to a user profile service application.
+These can control access to create my sites, use social features, and use
+tagging. If you want to allow all users the ability to use a specific
+permisisons include "Everyone" as a user in the corresponding property. To
 specify that there should be no permissions on a type, use "none"
 
 **Examples**

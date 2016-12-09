@@ -14,12 +14,13 @@
 | **ConnectionType** | Write | string | The type of the connection - currently only Active Directory is supported | ActiveDirectory, BusinessDataCatalog|
 | **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will ensure a specifc user profile sync connection is in place and 
-that it is configured accordingly to its definition
+This resource will ensure a specifc user profile sync connection is in place
+and that it is configured accordingly to its definition
 
 This resource currently supports AD only.
+
 **Examples**
 
 

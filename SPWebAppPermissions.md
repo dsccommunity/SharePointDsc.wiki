@@ -9,13 +9,13 @@
 | **AllPermissions** | Write | boolean | Set all permissions | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for managing the user permissions for a web application. 
-You can either specify to set all permissions or specify individual permissions per 
-category.
+This resource is responsible for managing the user permissions for a web
+application. You can either specify to set all permissions or specify
+individual permissions per category.
 
-More info about the permission levels: https://technet.microsoft.com/en-us/library/cc721640.aspx
+More info about the permission levels:
 
 **Examples**
 

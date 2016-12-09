@@ -17,9 +17,10 @@
 | **Force** | Write | Boolean | Specify true if DSC is allowed to delete and recreate a content source to apply the correct settings, otherwise false will just report errors if a change can not be applied. | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will deploy and configure a content source in a specified search service application.
+This resource will deploy and configure a content source in a specified search
+service application.
 
 **Examples**
 

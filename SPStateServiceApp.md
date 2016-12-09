@@ -9,10 +9,10 @@
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource provisions an instance of the state service in to the local farm. 
-The database specific parameters are only used during initial provisioning of 
+This resource provisions an instance of the state service in to the local farm.
+The database specific parameters are only used during initial provisioning of
 the app, and will not change database settings beyond the initial deployment.
 
 **Examples**

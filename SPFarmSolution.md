@@ -11,14 +11,14 @@
 | **SolutionLevel** | Write | string | What compatability level should the WSP be deployed as? | 14, 15, All|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to make sure that a specific farm solution is either present or 
-absent in a farm. The solution can be deployed to one or more web application passing 
-an array of URL's to the WebApplications property. If the solution contains resources 
-scoped for web applications and no WebApplications are specified, the solution will be 
-deployed to all web applications. If the solution does not contain resources scoped for 
-web applications the property is ignored and the solution is deployed globally.
+This resource is used to make sure that a specific farm solution is either
+present or absent in a farm. The solution can be deployed to one or more web
+application passing an array of URL's to the WebApplications property. If the
+solution contains resources scoped for web applications and no WebApplications
+are specified, the solution will be deployed to all web applications. If the
+solution does not contain resources scoped for web applications the property
 
 **Examples**
 

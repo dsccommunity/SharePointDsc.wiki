@@ -7,9 +7,10 @@
 | **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to manipulate the IRM settings in SharePoint, integrating it with AD RMS
+This resource is used to manipulate the IRM settings in SharePoint, integrating
+it with AD RMS
 
 **Examples**
 

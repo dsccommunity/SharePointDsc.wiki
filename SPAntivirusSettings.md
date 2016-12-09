@@ -10,12 +10,13 @@
 | **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to set the global antivirus settings for the local farm. These settings 
-will be used to control the behavior of an external anti-virus scanning tool that is able to 
-integrate with SharePoint. Note that this will not scan documents for viruses on it's own, an 
-external tool still needs to be installed on the servers that integrates with SharePoint.
+This resource is used to set the global antivirus settings for the local farm.
+These settings will be used to control the behavior of an external anti-virus
+scanning tool that is able to integrate with SharePoint. Note that this will
+not scan documents for viruses on it's own, an external tool still needs to be
+installed on the servers that integrates with SharePoint.
 
 **Examples**
 

@@ -9,12 +9,13 @@
 | **DisplayOrder** | Write | uint32 | A number used to sort sections by | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will create a section in a user profile service application. It 
-creates, update or delete a section using the parameters that are passed in to it.
+This resource will create a section in a user profile service application. It
+creates, update or delete a section using the parameters that are passed in to
+it.
 
-If no DisplayOrder is added then SharePoint will automatically assigned an ID to it.
+If no DisplayOrder is added then SharePoint will automatically assigned an ID
 
 **Examples**
 

@@ -16,15 +16,15 @@
 | **EventHandlersEnabled** | Write | boolean | Are event handlers enabled in the web application | |
 | **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for setting web application settings that are found under the 
-"resource throttling" screen in central admin. The web application is specified through the 
-URL property, and then any combination of settings can be applied. Any settings not included 
-will be left as the default (or whatever they have been manually changed to within 
-SharePoint). Happy hour is the setting used to control the window where threshold do not 
-apply throughout the day. You can specify the start time of this window as well as how many 
-hours it will last.
+This resource is responsible for setting web application settings that are
+found under the "resource throttling" screen in central admin. The web
+application is specified through the URL property, and then any combination of
+settings can be applied. Any settings not included will be left as the default
+(or whatever they have been manually changed to within SharePoint). Happy hour
+is the setting used to control the window where threshold do not apply
+throughout the day. You can specify the start time of this window as well as
 
 **Examples**
 

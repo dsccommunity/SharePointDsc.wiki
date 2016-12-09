@@ -24,13 +24,13 @@
 | **PresenceEnabled** | Write | boolean | Is Skype for Business presence enabled for this web app | |
 | **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is responsible for setting web application settings that are found 
-under the "general settings" screen in central admin. The web application is 
-specified through the URL property, and then any combination of settings can be 
-applied. Any settings not included will be left as the default (or whatever they 
-have been manually changed to within SharePoint).
+This resource is responsible for setting web application settings that are
+found under the "general settings" screen in central admin. The web
+application is specified through the URL property, and then any combination of
+settings can be applied. Any settings not included will be left as the default
+(or whatever they have been manually changed to within SharePoint).
 
 **Examples**
 

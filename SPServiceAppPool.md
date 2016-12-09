@@ -7,11 +7,11 @@
 | **Ensure** | Write | string | Present if the service app pool should exist, absent if it should not | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used for provisioning an application pool that can be used for 
-service applications. The account used for the service account must already be 
-registered as a managed account (which can be provisioned through SPManagedAccount.
+This resource is used for provisioning an application pool that can be used for
+service applications. The account used for the service account must already be
+registered as a managed account (which can be provisioned through
 
 **Examples**
 

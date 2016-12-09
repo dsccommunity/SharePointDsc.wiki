@@ -14,10 +14,10 @@
 | **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource will provision a SPWeb based on the settings that are passed through. 
-These settings map to the New-SPWeb cmdlet and accept the same values and types. 
+This resource will provision a SPWeb based on the settings that are passed
+through. These settings map to the New-SPWeb cmdlet and accept the same values
 
 **Examples**
 

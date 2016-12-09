@@ -8,11 +8,12 @@
 | **Ensure** | Write | string | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to define an alternate access mapping URL for a specified web application. 
-These can be assigned to specific zones for each web application. Alternatively a URL can be 
-removed from a zone to ensure that it will remain empty and have no alternate URL. 
+This resource is used to define an alternate access mapping URL for a specified
+web application. These can be assigned to specific zones for each web
+application. Alternatively a URL can be removed from a zone to ensure that it
+will remain empty and have no alternate URL.
 
 **Examples**
 

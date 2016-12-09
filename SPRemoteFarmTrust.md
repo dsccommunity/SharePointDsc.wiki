@@ -8,11 +8,11 @@
 | **Ensure** | Write | string | Set to present to ensure the trust exists, or absent to ensure it is removed | Present, Absent|
 | **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-**Description**
+# Description
 
-This resource is used to trust a remote SharePoint farm. This is used when federating 
-search results between two different SharePoint farms. The technique is described at 
-https://technet.microsoft.com/en-us/library/dn133749.aspx
+This resource is used to trust a remote SharePoint farm. This is used when
+federating search results between two different SharePoint farms. The
+technique is described at
 
 **Examples**
 
