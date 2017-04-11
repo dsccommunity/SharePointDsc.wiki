@@ -21,6 +21,7 @@ Access Services Service Application.
 
 This example shows how to deploy Access Services 2013 to the local SharePoint farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -41,7 +42,7 @@ This example shows how to deploy Access Services 2013 to the local SharePoint fa
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -51,6 +52,7 @@ SharePoint farm. Because Application pool and database server are both required
 parameters, but are not acutally needed to remove the app, any text value can 
 be supplied for these as they will be ignored. 
 
+````powershell
 
     Configuration Example 
     {
@@ -72,5 +74,5 @@ be supplied for these as they will be ignored.
             }
         }
     }
-
+````
 

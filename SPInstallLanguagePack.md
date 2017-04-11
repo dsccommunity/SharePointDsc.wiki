@@ -42,7 +42,7 @@ specify a window in which the update can be installed. This module depends on
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -70,5 +70,5 @@ specify a window in which the update can be installed. This module depends on
             }
         }
     }
-
+````
 

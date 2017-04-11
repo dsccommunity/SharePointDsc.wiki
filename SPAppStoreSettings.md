@@ -19,6 +19,7 @@ and Office apps.
 
 This example shows how to configure the AppCatalog in the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -38,12 +39,13 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to configure the AppCatalog in the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -64,12 +66,13 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-
+````
 
 ***Example 3***
 
 This example shows how to configure the AppCatalog in the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -90,5 +93,5 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-
+````
 

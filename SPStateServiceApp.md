@@ -22,6 +22,7 @@ the app, and will not change database settings beyond the initial deployment.
 
 This example creates a state service application in the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -42,5 +43,5 @@ This example creates a state service application in the local farm
             }
         }
     }
-
+````
 

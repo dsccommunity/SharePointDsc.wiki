@@ -24,6 +24,7 @@ More info about the permission levels:
 
 This example shows how to limit the available permisions within a web app
 
+````powershell
 
     Configuration Example 
     {
@@ -45,12 +46,13 @@ This example shows how to limit the available permisions within a web app
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to ensure all permissions are available for a web app
 
+````powershell
 
     Configuration Example 
     {
@@ -70,5 +72,5 @@ This example shows how to ensure all permissions are available for a web app
             }
         }
     }
-
+````
 

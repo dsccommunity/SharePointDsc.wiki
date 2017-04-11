@@ -37,6 +37,7 @@ to find the internal name for each Timer Job.
 
 This example show how to disable the dead site delete job in the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -58,5 +59,5 @@ This example show how to disable the dead site delete job in the local farm.
             }
         }
     }
-
+````
 

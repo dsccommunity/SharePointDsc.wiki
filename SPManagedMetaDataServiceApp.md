@@ -26,6 +26,7 @@ provisioning, and will not be altered as part of the ongoing operation of the
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -47,7 +48,7 @@ This example shows how to deploy the Managed Metadata service app to the local S
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -57,6 +58,7 @@ local SharePoint farm. Because Application pool parameter is required
 but is not acutally needed to remove the app, any text value can 
 be supplied for these as it will be ignored. 
 
+````powershell
 
     Configuration Example 
     {
@@ -77,5 +79,5 @@ be supplied for these as it will be ignored.
             }
         }
     }
-
+````
 

@@ -26,6 +26,7 @@ through. These settings map to the New-SPWeb cmdlet and accept the same values
 
 This example deploys a subsite in a specific location
 
+````powershell
 
     Configuration Example 
     {
@@ -50,5 +51,5 @@ This example deploys a subsite in a specific location
             }
         }
     }
-
+````
 

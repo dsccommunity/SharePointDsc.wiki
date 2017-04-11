@@ -31,6 +31,7 @@ You can publish the following service applications in a SharePoint Server
 This example shows how to ensure that the managed metadata service is published
 within the farm. 
 
+````powershell
 
     Configuration Example 
     {
@@ -50,13 +51,14 @@ within the farm.
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to ensure that the Secure Store Service is not 
 published within the farm. 
 
+````powershell
 
     Configuration Example 
     {
@@ -76,5 +78,5 @@ published within the farm.
             }
         }
     }
-
+````
 

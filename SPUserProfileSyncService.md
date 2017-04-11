@@ -28,6 +28,7 @@ credential to the local administrators group at the beginning of the set
 
 This example provisions the user profile sync service to the local server
 
+````powershell
 
     Configuration Example 
     {
@@ -53,5 +54,5 @@ This example provisions the user profile sync service to the local server
             }
         }
     }
-
+````
 

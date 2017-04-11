@@ -21,6 +21,7 @@ and optionally include the session timeout value. If session timeout is not
 
 This example creates a new session state service on the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -41,5 +42,5 @@ This example creates a new session state service on the local farm.
             }
         }
     }
-
+````
 

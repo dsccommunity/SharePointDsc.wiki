@@ -31,6 +31,7 @@ are only used in provisioning of the service application.
 
 This example creates a new secure store service app.
 
+````powershell
 
     Configuration Example 
     {
@@ -53,7 +54,7 @@ This example creates a new secure store service app.
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -61,6 +62,7 @@ This example removes a secure store service app. The ApplicationPool and
 AuditingEnabled parameters are required, but are not used so their values
 are able to be set to anything.
 
+````powershell
 
     Configuration Example 
     {
@@ -82,5 +84,5 @@ are able to be set to anything.
             }
         }
     }
-
+````
 

@@ -27,6 +27,7 @@ service application.
 
 This example creates a new subscription settings service app in the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -48,7 +49,7 @@ This example creates a new subscription settings service app in the local farm.
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -56,6 +57,7 @@ This example removes a subscription settings service app in the local farm.
 The ApplicationPool property is required, but is ignored when removing a 
 service app.
 
+````powershell
 
     Configuration Example 
     {
@@ -76,5 +78,5 @@ service app.
             }
         }
     }
-
+````
 

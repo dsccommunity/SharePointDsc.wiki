@@ -21,6 +21,7 @@ configure the Visio Graphics Service Application.
 
 This example shows how to create a new visio services service app in the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -40,7 +41,7 @@ This example shows how to create a new visio services service app in the local f
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -48,6 +49,7 @@ This example shows how to remove a visio services service app in the local farm.
 The ApplicationPool property is still requried but is not used when removing, so
 the value used here doesn't matter.
 
+````powershell
 
     Configuration Example 
     {
@@ -68,5 +70,5 @@ the value used here doesn't matter.
             }
         }
     }
-
+````
 

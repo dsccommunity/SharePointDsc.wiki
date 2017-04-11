@@ -30,6 +30,7 @@ following provider types:
 
 This example shows how to create a remote sharepoint search result source
 
+````powershell
 
     Configuration Example 
     {
@@ -51,5 +52,5 @@ This example shows how to create a remote sharepoint search result source
             }
         }
     }
-
+````
 

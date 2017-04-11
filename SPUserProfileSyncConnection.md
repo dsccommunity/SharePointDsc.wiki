@@ -29,6 +29,7 @@ This resource currently supports AD only.
 This example adds a new user profile sync connection to the specified user 
 profile service app
 
+````powershell
 
     Configuration Example 
     {
@@ -60,5 +61,5 @@ profile service app
             }
         }
     }
-
+````
 

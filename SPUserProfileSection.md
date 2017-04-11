@@ -25,6 +25,7 @@ If no DisplayOrder is added then SharePoint will automatically assigned an ID
 This example adds a new section for profile properties to the specified
 user profile service app
 
+````powershell
 
     Configuration Example 
     {
@@ -47,5 +48,5 @@ user profile service app
             }
         }
     }
-
+````
 

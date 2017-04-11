@@ -18,6 +18,7 @@ You can set the domain name and the prefix that is to be used for app URLs.
 
 This example shows how to apply app URLs to the current farm. 
 
+````powershell
 
     Configuration Example 
     {
@@ -37,5 +38,5 @@ This example shows how to apply app URLs to the current farm.
             }
         }
     }
-
+````
 

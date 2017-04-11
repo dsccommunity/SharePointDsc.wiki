@@ -23,6 +23,7 @@ remove existing file types.
 
 This example shows how to apply settings to a specific file type in search, using the required parameters
 
+````powershell
 
     Configuration Example 
     {
@@ -45,12 +46,13 @@ This example shows how to apply settings to a specific file type in search, usin
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to disable a specific file type in search
 
+````powershell
 
     Configuration Example 
     {
@@ -74,5 +76,5 @@ This example shows how to disable a specific file type in search
             }
         }
     }
-
+````
 

@@ -26,6 +26,7 @@ resource will ensure that no automatic password changing from SharePoint occurs.
 
 This example shows how to create a new managed account in a local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -50,13 +51,14 @@ This example shows how to create a new managed account in a local farm.
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to create a new managed account in a local farm, using
 the automatic password change schedule
 
+````powershell
 
     Configuration Example 
     {
@@ -82,5 +84,5 @@ the automatic password change schedule
             }
         }
     }
-
+````
 

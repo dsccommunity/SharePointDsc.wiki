@@ -23,6 +23,7 @@ exists, it will also make sure the settings are configured as specified.
 
 This example creates a specific quota template in the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -45,5 +46,5 @@ This example creates a specific quota template in the local farm.
             }
         }
     }
-
+````
 

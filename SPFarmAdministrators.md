@@ -28,6 +28,7 @@ management outside of this configuration resource.
 This example shows how to set a specific list of members for the farm admins group.
 Any members not in this list will be removed. 
 
+````powershell
 
     Configuration Example 
     {
@@ -47,7 +48,7 @@ Any members not in this list will be removed.
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -56,6 +57,7 @@ members in the MembersToInclude property are added, and members in the MembersTo
 property are removed. Any members that exist in the farm admins group that aren't listed
 in either of these properties are left alone.
 
+````powershell
 
     Configuration Example 
     {
@@ -76,5 +78,5 @@ in either of these properties are left alone.
             }
         }
     }
-
+````
 

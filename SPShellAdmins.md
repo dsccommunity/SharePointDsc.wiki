@@ -47,6 +47,7 @@ and the resource will throw an error. Workaround: Change database owner in SQL
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -66,13 +67,14 @@ all content databases in the local farm.
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -101,5 +103,5 @@ all content databases in the local farm.
             }
         }
     }
-
+````
 

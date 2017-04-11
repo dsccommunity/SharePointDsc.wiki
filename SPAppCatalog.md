@@ -22,6 +22,7 @@ configuration may relate to access denied errors.
 
 This example shows how to configure the AppCatalog in the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -40,5 +41,5 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-
+````
 

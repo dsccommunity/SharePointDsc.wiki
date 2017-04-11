@@ -33,6 +33,7 @@ throughout the day. You can specify the start time of this window as well as
 
 This example shows how to apply throttling settings to a specific web app
 
+````powershell
 
     Configuration Example 
     {
@@ -59,5 +60,5 @@ This example shows how to apply throttling settings to a specific web app
             }
         }
     }
-
+````
 

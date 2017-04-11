@@ -36,6 +36,7 @@ Remarks
 
 This example creates a new work management service app in the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -56,5 +57,5 @@ This example creates a new work management service app in the local farm
             }
         }
     }
-
+````
 

@@ -45,6 +45,7 @@ It must be already installed in the SharePoint farm and returned by cmdlet
 
 This example deploys a trusted token issuer to the local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -82,5 +83,5 @@ This example deploys a trusted token issuer to the local farm.
             }
         }
     }
-
+````
 

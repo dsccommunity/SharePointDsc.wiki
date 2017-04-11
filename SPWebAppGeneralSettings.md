@@ -40,6 +40,7 @@ settings can be applied. Any settings not included will be left as the default
 This example shows how to apply some of the available general settings to the 
 specified web app
 
+````powershell
 
     Configuration Example 
     {
@@ -61,5 +62,5 @@ specified web app
             }
         }
     }
-
+````
 

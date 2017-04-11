@@ -25,6 +25,7 @@ installed on the servers that integrates with SharePoint.
 
 This example shows how to apply specific anti-virus configuration to the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -45,5 +46,5 @@ This example shows how to apply specific anti-virus configuration to the farm
             }
         }
     }
-
+````
 

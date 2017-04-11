@@ -27,6 +27,7 @@ solution does not contain resources scoped for web applications the property
 
 This example shows how to deploy a WSP to specific web applications. 
 
+````powershell
 
     Configuration Example 
     {
@@ -49,5 +50,5 @@ This example shows how to deploy a WSP to specific web applications.
             }
         }
     }
-
+````
 

@@ -40,6 +40,7 @@ Consider implementing PowerShell v5 and switching to the PsDscRunAsCredential
 This example applies settings to disable SharePoint Designer access to the 
 specified web application.
 
+````powershell
 
     Configuration Example 
     {
@@ -66,5 +67,5 @@ specified web application.
             }
         }
     }
-
+````
 

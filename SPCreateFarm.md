@@ -14,6 +14,9 @@
 
 # Description
 
+WARNING: This resource is deprecated. Please use SPFarm instead as
+this resource will be removed from version 2.0 of SharePointDsc
+
 This resource is used to provision a new SharePoint farm. It should only be
 used on the first server in the farm to create the configuration database, all
 servers to join the farm after the first server creates the configuration
@@ -48,6 +51,7 @@ are specified, and the accounts to run the setup as, the farm account and the pa
 all passed in to the configuration to be applied. By default the central admin site in this
 example is provisioned to port 9999 using NTLM authentication.
 
+````powershell
 
     Configuration Example 
     {
@@ -78,7 +82,7 @@ example is provisioned to port 9999 using NTLM authentication.
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -87,6 +91,7 @@ are specified, and the accounts to run the setup as, the farm account and the pa
 all passed in to the configuration to be applied. Here the port for the central admin site to
 run on, as well as the authentication mode for the site are also specified.
 
+````powershell
 
     Configuration Example 
     {
@@ -119,7 +124,7 @@ run on, as well as the authentication mode for the site are also specified.
             }
         }
     }
-
+````
 
 ***Example 3***
  
@@ -131,6 +136,7 @@ the server role defined as "Application" which tells SharePoint 2016 the role to
 this server as soon as the farm is created. This property is not supported for SharePoint 2013
 and so this specific example would fail if used against that verison.
 
+````powershell
 
     Configuration Example 
     {
@@ -162,5 +168,5 @@ and so this specific example would fail if used against that verison.
             }
         }
     }
-
+````
 

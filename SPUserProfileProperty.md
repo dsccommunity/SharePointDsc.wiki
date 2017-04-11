@@ -50,6 +50,7 @@ This Resource doesn't currently support removing existing user profile
 This example deploys/updates the WorkEmail2 property in the user profile service
 app
 
+````powershell
 
     Configuration Example 
     {
@@ -90,5 +91,5 @@ app
             }
         }
     }
-
+````
 

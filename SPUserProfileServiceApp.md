@@ -34,6 +34,7 @@ and allow the user profile sync service to operate correctly.
 
 This example adds a new user profile service application to the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -66,5 +67,5 @@ This example adds a new user profile service application to the local farm
             }
         }
     }
-
+````
 

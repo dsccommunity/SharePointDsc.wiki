@@ -34,6 +34,7 @@ will be in a later release
 
 This example creates a site collection with the provided details
 
+````powershell
 
     Configuration Example 
     {
@@ -56,5 +57,5 @@ This example creates a site collection with the provided details
             }
         }
     }
-
+````
 

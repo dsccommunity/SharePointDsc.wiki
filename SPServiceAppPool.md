@@ -20,6 +20,7 @@ registered as a managed account (which can be provisioned through
 
 This example creates a service application pool for service apps to run in.
 
+````powershell
 
     Configuration Example 
     {
@@ -40,5 +41,5 @@ This example creates a service application pool for service apps to run in.
             }
         }
     }
-
+````
 

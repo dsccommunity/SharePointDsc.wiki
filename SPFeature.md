@@ -23,6 +23,7 @@ based on its folder name in the FEATURES folder in the SharePoint hive
 
 This example shows how to enable a site collection scoped feature 
 
+````powershell
 
     Configuration Example 
     {
@@ -44,12 +45,13 @@ This example shows how to enable a site collection scoped feature
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to disable a site collection scoped feature 
 
+````powershell
 
     Configuration Example 
     {
@@ -72,5 +74,5 @@ This example shows how to disable a site collection scoped feature
             }
         }
     }
-
+````
 

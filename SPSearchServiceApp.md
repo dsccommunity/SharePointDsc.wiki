@@ -30,6 +30,7 @@ the admin database which matches the name, and then
 
 This example creates a new search service app in the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -50,13 +51,14 @@ This example creates a new search service app in the local farm
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example removes a search service app in the local farm. The ApplicationPool
 parameter is still required but is not actually used, so its value does not matter.
 
+````powershell
 
     Configuration Example 
     {
@@ -77,5 +79,5 @@ parameter is still required but is not actually used, so its value does not matt
             }
         }
     }
-
+````
 

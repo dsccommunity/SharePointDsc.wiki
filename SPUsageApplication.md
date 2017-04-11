@@ -27,6 +27,7 @@ the usage settings can be changed and will be enforced as the resource is
 
 This example deploys a usage application to the local farm
 
+````powershell
 
     Configuration Example 
     {
@@ -50,5 +51,5 @@ This example deploys a usage application to the local farm
             }
         }
     }
-
+````
 

@@ -25,6 +25,7 @@ existing rules.
 
 This example shows how to apply settings to a sepcific URL in search
 
+````powershell
 
     Configuration Example 
     {
@@ -48,12 +49,13 @@ This example shows how to apply settings to a sepcific URL in search
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to set a certificate for authentication to a content source
 
+````powershell
 
     Configuration Example 
     {
@@ -78,5 +80,5 @@ This example shows how to set a certificate for authentication to a content sour
             }
         }
     }
-
+````
 

@@ -26,6 +26,7 @@ use.
 
 This example creates a new content database for the specified web application.
 
+````powershell
 
     Configuration Example 
     {
@@ -49,7 +50,7 @@ This example creates a new content database for the specified web application.
             }
         }
     }
-
+````
 
 ***Example 2***
 
@@ -57,6 +58,7 @@ This example dismounts a content database from the specified web application. Th
 will not remove the database from SQL server however, only taking it out of the 
 web applications configuration.
 
+````powershell
 
     Configuration Example 
     {
@@ -78,5 +80,5 @@ web applications configuration.
             }
         }
     }
-
+````
 

@@ -31,6 +31,7 @@ This example shows how to ensure that specific file types are always blocked whi
 others will always be allowed. Any file types not mentioned in this config will be
 able to be managed manually.
 
+````powershell
 
     Configuration Example 
     {
@@ -51,13 +52,14 @@ able to be managed manually.
             }
         }
     }
-
+````
 
 ***Example 2***
 
 This example shows how to ensure that the blocked file type list always
 specifically matches this list.
 
+````powershell
 
     Configuration Example 
     {
@@ -77,5 +79,5 @@ specifically matches this list.
             }
         }
     }
-
+````
 
