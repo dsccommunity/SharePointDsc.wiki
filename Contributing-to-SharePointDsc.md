@@ -2,7 +2,24 @@ If you are keen to make SharePointDsc better, why not consider contributing your
 
 ## Core contribution guidelines
 
-We follow all of the standard contribution guidelines for DSC resources [outlined in DscResources repo](https://github.com/PowerShell/DscResources/blob/master/CONTRIBUTING.md), so please review these as a baseline for contributing.
+We follow all of the standard contribution guidelines for DSC resources [outlined in DscResources repo](https://github.com/PowerShell/DscResources/blob/master/CONTRIBUTING.md), so please review these as a baseline for contributing. Specifically be sure to read the following linked articles from that page:
+
+* [Style Guidelines](https://github.com/PowerShell/DscResources/blob/master/StyleGuidelines.md)
+* [Best Practices](https://github.com/PowerShell/DscResources/blob/master/BestPractices.md)
+
+## Design Guidelines
+
+To help ensure that SharePointDsc resources are created in a consistent manner, there are a number of design guidelines that guide the thinking applied to how the resources should be built. These design rules should be taken in to account when submitting changes or new functionality to the SharePointDsc module.
+
+1. Each resource in SharePointDsc should strive to make changes to only the current server, and not require a remote connection to other servers to complete their work. 
+2. Supported versions of SharePoint for SharePointDsc are SharePoint 2013 with Service Pack 1 or higher, and SharePoint 2016. SharePoint 2010 will not be supported due to requiring PowerShell 4 which is not supported with that version of the product. Where a resource will not work with all versions we support (such as functionality or features being added or deprecated between versions) a clear and concise error should be returned that explains this. 
+3. Any breaking changes should be committed to a new branch so that it can be included in the next major version release. A change will be considered a 'breaking' change under the following circumstances:
+  * A new mandatory property is added to a resource
+  * The data type of any resource property is changed
+  * Any property is removed or renamed in a resource
+  * A resource is removed
+  * A change in the expected outcome of how a resource behaves is made
+  * Any change that modifies the prerequisites to use SharePointDsc is made
 
 ## SharePointDsc specific guidelines
 
