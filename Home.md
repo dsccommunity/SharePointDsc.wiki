@@ -18,17 +18,19 @@ To confirm installation, run the below command and ensure you see the SharePoint
 #### DSC requirements
 
 To run PowerShell DSC, you need to have PowerShell 4.0 or higher (which is included in Windows Management Framework 4.0 or higher).
-This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher. 
-To use DSC on earlier versions of Windows install the Windows Management Framework 4.0. 
-It is strongly recommended that PowerShell 5.0 is used, however, as it adds support for the PsDscRunAsCredential parameter.
-The logic behind this is explained on the page "[Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)" page.
+This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher.
+To use DSC on earlier versions of Windows, install the Windows Management Framework 4.0.
+It is strongly recommended that PowerShell 5.0 (or above) is used, however, as it adds support for the PsDscRunAsCredential parameter.
+The logic behind this is explained on the page "[Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)" page. [PowerShell 5.1](https://www.microsoft.com/en-us/download/details.aspx?id=54616) includes significant improvements in Desired State Configuration and PowerShell Script Debugging.
 
 #### Supported SharePoint versions
 
-SharePointDsc currently supports SharePoint 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2012 R2.
-It also supports SharePoint 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2016 TP4 (or higher).
+SharePointDsc currently supports SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2012 R2.
+It also supports SharePoint Server 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2016 TP4 (or higher).
 
 For SharePoint 2013 to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is also required. If you are installing SharePoint via the DSC resources, you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation.
+
+SharePoint Foundation is not supported.
 
 ### Included resources
 

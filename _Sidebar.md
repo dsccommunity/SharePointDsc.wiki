@@ -1,7 +1,7 @@
 ### SharePointDsc Module
  - [Home](Home)
- - [Creating Configuration Files](Creating Configuration Files)
- - [Remote sessions and the InstallAccount variable](Remote sessions and the InstallAccount variable)
- - [Contributing to SharePointDsc](Contributing to SharePointDsc)
- - [Other useful modules for SharePoint DSC configurations](Other useful modules for SharePoint DSC configurations)
- - [Setting up Gulp for tests](Running Gulp based tests)
+ - [Creating Configuration Files](Creating%20Configuration%20Files)
+ - [Remote sessions and the InstallAccount variable](Remote%20sessions%20and%20the%20InstallAccount%20variable)
+ - [Contributing to SharePointDsc](Contributing%20to%20SharePointDsc)
+ - [Other useful modules for SharePoint DSC configurations](Other%20useful%20modules%20for%20SharePoint%20DSC%20configurations)
+ - [Setting up Gulp for tests](Running%20Gulp%20based%20tests)

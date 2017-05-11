@@ -19,5 +19,5 @@ These resources can manage site configuring for tasks such as bindings, or remov
 
 Available at [https://github.com/PowerShell/xCredSSP](https://github.com/PowerShell/xCredSSP)
 
-The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote sessions and the InstallAccount variable) for more information on this.
+The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote%20sessions%20and%20the%20InstallAccount%20variable) for more information on this.
 
