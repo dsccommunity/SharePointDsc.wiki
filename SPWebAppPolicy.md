@@ -1,15 +1,17 @@
-﻿**Parameters**
+﻿# SPWebAppPolicy
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application | |
-| **Members** | Write | String | Exact list of accounts that will have to get Web Policy permissions | |
-| **MembersToInclude** | Write | String | List of all accounts that must be in the Web Policy group | |
-| **MembersToExclude** | Write | String | List of all accounts that are not allowed to have any Web Policy permissions | |
-| **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **WebAppUrl** | Key | string | The URL of the web application ||
+| **Members** | Write | String[] | Exact list of accounts that will have to get Web Policy permissions ||
+| **MembersToInclude** | Write | String[] | List of all accounts that must be in the Web Policy group ||
+| **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have any Web Policy permissions ||
+| **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to set the User Policies for web applications. The
 usernames can be either specified in Classic or Claims format, both will be
@@ -28,10 +30,9 @@ needs to be specified. Do not combine the Members property with the
 MemberToInclude and MembersToExclude properties. Do not set the
 ActAsSystemAccount property to $true without setting the permission level to
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example sets the specific web app policy for the specified web app to
 match the provided list below.
@@ -69,7 +70,7 @@ match the provided list below.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to include specific members while excluding other members
 from the policy of the web app. 

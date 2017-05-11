@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPUserProfileServiceAppPermissions
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ProxyName** | Key | string | The name of the proxy that is attached to the user profile service you wish to set permissions for | |
-| **CreatePersonalSite** | Required | string | A list of user principals that will have the Create personal site permission | |
-| **FollowAndEditProfile** | Required | string | A list of user principals that will have the Follow users and edit profile permission | |
-| **UseTagsAndNotes** | Required | string | A list of user principals that will have the Use tags and notes permission | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **ProxyName** | Key | string | The name of the proxy that is attached to the user profile service you wish to set permissions for ||
+| **CreatePersonalSite** | Required | string[] | A list of user principals that will have the Create personal site permission ||
+| **FollowAndEditProfile** | Required | string[] | A list of user principals that will have the Follow users and edit profile permission ||
+| **UseTagsAndNotes** | Required | string[] | A list of user principals that will have the Use tags and notes permission ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource will apply permissions to a user profile service application.
 These can control access to create my sites, use social features, and use
@@ -16,10 +18,9 @@ tagging. If you want to allow all users the ability to use a specific
 permisisons include "Everyone" as a user in the corresponding property. To
 specify that there should be no permissions on a type, use "none"
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example applies permissions for the user profile service application to limit
 access to specific features.

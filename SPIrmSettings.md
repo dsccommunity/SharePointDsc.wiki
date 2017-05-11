@@ -1,21 +1,25 @@
-﻿**Parameters**
+﻿# SPIrmSettings
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Key | String | Enable or Disable IRM on this farm | Present, Absent|
-| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
-| **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Ensure** | Key | String | Enable or Disable IRM on this farm |Present, Absent|
+| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory ||
+| **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to manipulate the IRM settings in SharePoint, integrating
 it with AD RMS
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, IRM is configured.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to apply the RMS settings to a local farm, pointing to
 a specific RMS server

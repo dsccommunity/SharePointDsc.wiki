@@ -1,15 +1,17 @@
-﻿**Parameters**
+﻿# SPSubscriptionSettingsServiceApp
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the subscription settings service app | |
-| **ApplicationPool** | Required | String | The name of the application pool the service app runs in | |
-| **DatabaseName** | Write | string | The name of the database for the service app | |
-| **DatabaseServer** | Write | String | The name of the database server | |
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | string | The name of the subscription settings service app ||
+| **ApplicationPool** | Required | String | The name of the application pool the service app runs in ||
+| **DatabaseName** | Write | string | The name of the database for the service app ||
+| **DatabaseServer** | Write | String | The name of the database server ||
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to provision and manage an instance of the App Management
 Services Service Application. It will identify an instance of the subscription
@@ -20,10 +22,12 @@ Database names or server name will not be changed if the configuration does
 not match, these parameters are only used for the initial provisioning of the
 service application.
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the service application is provisioned.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example creates a new subscription settings service app in the local farm.
 
@@ -51,7 +55,7 @@ This example creates a new subscription settings service app in the local farm.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example removes a subscription settings service app in the local farm.
 The ApplicationPool property is required, but is ignored when removing a 

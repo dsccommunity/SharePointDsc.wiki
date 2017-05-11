@@ -1,12 +1,14 @@
-﻿**Parameters**
+﻿# SPPublishServiceApplication
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service application to publish | |
-| **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | string | The name of the service application to publish ||
+| **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to specify if a specific service application should be
 published (Ensure = "Present") or not published (Ensure = "Absent") on the
@@ -23,10 +25,12 @@ You can publish the following service applications in a SharePoint Server
 * Search
 * Secure Store
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the service application is provisioned.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to ensure that the managed metadata service is published
 within the farm. 
@@ -53,7 +57,7 @@ within the farm.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to ensure that the Secure Store Service is not 
 published within the farm. 

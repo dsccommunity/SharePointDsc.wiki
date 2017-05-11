@@ -1,17 +1,19 @@
-﻿**Parameters**
+﻿# SPBlobCacheSettings
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application | |
-| **Zone** | Required | string | The zone of the web application for which blob cache has to be configured | Default, Intranet, Internet, Custom, Extranet|
-| **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled | |
-| **Location** | Write | string | The location where the blob cache has to store its files | |
-| **MaxSizeInGB** | Write | Uint16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
-| **MaxAgeInSeconds** | Write | Uint32 | The maximum age (in seconds) that a browser caches a blob | |
-| **FileTypes** | Write | string | Specify the file types that must be stored by the blob cache | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **WebAppUrl** | Key | string | The URL of the web application ||
+| **Zone** | Required | string | The zone of the web application for which blob cache has to be configured |Default, Intranet, Internet, Custom, Extranet|
+| **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled ||
+| **Location** | Write | string | The location where the blob cache has to store its files ||
+| **MaxSizeInGB** | Write | Uint16 | The maximum size (in GB) of disk space the blob cache is allowed to use ||
+| **MaxAgeInSeconds** | Write | Uint32 | The maximum age (in seconds) that a browser caches a blob ||
+| **FileTypes** | Write | string | Specify the file types that must be stored by the blob cache ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to configure the Blob Cache settings for a web
 application.
@@ -32,10 +34,9 @@ Best practice:
 Specify a directory that is not on the same drive as where either the server
 operating system swap files or server log files are stored.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows how to configure the blob cache settings on the local server for the
 specified web application and zone 

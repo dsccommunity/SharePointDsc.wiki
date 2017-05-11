@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPFarmAdministrators
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | A generic name for this resource, its value is not important | |
-| **Members** | Write | String | A list of members to set the group to. Those not in this list will be removed | |
-| **MembersToInclude** | Write | String | A list of members to add. Members not in this list will be left in the group | |
-| **MembersToExclude** | Write | String | A list of members to remove. Members not in this list will be left in the group | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | String | A generic name for this resource, its value is not important ||
+| **Members** | Write | String[] | A list of members to set the group to. Those not in this list will be removed ||
+| **MembersToInclude** | Write | String[] | A list of members to add. Members not in this list will be left in the group ||
+| **MembersToExclude** | Write | String[] | A list of members to remove. Members not in this list will be left in the group ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to manage the membership of the farm administrators
 group. There are a number of approaches to how this can be implemented. The
@@ -20,10 +22,9 @@ users to add or remove, without changing any other members that are in the
 group already that may not be specified here, allowing for some manual
 management outside of this configuration resource.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows how to set a specific list of members for the farm admins group.
 Any members not in this list will be removed. 
@@ -50,7 +51,7 @@ Any members not in this list will be removed.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how certain changes are made to the farm admins groups. Here any
 members in the MembersToInclude property are added, and members in the MembersToExclude

@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPDatabaseAAG
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Key | string | The name of the database to put in the AlwaysOn group | |
-| **AGName** | Required | string | Name of the AlwaysOn group on the SQL server - this must already exist | |
-| **FileShare** | Write | string | The fileshare to use for the SQL backup when adding to the group | |
-| **Ensure** | Write | string | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **DatabaseName** | Key | string | The name of the database to put in the AlwaysOn group ||
+| **AGName** | Required | string | Name of the AlwaysOn group on the SQL server - this must already exist ||
+| **FileShare** | Write | string | The fileshare to use for the SQL backup when adding to the group ||
+| **Ensure** | Write | string | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource will allow specifying which SQL Server AlwaysOn Availability
 group a resource should be in. This resource does not configure the
@@ -23,14 +25,17 @@ Important:
 This resource requires the April 2014 CU to be installed. The required
 cmdlets have been added in this CU: http://support.microsoft.com/kb/2880551
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the content database is added to the AAG.
 
+## Examples
 
-***Example 1***
+### Example 1
 
-    This example takes an existing SharePoint database and puts it in to the specified
-    AlwaysOn Availability Group (AAG).
+This example takes an existing SharePoint database and puts it in to the specified
+AlwaysOn Availability Group (AAG).
 
+````powershell
 
     Configuration Example 
     {
@@ -53,11 +58,12 @@ cmdlets have been added in this CU: http://support.microsoft.com/kb/2880551
     }
 ````
 
-***Example 2***
+### Example 2
 
-    This example takes existing SharePoint databases, based on the database name pattern, and puts
-    them in to the specified AlwaysOn Availability Group (AAG).
+This example takes existing SharePoint databases, based on the database name pattern, and puts
+them in to the specified AlwaysOn Availability Group (AAG).
 
+````powershell
 
     Configuration Example 
     {
@@ -80,10 +86,11 @@ cmdlets have been added in this CU: http://support.microsoft.com/kb/2880551
     }
 ````
 
-***Example 3***
+### Example 3
 
-    This example removes a database from the specified AlwaysOn Availability Group (AAG)
+This example removes a database from the specified AlwaysOn Availability Group (AAG)
 
+````powershell
 
     Configuration Example 
     {

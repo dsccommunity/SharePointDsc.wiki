@@ -1,16 +1,18 @@
-﻿**Parameters**
+﻿# SPShellAdmins
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name for the config, used for administration purposes | |
-| **Members** | Write | String | Exact list of accounts that will have to get Shell Admin permissions | |
-| **MembersToInclude** | Write | String | List of all accounts that must be in the Shell Admins group | |
-| **MembersToExclude** | Write | String | List of all accounts that are not allowed to have Shell Admin permissions | |
-| **ContentDatabases** | Write | String | Shell Admin configuration of Content Databases | |
-| **AllContentDatabases** | Write | Boolean | Specify if all content databases must get the same config as the general config | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | String | Name for the config, used for administration purposes ||
+| **Members** | Write | String[] | Exact list of accounts that will have to get Shell Admin permissions ||
+| **MembersToInclude** | Write | String[] | List of all accounts that must be in the Shell Admins group ||
+| **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have Shell Admin permissions ||
+| **ContentDatabases** | Write | String[] | Shell Admin configuration of Content Databases ||
+| **AllContentDatabases** | Write | Boolean | Specify if all content databases must get the same config as the general config ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to manage the users with Shell Admin permissions. There
 are a number of approaches to how this can be implemented. The "Members"
@@ -39,10 +41,9 @@ is the owner of that content database in SQL Server. When this is true, you
 cannot add it to the Shell Admins (common for AllContentDatabases parameter)
 and the resource will throw an error. Workaround: Change database owner in SQL
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
@@ -69,7 +70,7 @@ all content databases in the local farm.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.

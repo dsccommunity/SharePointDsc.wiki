@@ -1,27 +1,31 @@
-﻿**Parameters**
+﻿# SPSearchCrawlRule
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Path** | Key | string | The name of the search service application | |
-| **ServiceAppName** | Required | string | The name of the search service application | |
-| **AuthenticationType** | Write | string | Authentication type used by the crawl rule | DefaultRuleAccess, BasicAccountRuleAccess, CertificateRuleAccess, NTLMAccountRuleAccess, FormRuleAccess, CookieRuleAccess, AnonymousAccess|
-| **RuleType** | Write | string | The type of the rule | InclusionRule, ExclusionRule|
-| **CrawlConfigurationRules** | Write | string | The configuration options for this rule | FollowLinksNoPageCrawl, CrawlComplexUrls, CrawlAsHTTP|
-| **AuthenticationCredentials** | Write | String | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) | |
-| **CertificateName** | Write | string | The certificate used for this crawl rule (used for type CertificateRuleAccess) | |
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Path** | Key | string | The name of the search service application ||
+| **ServiceAppName** | Required | string | The name of the search service application ||
+| **AuthenticationType** | Write | string | Authentication type used by the crawl rule |DefaultRuleAccess, BasicAccountRuleAccess, CertificateRuleAccess, NTLMAccountRuleAccess, FormRuleAccess, CookieRuleAccess, AnonymousAccess|
+| **RuleType** | Write | string | The type of the rule |InclusionRule, ExclusionRule|
+| **CrawlConfigurationRules** | Write | string[] | The configuration options for this rule |FollowLinksNoPageCrawl, CrawlComplexUrls, CrawlAsHTTP|
+| **AuthenticationCredentials** | Write | String | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) ||
+| **CertificateName** | Write | string | The certificate used for this crawl rule (used for type CertificateRuleAccess) ||
+| **Ensure** | Write | string | Present if the crawl rule should exist, absent if it should not |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is responsible for managing the search crawl rules in the search
 service application. You can create new rules, change existing rules and remove
 existing rules.
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the crawl rule is created.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to apply settings to a sepcific URL in search
 
@@ -51,7 +55,7 @@ This example shows how to apply settings to a sepcific URL in search
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to set a certificate for authentication to a content source
 

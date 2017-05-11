@@ -1,15 +1,17 @@
-﻿**Parameters**
+﻿# SPBCSServiceApp
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the BCS service app | |
-| **ApplicationPool** | Required | String | The application pool it should run in | |
-| **DatabaseName** | Write | string | Name of the database to create for the service app | |
-| **DatabaseServer** | Write | String | Name of the database server to host the database on | |
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | string | The name of the BCS service app ||
+| **ApplicationPool** | Required | String | The application pool it should run in ||
+| **DatabaseName** | Write | string | Name of the database to create for the service app ||
+| **DatabaseServer** | Write | String | Name of the database server to host the database on ||
+| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to provision and manage an instance of the Business
 Connectivity Services Service Application. It will identify an instance
@@ -20,10 +22,12 @@ names or server name will not be changed if the configuration does not match,
 these parameters are only used for the initial provisioning of the service
 application.
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the service application is provisioned.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to deploy a Business Connectivity Services application to the
 local SharePoint farm. 
@@ -52,7 +56,7 @@ local SharePoint farm.
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to deploy a Business Connectivity Services application to the
 local SharePoint farm. The application pool account is mandatory but the value is 

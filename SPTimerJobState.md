@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPTimerJobState
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The internal name of the timer job (not the display name) | |
-| **WebApplication** | Write | String | The name of the web application that the timer job belongs to | |
-| **Enabled** | Write | Boolean | Should the timer job be enabled or not | |
-| **Schedule** | Write | String | The schedule for the timer job to execute on | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | String | The internal name of the timer job (not the display name) ||
+| **WebApplication** | Write | String | The name of the web application that the timer job belongs to ||
+| **Enabled** | Write | Boolean | Should the timer job be enabled or not ||
+| **Schedule** | Write | String | The schedule for the timer job to execute on ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to configure a timer job and make sure it is in a
 specific state. The resource can be used to enable or disabled the job and
@@ -30,10 +32,9 @@ NOTE: Make sure you use the internal timer job name, not the display name! Use
 "Get-SPTimerJob -WebApplication "http://servername" | select Name, DisplayName"
 to find the internal name for each Timer Job.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example show how to disable the dead site delete job in the local farm.
 

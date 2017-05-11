@@ -1,25 +1,29 @@
-﻿**Parameters**
+﻿# SPSearchFileType
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **FileType** | Key | string | The name of the file type | |
-| **ServiceAppName** | Required | string | The name of the search service application | |
-| **Description** | Write | string | The description of the file type | |
-| **MimeType** | Write | string | The mime type of the file type | |
-| **Enabled** | Write | boolean | The state of the file type | |
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **FileType** | Key | string | The name of the file type ||
+| **ServiceAppName** | Key | string | The name of the search service application ||
+| **Description** | Write | string | The description of the file type ||
+| **MimeType** | Write | string | The mime type of the file type ||
+| **Enabled** | Write | boolean | The state of the file type ||
+| **Ensure** | Write | string | Present if the file type should exist, absent if it should not |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is responsible for managing the search file types in the search
 service application. You can create new file types, change existing types and
 remove existing file types.
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the file type is added.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to apply settings to a specific file type in search, using the required parameters
 
@@ -48,7 +52,7 @@ This example shows how to apply settings to a specific file type in search, usin
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to disable a specific file type in search
 

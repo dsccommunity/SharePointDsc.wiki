@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPUserProfileSyncService
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **UserProfileServiceAppName** | Key | string | The name of the user profile service for this sync instance | |
-| **Ensure** | Write | string | Present to ensure the service is running, absent to ensure it is not | Present, Absent|
-| **FarmAccount** | Required | String | The farm account, which is needed to provision the service app | |
-| **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UserProfileServiceAppName** | Key | string | The name of the user profile service for this sync instance ||
+| **Ensure** | Write | string | Present to ensure the service is running, absent to ensure it is not |Present, Absent|
+| **FarmAccount** | Required | String | The farm account, which is needed to provision the service app ||
+| **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is responsible for ensuring that the user profile sync service
 has been provisioned (Ensure = "Present") or is not running (Ensure =
@@ -21,10 +23,12 @@ administrators group, however it is not best practice to leave this account in
 the Administrators group. Therefore this resource will add the FarmAccount
 credential to the local administrators group at the beginning of the set
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the user profile sync service is provisioned.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example provisions the user profile sync service to the local server
 

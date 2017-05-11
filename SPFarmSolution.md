@@ -1,17 +1,19 @@
-﻿**Parameters**
+﻿# SPFarmSolution
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The filename of the WSP package | |
-| **LiteralPath** | Required | string | The full path to the WSP file | |
-| **WebApplications** | Write | string | A list of the web applications to deploy this to | |
-| **Ensure** | Write | string | Present if the WSP should be deployed, or Absent if it should be removed | Present, Absent|
-| **Version** | Write | string | The version of the package that is being modified | |
-| **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm | |
-| **SolutionLevel** | Write | string | What compatability level should the WSP be deployed as? | 14, 15, All|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | string | The filename of the WSP package ||
+| **LiteralPath** | Required | string | The full path to the WSP file ||
+| **WebApplications** | Write | string[] | A list of the web applications to deploy this to ||
+| **Ensure** | Write | string | Present if the WSP should be deployed, or Absent if it should be removed |Present, Absent|
+| **Version** | Write | string | The version of the package that is being modified ||
+| **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm ||
+| **SolutionLevel** | Write | string | What compatability level should the WSP be deployed as? |14, 15, All|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to make sure that a specific farm solution is either
 present or absent in a farm. The solution can be deployed to one or more web
@@ -20,10 +22,12 @@ solution contains resources scoped for web applications and no WebApplications
 are specified, the solution will be deployed to all web applications. If the
 solution does not contain resources scoped for web applications the property
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the solution is deployed.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to deploy a WSP to specific web applications. 
 

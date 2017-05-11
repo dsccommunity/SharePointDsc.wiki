@@ -1,24 +1,28 @@
-﻿**Parameters**
+﻿# SPAlternateUrl
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | String | The URL of the web application to apply the alternate URL to | |
-| **Zone** | Key | String | The Zone to use for the alternate URL | Default, Intranet, Extranet, Custom, Internet|
-| **Url** | Write | String | The new alternate URL | |
-| **Ensure** | Write | string | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **WebAppUrl** | Key | String | The URL of the web application to apply the alternate URL to ||
+| **Zone** | Key | String | The Zone to use for the alternate URL |Default, Intranet, Extranet, Custom, Internet|
+| **Url** | Write | String | The new alternate URL ||
+| **Ensure** | Write | string | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to define an alternate access mapping URL for a specified
 web application. These can be assigned to specific zones for each web
 application. Alternatively a URL can be removed from a zone to ensure that it
 will remain empty and have no alternate URL.
 
-**Examples**
+The default value for the Ensure parameter is Present. When not specifying this
+parameter, the setting is configured.
 
+## Examples
 
-***Example 1***
+### Example 1
 
 This example shows how to add a new alternate URL to a specific web application
 
@@ -45,7 +49,7 @@ This example shows how to add a new alternate URL to a specific web application
     }
 ````
 
-***Example 2***
+### Example 2
 
 This example shows how to remove an alternate URL from a specified zone for a specific
 web application.
