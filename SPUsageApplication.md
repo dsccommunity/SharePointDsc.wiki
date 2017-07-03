@@ -1,22 +1,20 @@
-﻿# SPUsageApplication
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service application ||
-| **DatabaseName** | Write | string | The name of the database for the service app ||
-| **DatabaseServer** | Write | string | The name of the database server ||
-| **DatabaseCredentials** | Write | String | The credentials to use to access the database ||
-| **FailoverDatabaseServer** | Write | string | The name of the failover database server ||
-| **UsageLogCutTime** | Write | uint32 | The time in minutes to cut over to new log files ||
-| **UsageLogLocation** | Write | string | The location on each server to store the log files ||
-| **UsageLogMaxFileSizeKB** | Write | uint32 | The maximum file size for log files in KB ||
-| **UsageLogMaxSpaceGB** | Write | uint32 | The total space of all log files on disk in GB ||
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | string | The name of the service application | |
+| **DatabaseName** | Write | string | The name of the database for the service app | |
+| **DatabaseServer** | Write | string | The name of the database server | |
+| **DatabaseCredentials** | Write | String | The credentials to use to access the database | |
+| **FailoverDatabaseServer** | Write | string | The name of the failover database server | |
+| **UsageLogCutTime** | Write | uint32 | The time in minutes to cut over to new log files | |
+| **UsageLogLocation** | Write | string | The location on each server to store the log files | |
+| **UsageLogMaxFileSizeKB** | Write | uint32 | The maximum file size for log files in KB | |
+| **UsageLogMaxSpaceGB** | Write | uint32 | The total space of all log files on disk in GB | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource provisions an instance of the usage and health monitoring service
 application. The database settings are only used for initial provisioning, but
@@ -25,13 +23,13 @@ the usage settings can be changed and will be enforced as the resource is
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example deploys a usage application to the local farm
 
-````powershell
 
     Configuration Example 
     {
@@ -55,5 +53,5 @@ This example deploys a usage application to the local farm
             }
         }
     }
-````
+
 

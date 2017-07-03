@@ -1,26 +1,24 @@
-﻿# SPAppStoreSettings
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **AllowAppPurchases** | Write | Boolean | Specifies if App Purchases from the SharePoint Store are allowed ||
-| **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | string | The URL of the web application | |
+| **AllowAppPurchases** | Write | Boolean | Specifies if App Purchases from the SharePoint Store are allowed | |
+| **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource will configure the ability to purchase apps for both SharePoint
 and Office apps.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to configure the AppCatalog in the farm
 
-````powershell
 
     Configuration Example 
     {
@@ -40,13 +38,12 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-````
 
-### Example 2
+
+***Example 2***
 
 This example shows how to configure the AppCatalog in the farm
 
-````powershell
 
     Configuration Example 
     {
@@ -67,13 +64,12 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-````
 
-### Example 3
+
+***Example 3***
 
 This example shows how to configure the AppCatalog in the farm
 
-````powershell
 
     Configuration Example 
     {
@@ -94,5 +90,5 @@ This example shows how to configure the AppCatalog in the farm
             }
         }
     }
-````
+
 

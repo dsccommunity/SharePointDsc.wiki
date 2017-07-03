@@ -1,17 +1,15 @@
-﻿# SPUserProfileSection
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The internal name of the user profile section ||
-| **Ensure** | Write | string | Present if the section should exist, absent if it should be removed |Present, Absent|
-| **UserProfileService** | Required | string | The name of the user profile service application this section exists in ||
-| **DisplayName** | Write | string | The display name of the section ||
-| **DisplayOrder** | Write | uint32 | A number used to sort sections by ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | string | The internal name of the user profile section | |
+| **Ensure** | Write | string | Present if the section should exist, absent if it should be removed | Present, Absent|
+| **UserProfileService** | Required | string | The name of the user profile service application this section exists in | |
+| **DisplayName** | Write | string | The display name of the section | |
+| **DisplayOrder** | Write | uint32 | A number used to sort sections by | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource will create a section in a user profile service application. It
 creates, update or delete a section using the parameters that are passed in to
@@ -22,14 +20,14 @@ If no DisplayOrder is added then SharePoint will automatically assigned an ID
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the user profile section is created.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example adds a new section for profile properties to the specified
 user profile service app
 
-````powershell
 
     Configuration Example 
     {
@@ -52,5 +50,5 @@ user profile service app
             }
         }
     }
-````
+
 

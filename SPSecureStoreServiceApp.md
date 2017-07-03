@@ -1,25 +1,23 @@
-﻿# SPSecureStoreServiceApp
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the secure store service app ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The name of the application pool it will run in ||
-| **AuditingEnabled** | Required | boolean | Is auditing enabled for this service app ||
-| **AuditlogMaxSize** | Write | uint32 | What is the maximum size of the audit log in MB ||
-| **DatabaseCredentials** | Write | String | What SQL credentials should be used to access the database ||
-| **DatabaseName** | Write | string | The name of the database for the service app ||
-| **DatabaseServer** | Write | string | The name of the database server to host the database ||
-| **DatabaseAuthenticationType** | Write | string | What type of authentication should be used to access the database |Windows, SQL|
-| **FailoverDatabaseServer** | Write | string | The name of the database server hosting a failover instance of the database ||
-| **PartitionMode** | Write | boolean | Is partition mode enabled for this service app ||
-| **Sharing** | Write | boolean | Is sharing enabled for this service app ||
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | string | The name of the secure store service app | |
+| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | string | The name of the application pool it will run in | |
+| **AuditingEnabled** | Required | boolean | Is auditing enabled for this service app | |
+| **AuditlogMaxSize** | Write | uint32 | What is the maximum size of the audit log in MB | |
+| **DatabaseCredentials** | Write | String | What SQL credentials should be used to access the database | |
+| **DatabaseName** | Write | string | The name of the database for the service app | |
+| **DatabaseServer** | Write | string | The name of the database server to host the database | |
+| **DatabaseAuthenticationType** | Write | string | What type of authentication should be used to access the database | Windows, SQL|
+| **FailoverDatabaseServer** | Write | string | The name of the database server hosting a failover instance of the database | |
+| **PartitionMode** | Write | boolean | Is partition mode enabled for this service app | |
+| **Sharing** | Write | boolean | Is sharing enabled for this service app | |
+| **Ensure** | Write | string | Present if the service app should exist, absent if it should not | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is responsible for provisioning and configuring the secure store
 service application. The parameters passed in (except those related to database
@@ -29,13 +27,13 @@ are only used in provisioning of the service application.
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example creates a new secure store service app.
 
-````powershell
 
     Configuration Example 
     {
@@ -58,15 +56,14 @@ This example creates a new secure store service app.
             }
         }
     }
-````
 
-### Example 2
+
+***Example 2***
 
 This example removes a secure store service app. The ApplicationPool and
 AuditingEnabled parameters are required, but are not used so their values
 are able to be set to anything.
 
-````powershell
 
     Configuration Example 
     {
@@ -88,5 +85,5 @@ are able to be set to anything.
             }
         }
     }
-````
+
 

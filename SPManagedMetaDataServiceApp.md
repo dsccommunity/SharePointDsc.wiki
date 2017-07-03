@@ -1,20 +1,18 @@
-﻿# SPManagedMetaDataServiceApp
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the managed metadata service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The application pool that the service app will use ||
-| **DatabaseServer** | Write | string | The name of the database server which will host the application ||
-| **DatabaseName** | Write | string | The name of the database for the service application ||
-| **TermStoreAdministrators** | Write | string[] | A list of the users/groups who are administrators of the term store ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | string | The name of the managed metadata service application | |
+| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | string | The application pool that the service app will use | |
+| **DatabaseServer** | Write | string | The name of the database server which will host the application | |
+| **DatabaseName** | Write | string | The name of the database for the service application | |
+| **TermStoreAdministrators** | Write | string | A list of the users/groups who are administrators of the term store | |
+| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed | Present, Absent|
+| **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 Creates a managed metadata service application. The application pool property
 specifies which application pool it should use, and will reset the application
@@ -25,13 +23,13 @@ provisioning, and will not be altered as part of the ongoing operation of the
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
-````powershell
 
     Configuration Example 
     {
@@ -53,9 +51,9 @@ This example shows how to deploy the Managed Metadata service app to the local S
             }
         }
     }
-````
 
-### Example 2
+
+***Example 2***
 
 
 This example shows how to remove a specific managed metadata service app from the 
@@ -63,7 +61,6 @@ local SharePoint farm. Because Application pool parameter is required
 but is not acutally needed to remove the app, any text value can 
 be supplied for these as it will be ignored. 
 
-````powershell
 
     Configuration Example 
     {
@@ -84,14 +81,13 @@ be supplied for these as it will be ignored.
             }
         }
     }
-````
 
-### Example 3
+
+***Example 3***
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
 
-````powershell
 
     Configuration Example 
     {
@@ -117,5 +113,5 @@ and also include a specific list of users to be the term store administrators.
             }
         }
     }
-````
+
 

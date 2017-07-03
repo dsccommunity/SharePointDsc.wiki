@@ -1,17 +1,15 @@
-﻿# SPServiceAppSecurity
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to ||
-| **SecurityType** | Key | string | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin |Administrators, SharingPermissions|
-| **Members** | Write | String[] | A list of members to set the group to. Those not in this list will be removed ||
-| **MembersToInclude** | Write | String[] | A list of members to add. Members not in this list will be left in the group ||
-| **MembersToExclude** | Write | String[] | A list of members to remove. Members not in this list will be left in the group ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to | |
+| **SecurityType** | Key | string | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin | Administrators, SharingPermissions|
+| **Members** | Write | String | A list of members to set the group to. Those not in this list will be removed | |
+| **MembersToInclude** | Write | String | A list of members to add. Members not in this list will be left in the group | |
+| **MembersToExclude** | Write | String | A list of members to remove. Members not in this list will be left in the group | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to manage the sharing security settings of a specific
 service application. There are a number of approaches to how this can be
@@ -26,15 +24,15 @@ The "MembersToInclude" and "MembersToExclude" properties will allow you to
 control a specific set of users to add or remove, without changing any other
 members that are in the group already that may not be specified here, allowing
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how full control permission can be given to the farm 
 account and service app pool account to the user profile service app's 
 sharing permission.
 
-````powershell
 
     Configuration Example 
     {
@@ -65,5 +63,5 @@ sharing permission.
             }
         }
     }
-````
+
 

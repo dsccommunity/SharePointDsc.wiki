@@ -1,18 +1,16 @@
-﻿# SPSearchResultSource
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the result source ||
-| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with ||
-| **Query** | Required | String | The query to pass to the provider source ||
-| **ProviderType** | Required | String | The provider type to use for the result source |Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
-| **ConnectionUrl** | Write | String | The URI to connect to the remote location ||
-| **Ensure** | Write | string | Present if the result source should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the result source | |
+| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with | |
+| **Query** | Required | String | The query to pass to the provider source | |
+| **ProviderType** | Required | String | The provider type to use for the result source | Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
+| **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
+| **Ensure** | Write | string | Present if the result source should exist, absent if it should not | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to configure search result sources in the SharePoint
 search service application. Result sources can be configured to be of the
@@ -28,13 +26,13 @@ following provider types:
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the result source is created.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to create a remote sharepoint search result source
 
-````powershell
 
     Configuration Example 
     {
@@ -56,5 +54,5 @@ This example shows how to create a remote sharepoint search result source
             }
         }
     }
-````
+
 

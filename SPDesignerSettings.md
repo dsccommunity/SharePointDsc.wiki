@@ -1,21 +1,19 @@
-﻿# SPDesignerSettings
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application or site collection to configure ||
-| **SettingsScope** | Required | string | Define the scope of the configuration - either WebApplication or SiteCollection |WebApplication, SiteCollection|
-| **AllowSharePointDesigner** | Write | Boolean | Allow the use of SharePoint Designer ||
-| **AllowDetachPagesFromDefinition** | Write | Boolean | Allow pages to be un-ghosted by SharePoint Designer ||
-| **AllowCustomiseMasterPage** | Write | Boolean | Allow masterpages to be changed by SharePoint Designer ||
-| **AllowManageSiteURLStructure** | Write | Boolean | Allow site URL structure to be changed by SharePoint Designer ||
-| **AllowCreateDeclarativeWorkflow** | Write | Boolean | Allow users to create declarative workflows with SharePoint Designer ||
-| **AllowSavePublishDeclarativeWorkflow** | Write | Boolean | Allow users to save and re-publish declarative workflows with SharePoint Designer ||
-| **AllowSaveDeclarativeWorkflowAsTemplate** | Write | Boolean | Allow users to save declarative workflows as a template from SharePoint Designer ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | string | The URL of the web application or site collection to configure | |
+| **SettingsScope** | Required | string | Define the scope of the configuration - either WebApplication or SiteCollection | WebApplication, SiteCollection|
+| **AllowSharePointDesigner** | Write | Boolean | Allow the use of SharePoint Designer | |
+| **AllowDetachPagesFromDefinition** | Write | Boolean | Allow pages to be un-ghosted by SharePoint Designer | |
+| **AllowCustomiseMasterPage** | Write | Boolean | Allow masterpages to be changed by SharePoint Designer | |
+| **AllowManageSiteURLStructure** | Write | Boolean | Allow site URL structure to be changed by SharePoint Designer | |
+| **AllowCreateDeclarativeWorkflow** | Write | Boolean | Allow users to create declarative workflows with SharePoint Designer | |
+| **AllowSavePublishDeclarativeWorkflow** | Write | Boolean | Allow users to save and re-publish declarative workflows with SharePoint Designer | |
+| **AllowSaveDeclarativeWorkflowAsTemplate** | Write | Boolean | Allow users to save declarative workflows as a template from SharePoint Designer | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to set the SharePoint Designer settings for the local
 farm or site collections. These settings will be used to control if users are
@@ -34,14 +32,14 @@ When using PowerShell v4 or PowerShell v5 with the InstallAccount switch
 changing the Site Collection settings results in an Access Denied error.
 Consider implementing PowerShell v5 and switching to the PsDscRunAsCredential
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example applies settings to disable SharePoint Designer access to the 
 specified web application.
 
-````powershell
 
     Configuration Example 
     {
@@ -68,5 +66,5 @@ specified web application.
             }
         }
     }
-````
+
 

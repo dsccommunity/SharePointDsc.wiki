@@ -1,22 +1,24 @@
-﻿# SPInstall
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries ||
-| **ProductKey** | Required | String | The product key to use during the installation ||
-| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults ||
-| **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults ||
-| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries | |
+| **ProductKey** | Required | String | The product key to use during the installation | |
+| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
+| **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults | |
+| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
 
-## Description
+# Description
 
 This resource is used to install the SharePoint binaries. The BinaryDir
 parameter should point to the path that setup.exe is located (not to setup.exe
 itself). The ProductKey parameter is used to inject in to the configuration
 file and validate the license key during the installation process. This module
 depends on the prerequisites already being installed, which can be done
+
+NOTE: This resource only supports SharePoint Server. SharePoint Foundation
+is not supported. For examples to install SharePoint Foundation using DSC, see:
+https://github.com/PowerShell/SharePointDsc/wiki/SPInstall (Example 3)
 
 ## Installing from network locations
 
@@ -30,15 +32,15 @@ It is *not recommended* to disable UAC for security reasons. The recommended
 approach is to copy the installation media to the local nodes first and
 then execute the installation from there.
 
-## Examples
+**Examples**
 
-### Example 1
 
-This module will install SharePoint to the default locations. The binaries for
-SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
-C:\SPInstall\Setup.exe)
+***Example 1***
 
-````powershell
+    This module will install SharePoint to the default locations. The binaries for
+    SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
+    C:\SPInstall\Setup.exe)
+
 
     Configuration Example 
     {
@@ -57,14 +59,13 @@ C:\SPInstall\Setup.exe)
             }
         }
     }
-````
 
-### Example 2
+
+***Example 2***
 
 This module will install SharePoint to the specific locations set for the
 InstallPath and DataPath directories. 
 
-````powershell
 
     Configuration Example 
     {
@@ -85,13 +86,12 @@ InstallPath and DataPath directories.
             }
         }
     }
-````
 
-### Example 3
+
+***Example 3***
 
 This module will install SharePoint Foundation 2013 to the local server
 
-````powershell
 
     Configuration Example 
     {
@@ -114,5 +114,5 @@ This module will install SharePoint Foundation 2013 to the local server
             }
         }
     }
-````
+
 

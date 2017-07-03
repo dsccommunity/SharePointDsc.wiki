@@ -1,24 +1,22 @@
-﻿# SPWebAppThrottlingSettings
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application ||
-| **ListViewThreshold** | Write | uint32 | What should the list view threshold for this site be set to ||
-| **AllowObjectModelOverride** | Write | boolean | Should object model code be able to be override the list view threshold ||
-| **AdminThreshold** | Write | uint32 | What is the list view threshold for site administrators ||
-| **ListViewLookupThreshold** | Write | uint32 | What is the maximum number of lookup fields in a single list view ||
-| **HappyHourEnabled** | Write | boolean | Should the happy hour window be enabled for this web app ||
-| **HappyHour** | Write | string | The time window for happy hour ||
-| **UniquePermissionThreshold** | Write | uint32 | What is the limit for unique permissions on a single object in this web app ||
-| **RequestThrottling** | Write | boolean | Is request throttling enabled on this web app ||
-| **ChangeLogEnabled** | Write | boolean | Is the change log enabled for this web app ||
-| **ChangeLogExpiryDays** | Write | uint32 | How many days does the change log store data for ||
-| **EventHandlersEnabled** | Write | boolean | Are event handlers enabled in the web application ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | string | The URL of the web application | |
+| **ListViewThreshold** | Write | uint32 | What should the list view threshold for this site be set to | |
+| **AllowObjectModelOverride** | Write | boolean | Should object model code be able to be override the list view threshold | |
+| **AdminThreshold** | Write | uint32 | What is the list view threshold for site administrators | |
+| **ListViewLookupThreshold** | Write | uint32 | What is the maximum number of lookup fields in a single list view | |
+| **HappyHourEnabled** | Write | boolean | Should the happy hour window be enabled for this web app | |
+| **HappyHour** | Write | string | The time window for happy hour | |
+| **UniquePermissionThreshold** | Write | uint32 | What is the limit for unique permissions on a single object in this web app | |
+| **RequestThrottling** | Write | boolean | Is request throttling enabled on this web app | |
+| **ChangeLogEnabled** | Write | boolean | Is the change log enabled for this web app | |
+| **ChangeLogExpiryDays** | Write | uint32 | How many days does the change log store data for | |
+| **EventHandlersEnabled** | Write | boolean | Are event handlers enabled in the web application | |
+| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is responsible for setting web application settings that are
 found under the "resource throttling" screen in central admin. The web
@@ -28,13 +26,13 @@ settings can be applied. Any settings not included will be left as the default
 is the setting used to control the window where threshold do not apply
 throughout the day. You can specify the start time of this window as well as
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to apply throttling settings to a specific web app
 
-````powershell
 
     Configuration Example 
     {
@@ -61,5 +59,5 @@ This example shows how to apply throttling settings to a specific web app
             }
         }
     }
-````
+
 

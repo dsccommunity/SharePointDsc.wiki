@@ -1,22 +1,20 @@
-﻿# SPWeb
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web ||
-| **Ensure** | Write | string | Present if the web should exist or Absent if it should be removed |Present, Absent|
-| **Description** | Write | string | The description to apply to the web ||
-| **Name** | Write | string | The Name of the web ||
-| **Language** | Write | uint32 | The Lanhuage (LCID) of the web ||
-| **Template** | Write | string | The WebTemplate to use to create the web ||
-| **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. ||
-| **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. ||
-| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. ||
-| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | string | The URL of the web | |
+| **Ensure** | Write | string | Present if the web should exist or Absent if it should be removed | Present, Absent|
+| **Description** | Write | string | The description to apply to the web | |
+| **Name** | Write | string | The Name of the web | |
+| **Language** | Write | uint32 | The Lanhuage (LCID) of the web | |
+| **Template** | Write | string | The WebTemplate to use to create the web | |
+| **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. | |
+| **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. | |
+| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
+| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource will provision a SPWeb based on the settings that are passed
 through. These settings map to the New-SPWeb cmdlet and accept the same values
@@ -24,13 +22,13 @@ through. These settings map to the New-SPWeb cmdlet and accept the same values
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the web is created.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example deploys a subsite in a specific location
 
-````powershell
 
     Configuration Example 
     {
@@ -55,5 +53,5 @@ This example deploys a subsite in a specific location
             }
         }
     }
-````
+
 

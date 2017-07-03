@@ -1,23 +1,21 @@
-﻿# SPTrustedIdentityTokenIssuer
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer ||
-| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer ||
-| **Realm** | Required | String | Default Realm that is passed to identity provider ||
-| **SignInUrl** | Required | String | URL of the identity provider where user is redirected to for authentication ||
-| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user ||
-| **ClaimsMappings** | Required | String[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping ||
-| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\\My ||
-| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already ||
-| **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer ||
-| **ProviderSignOutUri** | Write | String | Sign-out URL ||
-| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
+| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
+| **Realm** | Required | String | Default Realm that is passed to identity provider | |
+| **SignInUrl** | Required | String | URL of the identity provider where user is redirected to for authentication | |
+| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
+| **ClaimsMappings** | Required | String | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping | |
+| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\\My | |
+| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
+| **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer | |
+| **ProviderSignOutUri** | Write | String | Sign-out URL | |
+| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to create or remove SPTrustedIdentityTokenIssuer in a
 SharePoint farm.
@@ -48,13 +46,13 @@ It must be already installed in the SharePoint farm and returned by cmdlet
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the token issuer is created.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example deploys a trusted token issuer to the local farm.
 
-````powershell
 
     Configuration Example 
     {
@@ -92,13 +90,12 @@ This example deploys a trusted token issuer to the local farm.
             }
         }
     }
-````
 
-### Example 2
+
+***Example 2***
 
 This example deploys a trusted token issuer to the local farm.
 
-````powershell
 
     Configuration Example 
     {
@@ -136,5 +133,5 @@ This example deploys a trusted token issuer to the local farm.
             }
         }
     }
-````
+
 

@@ -1,14 +1,12 @@
-﻿# SPWebAppProxyGroup
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | String | URL of the web application ||
-| **ServiceAppProxyGroup** | Required | string | Name of the Service Application Proxy Group ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | URL of the web application | |
+| **ServiceAppProxyGroup** | Required | string | Name of the Service Application Proxy Group | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to associate a web application to a service application
 proxy group. Use the proxy group name "Default" to associate the web
@@ -20,13 +18,13 @@ This resource is used in conjunction with the SPServiceAppProxyGroup resource,
 which creates the proxy groups and associates the desired service application
 proxies with it. Within your configuration, that resource should be a
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to assign a specific proxy group to the specified web app 
 
-````powershell
 
     Configuration Example 
     {
@@ -46,5 +44,5 @@ This example shows how to assign a specific proxy group to the specified web app
             }
         }
     }
-````
+
 

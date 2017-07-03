@@ -1,18 +1,16 @@
-﻿# SPAntivirusSettings
-
-## Parameters
+﻿**Parameters**
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ScanOnDownload** | Key | Boolean | Should documents be scanned before being downloaded ||
-| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload ||
-| **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded ||
-| **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning ||
-| **TimeoutDuration** | Write | Uint16 | What is the timeout for an AV scan in seconds ||
-| **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **ScanOnDownload** | Key | Boolean | Should documents be scanned before being downloaded | |
+| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload | |
+| **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded | |
+| **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning | |
+| **TimeoutDuration** | Write | Uint16 | What is the timeout for an AV scan in seconds | |
+| **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server | |
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
-## Description
+# Description
 
 This resource is used to set the global antivirus settings for the local farm.
 These settings will be used to control the behavior of an external anti-virus
@@ -20,13 +18,13 @@ scanning tool that is able to integrate with SharePoint. Note that this will
 not scan documents for viruses on it's own, an external tool still needs to be
 installed on the servers that integrates with SharePoint.
 
-## Examples
+**Examples**
 
-### Example 1
+
+***Example 1***
 
 This example shows how to apply specific anti-virus configuration to the farm
 
-````powershell
 
     Configuration Example 
     {
@@ -47,5 +45,5 @@ This example shows how to apply specific anti-virus configuration to the farm
             }
         }
     }
-````
+
 
