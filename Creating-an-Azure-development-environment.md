@@ -4,7 +4,7 @@ To help speed up development with SharePointDsc, a set of scripts has been creat
 
 ## Step One - Get an Azure subscription
 
-If you do not currently have an Azure subscription, you can sign up for a free trial at (https://azure.microsoft.com/free/)[https://azure.microsoft.com/free/]
+If you do not currently have an Azure subscription, you can sign up for a free trial at [https://azure.microsoft.com/free](https://azure.microsoft.com/free)
 
 ## Step Two - Install the Azure PowerShell cmdlets
 
