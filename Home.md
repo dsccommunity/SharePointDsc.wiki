@@ -87,6 +87,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPServiceAppPool](SPServiceAppPool)
 - [SPServiceAppProxyGroup](SPServiceAppProxyGroup)
 - [SPServiceAppSecurity](SPServiceAppSecurity)
+- [SPServiceIdentity](SPServiceIdentity)
 - [SPServiceInstance](SPServiceInstance)
 - [SPSessionStateService](SPSessionStateService)
 - [SPShellAdmins](SPShellAdmins)
