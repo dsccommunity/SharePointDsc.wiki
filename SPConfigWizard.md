@@ -1,13 +1,15 @@
-﻿**Parameters**
+﻿# SPConfigWizard
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Key | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
-| **DatabaseUpgradeDays** | Write | String | Specify on which dates running the Configuration Wizard is allowed | mon, tue, wed, thu, fri, sat, sun|
-| **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Ensure** | Key | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **DatabaseUpgradeDays** | Write | String[] | Specify on which dates running the Configuration Wizard is allowed |mon, tue, wed, thu, fri, sat, sun|
+| **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to perform the upgrade step of installing SharePoint
 updates, like Cumulative Updates, Service Packs and Language Packs. The
@@ -15,13 +17,13 @@ DatabaseUpgradeDays and DatabaseUpgradeTime parameters specify a window in
 which the update can be installed. This module has to be used to complete the
 update installation step, performed by SPProductUpdate.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example runs the Configuration Wizard as soon as it is applied.
 
+````powershell
 
     Configuration Example 
     {
@@ -40,13 +42,14 @@ This example runs the Configuration Wizard as soon as it is applied.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example only runs the Configuration Wizard in the specified window:
 - Saturday and Sunday night between 3am and 5am.
 
+````powershell
 
     Configuration Example 
     {
@@ -67,5 +70,5 @@ This example only runs the Configuration Wizard in the specified window:
             }
         }
     }
-
+````
 

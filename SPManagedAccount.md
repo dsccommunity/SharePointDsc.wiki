@@ -1,16 +1,18 @@
-﻿**Parameters**
+﻿# SPManagedAccount
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **AccountName** | Key | string | The username of the account | |
-| **Account** | Write | String | The credential with password of the account | |
-| **EmailNotification** | Write | Uint32 | How many days before a password change should an email be sent | |
-| **PreExpireDays** | Write | Uint32 | How many days before a password expires should it be changed | |
-| **Schedule** | Write | string | What is the schedule for the password reset | |
-| **Ensure** | Write | string | Present ensures managed account exists, absent ensures it is removed | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **AccountName** | Key | string | The username of the account ||
+| **Account** | Write | String | The credential with password of the account ||
+| **EmailNotification** | Write | Uint32 | How many days before a password change should an email be sent ||
+| **PreExpireDays** | Write | Uint32 | How many days before a password expires should it be changed ||
+| **Schedule** | Write | string | What is the schedule for the password reset ||
+| **Ensure** | Write | string | Present ensures managed account exists, absent ensures it is removed |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource will ensure a managed account is provisioned in to the SharePoint
 farm. The Account object specific the credential to store (including username
@@ -22,13 +24,13 @@ resource will ensure that no automatic password changing from SharePoint occurs.
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the managed account is created.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows how to create a new managed account in a local farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -53,13 +55,14 @@ This example shows how to create a new managed account in a local farm.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example shows how to create a new managed account in a local farm, using
 the automatic password change schedule
 
+````powershell
 
     Configuration Example 
     {
@@ -85,5 +88,5 @@ the automatic password change schedule
             }
         }
     }
-
+````
 

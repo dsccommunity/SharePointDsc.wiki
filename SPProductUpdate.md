@@ -1,15 +1,17 @@
-﻿**Parameters**
+﻿# SPProductUpdate
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **SetupFile** | Key | String | The name of the update setup file | |
-| **ShutdownServices** | Write | Boolean | Shutdown SharePoint services to speed up installation | |
-| **BinaryInstallDays** | Write | String | Specify on which dates the installation is allowed | mon, tue, wed, thu, fri, sat, sun|
-| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
-| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **SetupFile** | Key | String | The name of the update setup file ||
+| **ShutdownServices** | Write | Boolean | Shutdown SharePoint services to speed up installation ||
+| **BinaryInstallDays** | Write | String[] | Specify on which dates the installation is allowed |mon, tue, wed, thu, fri, sat, sun|
+| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed ||
+| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to perform the update step of installing SharePoint
 updates, like Cumulative Updates and Service Packs. The SetupFile parameter
@@ -40,14 +42,14 @@ implement the following order:
 4. Install Cumulative Updates (SPProductUpdate)
 5. Run the Configuration Wizard (SPConfigWizard)
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example installs the Cumulative Update only in the specified window.
 It also shuts down services to speed up the installation process.
 
+````powershell
 
     Configuration Example 
     {
@@ -70,13 +72,14 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example installs the SharePoint 2013 Service Pack only in the specified window.
 It also shuts down services to speed up the installation process.
 
+````powershell
 
     Configuration Example 
     {
@@ -99,13 +102,14 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
+````
 
-
-***Example 3***
+### Example 3
 
 This example installs the SharePoint 2013 Dutch Language Pack Service Pack only in the specified window.
 It also shuts down services to speed up the installation process.
 
+````powershell
 
     Configuration Example 
     {
@@ -128,5 +132,5 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
-
+````
 

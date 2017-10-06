@@ -1,15 +1,17 @@
-﻿**Parameters**
+﻿# SPServiceAppProxyGroup
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the Proxy Group to create | |
-| **Ensure** | Write | string | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists | Present, Absent|
-| **ServiceAppProxies** | Write | String | List of service application proxies that belong in this proxy group, all others will be removed | |
-| **ServiceAppProxiesToInclude** | Write | String | List of service application proxies to add to this proxy group, existing proxies will remain | |
-| **ServiceAppProxiesToExclude** | Write | String | List of service application proxies to remove from this proxy grop, all others will remain | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | String | Name of the Proxy Group to create ||
+| **Ensure** | Write | string | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists |Present, Absent|
+| **ServiceAppProxies** | Write | String[] | List of service application proxies that belong in this proxy group, all others will be removed ||
+| **ServiceAppProxiesToInclude** | Write | String[] | List of service application proxies to add to this proxy group, existing proxies will remain ||
+| **ServiceAppProxiesToExclude** | Write | String[] | List of service application proxies to remove from this proxy grop, all others will remain ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to manage SharePoint Service Application Proxy Groups.
 The "Ensure" parameter controls whether or not the Proxy Group should exist. A
@@ -31,14 +33,14 @@ the ServiceAppProxies property with the ServiceAppProxiesToInclude and
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the proxy group is created.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example creates two seperate proxy groups of service apps that can be 
 assigned to web apps in the farm
 
+````powershell
 
     Configuration Example 
     {
@@ -65,5 +67,5 @@ assigned to web apps in the farm
             }
         }
     }
-
+````
 

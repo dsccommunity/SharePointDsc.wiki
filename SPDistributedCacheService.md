@@ -1,16 +1,18 @@
-﻿**Parameters**
+﻿# SPDistributedCacheService
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | A name to assign to this resource - not really used. For example - AppFabricCachingService | |
-| **Ensure** | Write | string | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | Present, Absent|
-| **CacheSizeInMB** | Required | UInt32 | How many MB should be used for the cache. The maximum supported is 16384 | |
-| **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint | |
-| **ServerProvisionOrder** | Write | String | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time | |
-| **CreateFirewallRules** | Required | Boolean | Should the Windows Firewall rules for distributed cache be created? | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Name** | Key | String | A name to assign to this resource - not really used. For example - AppFabricCachingService ||
+| **Ensure** | Write | string | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running |Present, Absent|
+| **CacheSizeInMB** | Required | UInt32 | How many MB should be used for the cache. The maximum supported is 16384 ||
+| **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint ||
+| **ServerProvisionOrder** | Write | String[] | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time ||
+| **CreateFirewallRules** | Required | Boolean | Should the Windows Firewall rules for distributed cache be created? ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is responsible for provisioning the distributed cache to the
 service it runs on. This is required in your farm on at least one server (as
@@ -35,15 +37,15 @@ cache automatically on all servers. If a previous server in the sequence does
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the distributed cache is provisioned.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example applies the distributed cache service to the current server,
 also setting the rules in Windows firewall to allow communication with
 other cache hosts.
 
+````powershell
 
     Configuration Example 
     {
@@ -65,15 +67,16 @@ other cache hosts.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example applies the distributed cache service to the current server,
 but will not apply the rules to allow it to communicate with other cache 
 hosts to the Windows Firewall. Use this approach if you have an alternate
 firewall solution.
 
+````powershell
 
     Configuration Example 
     {
@@ -95,9 +98,9 @@ firewall solution.
             }
         }
     }
+````
 
-
-***Example 3***
+### Example 3
 
 This example applies the distributed cache service to both "server1" and
 "server2". The ServerProvisionOrder will ensure that it applies it to
@@ -106,6 +109,7 @@ create the cache at the same time, resuling in errors.
 
 Note: Do not allow plain text passwords in production environments.
 
+````powershell
 
     $ConfigurationData = @{
         AllNodes = @(
@@ -155,5 +159,5 @@ Note: Do not allow plain text passwords in production environments.
             }
         }
     }
-
+````
 

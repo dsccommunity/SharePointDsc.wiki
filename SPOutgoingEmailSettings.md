@@ -1,17 +1,19 @@
-﻿**Parameters**
+﻿# SPOutgoingEmailSettings
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | key | string | The URL of the web application. If you want to set the global settings use the Central Admin URL | |
-| **SMTPServer** | Required | string | The SMTP server for outgoing mail | |
-| **FromAddress** | Required | string | The from address to put on messages | |
-| **ReplyToAddress** | Required | string | The email address that replies should be directed to | |
-| **CharacterSet** | Required | string | The character set to use on messages | |
-| **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 only) | |
-| **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 only) | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **WebAppUrl** | key | string | The URL of the web application. If you want to set the global settings use the Central Admin URL ||
+| **SMTPServer** | Required | string | The SMTP server for outgoing mail ||
+| **FromAddress** | Required | string | The from address to put on messages ||
+| **ReplyToAddress** | Required | string | The email address that replies should be directed to ||
+| **CharacterSet** | Required | string | The character set to use on messages ||
+| **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 only) ||
+| **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 only) ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to set the outgoing email settings for either a single
 web application, or the whole farm. To configure the resource for a specific
@@ -20,14 +22,14 @@ change the settings for the whole farm use the URL of the central admin
 website instead. It is possible to set the outgoing server, from address,
 reply to address and the character set to be used for emails.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows to set outgoing email settings for the entire farm. Use the URL
 of the central admin site for the web app URL to apply for the entire farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -50,12 +52,13 @@ of the central admin site for the web app URL to apply for the entire farm.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example shows to set outgoing email settings for a specific web app
 
+````powershell
 
     Configuration Example 
     {
@@ -78,5 +81,5 @@ This example shows to set outgoing email settings for a specific web app
             }
         }
     }
-
+````
 

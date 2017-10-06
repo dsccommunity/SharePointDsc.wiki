@@ -1,18 +1,20 @@
-﻿**Parameters**
+﻿# SPCreateFarm
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **FarmConfigDatabaseName** | Key | String | Name of the configuration database | |
-| **DatabaseServer** | Key | String | Server that will host the configuration and admin content databases | |
-| **FarmAccount** | Required | String | The account to use as the main farm account | |
-| **Passphrase** | Required | String | The passphrase to use to allow servers to join this farm | |
-| **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
-| **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 | |
-| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | NTLM, Kerberos|
-| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as | Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **FarmConfigDatabaseName** | Key | String | Name of the configuration database ||
+| **DatabaseServer** | Key | String | Server that will host the configuration and admin content databases ||
+| **FarmAccount** | Required | String | The account to use as the main farm account ||
+| **Passphrase** | Required | String | The passphrase to use to allow servers to join this farm ||
+| **AdminContentDatabaseName** | Required | String | The name of the admin content database ||
+| **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 ||
+| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application |NTLM, Kerberos|
+| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 WARNING: This resource is deprecated. Please use SPFarm instead as
 this resource will be removed from version 2.0 of SharePointDsc
@@ -41,16 +43,16 @@ CentralAdministrationAuth can be specified as "NTLM" or "KERBEROS". If not
 specified, it defaults to NTLM. If using Kerberos, make sure to have
 appropriate SPNs setup for Farm account and Central Administration URI.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
 all passed in to the configuration to be applied. By default the central admin site in this
 example is provisioned to port 9999 using NTLM authentication.
 
+````powershell
 
     Configuration Example 
     {
@@ -81,15 +83,16 @@ example is provisioned to port 9999 using NTLM authentication.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
 all passed in to the configuration to be applied. Here the port for the central admin site to
 run on, as well as the authentication mode for the site are also specified.
 
+````powershell
 
     Configuration Example 
     {
@@ -122,9 +125,9 @@ run on, as well as the authentication mode for the site are also specified.
             }
         }
     }
+````
 
-
-***Example 3***
+### Example 3
  
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
@@ -134,6 +137,7 @@ the server role defined as "Application" which tells SharePoint 2016 the role to
 this server as soon as the farm is created. This property is not supported for SharePoint 2013
 and so this specific example would fail if used against that verison.
 
+````powershell
 
     Configuration Example 
     {
@@ -165,5 +169,5 @@ and so this specific example would fail if used against that verison.
             }
         }
     }
-
+````
 

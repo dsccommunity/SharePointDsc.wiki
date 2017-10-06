@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPJoinFarm
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **FarmConfigDatabaseName** | Key | string | The name of the config database to connect to | |
-| **DatabaseServer** | Key | string | The server that hosts the config database | |
-| **Passphrase** | Required | string | The passphrase that should be used to join the farm | |
-| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as | Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **FarmConfigDatabaseName** | Key | string | The name of the config database to connect to ||
+| **DatabaseServer** | Key | string | The server that hosts the config database ||
+| **Passphrase** | Required | string | The passphrase that should be used to join the farm ||
+| **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 WARNING: This resource is deprecated. Please use SPFarm instead as
 this resource will be removed from version 2.0 of SharePointDsc
@@ -21,13 +23,13 @@ resource. After the server has joined the farm, the process will wait for 5
 minutes to allow farm specific configuration to take place on the server,
 before allowing further DSC configuration to take place.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example shows how to join an existing SharePoint farm.
 
+````powershell
 
     Configuration Example 
     {
@@ -52,13 +54,14 @@ This example shows how to join an existing SharePoint farm.
             }
         }
     }
+````
 
+### Example 2
 
-***Example 2***
+This example shows how to join an existing SharePoint farm using a specific
+server role (applies to SharePoint 2016 only).
 
-    This example shows how to join an existing SharePoint farm using a specific
-    server role (applies to SharePoint 2016 only).
-
+````powershell
 
     Configuration Example 
     {
@@ -84,5 +87,5 @@ This example shows how to join an existing SharePoint farm.
             }
         }
     }
-
+````
 

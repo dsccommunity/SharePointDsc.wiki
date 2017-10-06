@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPInstallLanguagePack
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries | |
-| **BinaryInstallDays** | Write | String | Specify on which dates the installation is allowed | mon, tue, wed, thu, fri, sat, sun|
-| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
-| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported | Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries ||
+| **BinaryInstallDays** | Write | String[] | Specify on which dates the installation is allowed |mon, tue, wed, thu, fri, sat, sun|
+| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed ||
+| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is used to install the SharePoint Language Pack binaries. The
 BinaryDir parameter should point to the path that setup.exe is located (not to
@@ -21,15 +23,15 @@ With SharePoint 2016, the Language Packs are offered as an EXE package. You have
 to extract this package before installing, using the following command:
 .\serverlanguagepack.exe /extract:[Extract Folder]
 
-**Examples**
+## Examples
 
+### Example 1
 
-***Example 1***
+This module will install the SharePoint Language Pack. The binaries for
+SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
+C:\SPInstall\Setup.exe)
 
-    This module will install the SharePoint Language Pack. The binaries for
-    SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
-    C:\SPInstall\Setup.exe)
-
+````powershell
 
     Configuration Example 
     {
@@ -48,14 +50,15 @@ to extract this package before installing, using the following command:
             }
         }
     }
+````
 
+### Example 2
 
-***Example 2***
+This module will install the SharePoint Language Pack in the specified timeframe.
+The binaries for SharePoint in this scenario are stored at C:\SPInstall (so it
+will look to run C:\SPInstall\Setup.exe)
 
-    This module will install the SharePoint Language Pack in the specified timeframe.
-    The binaries for SharePoint in this scenario are stored at C:\SPInstall (so it
-    will look to run C:\SPInstall\Setup.exe)
-
+````powershell
 
     Configuration Example 
     {
@@ -76,5 +79,5 @@ to extract this package before installing, using the following command:
             }
         }
     }
-
+````
 

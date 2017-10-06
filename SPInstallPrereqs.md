@@ -1,29 +1,31 @@
-﻿**Parameters**
+﻿# SPInstallPrereqs
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe | |
-| **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not | |
-| **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update | |
-| **SQLNCli** | Write | String | The path to the installer for this prerequisite | |
-| **PowerShell** | Write | String | The path to the installer for this prerequisite | |
-| **NETFX** | Write | String | The path to the installer for this prerequisite | |
-| **IDFX** | Write | String | The path to the installer for this prerequisite | |
-| **Sync** | Write | String | The path to the installer for this prerequisite | |
-| **AppFabric** | Write | String | The path to the installer for this prerequisite | |
-| **IDFX11** | Write | String | The path to the installer for this prerequisite | |
-| **MSIPCClient** | Write | String | The path to the installer for this prerequisite | |
-| **WCFDataServices** | Write | String | The path to the installer for this prerequisite | |
-| **KB2671763** | Write | String | The path to the installer for this prerequisite | |
-| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite | |
-| **MSVCRT11** | Write | String | The path to the installer for this prerequisite | |
-| **MSVCRT14** | Write | String | The path to the installer for this prerequisite | |
-| **KB3092423** | Write | String | The path to the installer for this prerequisite | |
-| **ODBC** | Write | String | The path to the installer for this prerequisite | |
-| **DotNetFx** | Write | String | The path to the installer for this prerequisite | |
-| **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported | Present, Absent|
+| **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe ||
+| **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not ||
+| **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update ||
+| **SQLNCli** | Write | String | The path to the installer for this prerequisite ||
+| **PowerShell** | Write | String | The path to the installer for this prerequisite ||
+| **NETFX** | Write | String | The path to the installer for this prerequisite ||
+| **IDFX** | Write | String | The path to the installer for this prerequisite ||
+| **Sync** | Write | String | The path to the installer for this prerequisite ||
+| **AppFabric** | Write | String | The path to the installer for this prerequisite ||
+| **IDFX11** | Write | String | The path to the installer for this prerequisite ||
+| **MSIPCClient** | Write | String | The path to the installer for this prerequisite ||
+| **WCFDataServices** | Write | String | The path to the installer for this prerequisite ||
+| **KB2671763** | Write | String | The path to the installer for this prerequisite ||
+| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite ||
+| **MSVCRT11** | Write | String | The path to the installer for this prerequisite ||
+| **MSVCRT14** | Write | String | The path to the installer for this prerequisite ||
+| **KB3092423** | Write | String | The path to the installer for this prerequisite ||
+| **ODBC** | Write | String | The path to the installer for this prerequisite ||
+| **DotNetFx** | Write | String | The path to the installer for this prerequisite ||
+| **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported |Present, Absent|
 
-# Description
+## Description
 
 This resource is responsible for ensuring the installation of all SharePoint
 prerequisites. It makes use of the PrerequisiteInstaller.exe file that is part
@@ -59,14 +61,14 @@ It is *not recommended* to disable UAC for security reasons. The recommended
 approach is to copy the installation media to the local nodes first and
 then execute the installation from there.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This module will install the prerequisites for SharePoint. This resource will run in
 online mode, looking to download all prerequisites from the internet.
 
+````powershell
 
     Configuration Example 
     {
@@ -85,13 +87,14 @@ online mode, looking to download all prerequisites from the internet.
             }
         }
     }
+````
 
-
-***Example 2***
+### Example 2
 
 This module will install the prerequisites for SharePoint 2013. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
+````powershell
 
     Configuration Example 
     {
@@ -122,5 +125,5 @@ offline mode, running all prerequisite installations from the specified paths.
             }
         }
     }
-
+````
 

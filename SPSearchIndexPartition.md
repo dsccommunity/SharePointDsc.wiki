@@ -1,14 +1,16 @@
-﻿**Parameters**
+﻿# SPSearchIndexPartition
+
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Index** | Key | Uint32 | The number of the partition in this farm | |
-| **Servers** | Required | String | A list of the servers that this partition should exist on | |
-| **RootDirectory** | Write | String | The directory that the index should use locally on each server to store data | |
-| **ServiceAppName** | Key | String | The name of the search service application | |
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **Index** | Key | Uint32 | The number of the partition in this farm ||
+| **Servers** | Required | String[] | A list of the servers that this partition should exist on ||
+| **RootDirectory** | Write | String | The directory that the index should use locally on each server to store data ||
+| **ServiceAppName** | Key | String | The name of the search service application ||
+| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
-# Description
+## Description
 
 This resource is responsible for creating search indexes. It works by creating
 the index topology components and updating the topology from the server that
@@ -26,13 +28,13 @@ ensure that it was able to create the index path at I:\. If no disk labeled I:
 was available on server1, this would fail, even though it will not hold an
 actual index component.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This example adds an extra search partition to the local farms topology
 
+````powershell
 
     Configuration Example 
     {
@@ -54,5 +56,5 @@ This example adds an extra search partition to the local farms topology
             }
         }
     }
-
+````
 
