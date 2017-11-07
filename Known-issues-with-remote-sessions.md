@@ -1,4 +1,4 @@
-Due to the way that SharePointDsc uses a "remote" session to the local computer to impersonate a user for PowerShell 4 support (documented at [Remote sessions and the InstallAccount variable](Remote sessions and the InstallAccount variable)) there are a couple of know scenarios that do not work with this approach. The known scenarios are:
+Due to the way that SharePointDsc uses a "remote" session to the local computer to impersonate a user for PowerShell 4 support (documented at "[Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)") there are a couple of know scenarios that do not work with this approach. The known scenarios are:
 
  - Updating SharePoint Designer settings in SPDesignerSettings
 
