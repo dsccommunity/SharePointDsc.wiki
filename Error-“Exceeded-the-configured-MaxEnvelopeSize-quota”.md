@@ -8,6 +8,7 @@ When deploying DSC configurations, you may run into the following issue when exe
     VERBOSE: Operation 'Invoke CimMethod' complete.
     VERBOSE: Time taken for configuration job to complete is 0.648 seconds
 
+## Solution
 The solution for this issue is to increase the maximum envelope size, by running the following command in an elevated PowerShell session:
 
     Set-Item -Path WSMan:\localhost\MaxEnvelopeSizeKb -Value 2048
@@ -20,6 +21,7 @@ The solution for this issue is to increase the maximum envelope size, by running
 
 Change the network profile to Domain or Private in order to change the setting.
 
+## More information
 More information about the MaxEnvelopeSize can be found at:
 * https://msdn.microsoft.com/en-us/library/cc251449.aspx
 * https://msdn.microsoft.com/en-us/library/aa384372%28VS.85%29.aspx
