@@ -118,3 +118,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPWebAppWorkflowSettings](SPWebAppWorkflowSettings)
 - [SPWordAutomationServiceApp](SPWordAutomationServiceApp)
 - [SPWorkManagementServiceApp](SPWorkManagementServiceApp)
+
+### Known issues
+There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
+* [Error "Exceeded the configured MaxEnvelopeSize quota"](Error-"Exceeded-the-configured-MaxEnvelopeSize-quota")
