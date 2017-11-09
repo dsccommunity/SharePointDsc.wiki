@@ -32,6 +32,10 @@ For SharePoint 2013 to ensure correct provisioning of the User Profile Service a
 
 SharePoint Foundation is not supported.
 
+### Multilingual support
+
+Where possible, resources in SharePointDsc have been written in a way that they should support working with multiple language packs for multilongual deployments. However due to constraints in how we set up and install the product, only English ISOs are supported for installing SharePoint.
+
 ### Included resources
 
 The SharePointDsc module includes the following DSC resources
