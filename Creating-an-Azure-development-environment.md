@@ -13,15 +13,41 @@ You can install the required Azure management PowerShell cmdlets by running the 
     Install-Module Azure
     Install-Module AzureRm
 
-## Step Three - Create a storage account that contains the binaries for SharePoint
+## Step Three - Install required DSC modules
+
+The script requires several PowerShell DSC modules to be installed on your local machine, which are published to the Azure Blob Storage together with the DSC scripts.
+
+Module Name | Version
+------------ | -------------
+xActiveDirectory | 2.16.0.0
+xCredSSP | 1.0.1
+xDnsServer |1.7.0.0
+xComputerManagement | 1.9.0.0
+xNetworking | 3.2.0.0
+xSQLServer | 5.0.0.0
+xWebAdministration |
+SharePointDsc |
+
+To install the modules:
+```
+Install-Module -Name xActiveDirectory -RequiredVersion 2.16.0.0 -SkipPublisherCheck -Force
+Install-Module -Name xCredSSP -RequiredVersion 1.0.1 -SkipPublisherCheck -Force
+Install-Module -Name xDnsServer -RequiredVersion 1.7.0.0 -SkipPublisherCheck -Force
+Install-Module -Name xComputerManagement -RequiredVersion 1.9.0.0 -SkipPublisherCheck -Force
+Install-Module -Name xNetworking -RequiredVersion 3.2.0.0 -SkipPublisherCheck -Force
+Install-Module -Name xSQLServer -RequiredVersion 5.0.0.0 -SkipPublisherCheck -Force
+Install-Module -Name xWebAdministration -SkipPublisherCheck -Force
+Install-Module -Name SharePointDsc -SkipPublisherCheck -Force
+```
+## Step Four- Create a storage account that contains the binaries for SharePoint
 
 You will need a storage account that will contain the installer for SharePoint so you can have the dev environments download them when needed. See "[Creating a storage account](https://docs.microsoft.com/en-us/azure/storage/storage-create-storage-account#create-a-storage-account)" for instructions on how to create a new storage account. 
 
-Once you have created the account you will need to create a container in it, and then copy the files for SharePoint in to this. This can be done through the portal (under the "blobs" or "containers" section), or via the (New-AzureStorageContainer)[https://docs.microsoft.com/en-us/powershell/module/azure.storage/New-AzureStorageContainer?view=azurermps-4.2.0] PowerShell cmdlet. 
+Once you have created the account you will need to create a container in it, and then copy the files for SharePoint in to this. This can be done through the portal (under the "blobs" or "containers" section), or via the [New-AzureStorageContainer](https://docs.microsoft.com/en-us/powershell/module/azure.storage/New-AzureStorageContainer?view=azurermps-4.2.0) PowerShell cmdlet. 
 
-There are a number of ways of copying files in to Azure storage - see "(moving data to and from Azure storage)[https://docs.microsoft.com/en-us/azure/storage/storage-moving-data]" for specific methods. You will need to take the entire contents of the SharePoint 2013 or 2016 ISO and copy them in to the container you created above. You can also slipstream updates in to the "Updates" folder at this point to install SharePoint to a specific CU level.
+There are a number of ways of copying files in to Azure storage - see "[moving data to and from Azure storage](https://docs.microsoft.com/en-us/azure/storage/storage-moving-data)" for specific methods. You will need to take the entire contents of the SharePoint 2013 or 2016 ISO and copy them in to the container you created above. You can also slipstream updates in to the "Updates" folder at this point to install SharePoint to a specific CU level.
 
-## Step Four - Create a new dev environment
+## Step Five - Create a new dev environment
 
 To create your development environment, run the following PowerShell commands (see the list below of changes to make to this before running)
 
