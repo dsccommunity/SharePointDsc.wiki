@@ -9,7 +9,7 @@
 | **Explicit** | Required | boolean | Should the host header be explicit? If false then it is a wildcard ||
 | **HostHeader** | Required | boolean | Is this a host header web application? ||
 | **Ensure** | Write | string | Present ensures managed path exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

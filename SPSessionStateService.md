@@ -8,7 +8,7 @@
 | **DatabaseServer** | Key | string | The name of the database server for the database ||
 | **Ensure** | Write | string | Present is the state service should be enabled, absent if it should be disabled |Present, Absent|
 | **SessionTimeout** | Write | uint32 | What is the timeout on sessions ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

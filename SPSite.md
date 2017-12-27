@@ -17,7 +17,7 @@
 | **SecondaryEmail** | Write | string | The secondary site collection admin email address ||
 | **SecondaryOwnerAlias** | Write | string | The secondary site collection admin username ||
 | **Template** | Write | string | The template to apply to the site collection ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

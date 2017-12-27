@@ -5,11 +5,12 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the state service app ||
-| **DatabaseCredentials** | Write | String | The database credentials for accessing the database ||
+| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
+| **DatabaseCredentials** | Write | PSCredential | The database credentials for accessing the database ||
 | **DatabaseName** | Required | string | The name of the database for the service app ||
 | **DatabaseServer** | Write | string | The name of the database server ||
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

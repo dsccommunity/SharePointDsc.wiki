@@ -10,7 +10,7 @@
 | **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning ||
 | **TimeoutDuration** | Write | Uint16 | What is the timeout for an AV scan in seconds ||
 | **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

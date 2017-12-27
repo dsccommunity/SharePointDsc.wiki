@@ -22,7 +22,7 @@
 | **MaximumSyncConversionRequests** | Write | uint32 | What is the maximum number of sync conversion requests for the service app ||
 | **KeepAliveTimeout** | Write | uint32 | How long is the keep alive timeout set to for the service app ||
 | **MaximumConversionTime** | Write | uint32 | What is the maximum time in seconds for a document conversion to be allowed to run ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -58,7 +58,7 @@ This example makes sure the service application exists and has a specific config
 
         node localhost {
             SPWordAutomationServiceApp WordAutomation 
-            { 
+            {
                 Name = "Word Automation Service Application" 
                 Ensure = "Present"
                 ApplicationPool = "SharePoint Web Services"
@@ -100,7 +100,7 @@ This example removes a word automation service app
 
         node localhost {
             SPWordAutomationServiceApp WordAutomation 
-            { 
+            {
                 Name = "Word Automation Service Application" 
                 Ensure = "Absent"
                 PsDscRunAsCredential = $SetupAccount 

@@ -9,7 +9,7 @@
 | **UnusedSiteNotificationPeriod** | Write | uint32 | How many days should pass before a site is flagged as unused ||
 | **AutomaticallyDeleteUnusedSiteCollections** | Write | boolean | Should unused site collection be automatically deleted ||
 | **UnusedSiteNotificationsBeforeDeletion** | Write | uint32 | How many days before an unused site is deleted should an email be sent to the owner ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -22,11 +22,11 @@ being send, if sites have to be deleted automatically and if so after how many
 
 ### Example 1
 
-This example shows how to apply site use and deletion settings to the specified web applicaiton
+This example shows how to apply site use and deletion settings to the specified web application
 
 ````powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

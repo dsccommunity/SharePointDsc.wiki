@@ -8,7 +8,7 @@
 | **ExternalWorkflowParticipantsEnabled** | Write | boolean | Are external workflow participants enabled in the web app ||
 | **UserDefinedWorkflowsEnabled** | Write | boolean | Are user defined workflows enabled in this web app ||
 | **EmailToNoPermissionWorkflowParticipantsEnable** | Write | boolean | Are documents sent via email to external participants of workflow ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

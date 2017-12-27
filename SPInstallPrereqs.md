@@ -7,22 +7,22 @@
 | **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe ||
 | **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not ||
 | **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update ||
-| **SQLNCli** | Write | String | The path to the installer for this prerequisite ||
-| **PowerShell** | Write | String | The path to the installer for this prerequisite ||
-| **NETFX** | Write | String | The path to the installer for this prerequisite ||
-| **IDFX** | Write | String | The path to the installer for this prerequisite ||
-| **Sync** | Write | String | The path to the installer for this prerequisite ||
-| **AppFabric** | Write | String | The path to the installer for this prerequisite ||
-| **IDFX11** | Write | String | The path to the installer for this prerequisite ||
-| **MSIPCClient** | Write | String | The path to the installer for this prerequisite ||
-| **WCFDataServices** | Write | String | The path to the installer for this prerequisite ||
-| **KB2671763** | Write | String | The path to the installer for this prerequisite ||
-| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite ||
-| **MSVCRT11** | Write | String | The path to the installer for this prerequisite ||
-| **MSVCRT14** | Write | String | The path to the installer for this prerequisite ||
-| **KB3092423** | Write | String | The path to the installer for this prerequisite ||
-| **ODBC** | Write | String | The path to the installer for this prerequisite ||
-| **DotNetFx** | Write | String | The path to the installer for this prerequisite ||
+| **SQLNCli** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **PowerShell** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
+| **NETFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
+| **IDFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
+| **Sync** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **AppFabric** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **IDFX11** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **MSIPCClient** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **WCFDataServices** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
+| **KB2671763** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
+| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
+| **MSVCRT11** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
+| **MSVCRT14** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
+| **KB3092423** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
+| **ODBC** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
+| **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
 | **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported |Present, Absent|
 
 ## Description
@@ -60,6 +60,16 @@ permissions as well as read access to the network location.
 It is *not recommended* to disable UAC for security reasons. The recommended
 approach is to copy the installation media to the local nodes first and
 then execute the installation from there.
+
+## Downloading prerequisites
+
+The SharePoint prerequisites can be downloaded from the following locations:
+
+SharePoint 2013:
+https://technet.microsoft.com/library/a88d3f72-7ac3-4f08-b302-c4ca0a796268%28v=office.16%29.aspx?#section5
+
+SharePoint 2016:
+https://technet.microsoft.com/en-us/library/cc262485(v=office.16).aspx#section5
 
 ## Examples
 
@@ -122,6 +132,44 @@ offline mode, running all prerequisite installations from the specified paths.
                 WCFDataServices   = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices.exe"
                 KB2671763         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric1.1-RTM-KB2671763-x64-ENU.exe"
                 WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
+            }
+        }
+    }
+````
+
+### Example 3
+
+This module will install the prerequisites for SharePoint 2016. This resource will run in
+offline mode, running all prerequisite installations from the specified paths.
+
+````powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPInstallPrereqs InstallPrerequisites
+            {
+                InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
+                OnlineMode        = $false
+                SXSpath           = "C:\SPInstall\Windows2012r2-SXS"
+                SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
+                Sync              = "C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi"
+                AppFabric         = "C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe"
+                IDFX11            = "C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi"
+                MSIPCClient       = "C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.msi"
+                WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
+                MSVCRT11          = "C:\SPInstall\prerequisiteinstallerfiles\vcredist_x64.exe"
+                MSVCRT14          = "C:\SPInstall\prerequisiteinstallerfiles\vc_redist.x64.exe"
+                KB3092423         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric-KB3092423-x64-ENU.exe"
+                ODBC              = "C:\SPInstall\prerequisiteinstallerfiles\msodbcsql.msi"
+                DotNetFx          = "C:\SPInstall\prerequisiteinstallerfiles\NDP46-KB3045557-x86-x64-AllOS-ENU.exe"
             }
         }
     }

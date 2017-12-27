@@ -13,7 +13,7 @@
 | **AllowCreateDeclarativeWorkflow** | Write | Boolean | Allow users to create declarative workflows with SharePoint Designer ||
 | **AllowSavePublishDeclarativeWorkflow** | Write | Boolean | Allow users to save and re-publish declarative workflows with SharePoint Designer ||
 | **AllowSaveDeclarativeWorkflowAsTemplate** | Write | Boolean | Allow users to save declarative workflows as a template from SharePoint Designer ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

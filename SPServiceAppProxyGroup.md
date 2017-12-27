@@ -9,7 +9,7 @@
 | **ServiceAppProxies** | Write | String[] | List of service application proxies that belong in this proxy group, all others will be removed ||
 | **ServiceAppProxiesToInclude** | Write | String[] | List of service application proxies to add to this proxy group, existing proxies will remain ||
 | **ServiceAppProxiesToExclude** | Write | String[] | List of service application proxies to remove from this proxy grop, all others will remain ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

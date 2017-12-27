@@ -11,7 +11,7 @@
 | **CharacterSet** | Required | string | The character set to use on messages ||
 | **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 only) ||
 | **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 only) ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -42,7 +42,7 @@ of the central admin site for the web app URL to apply for the entire farm.
 
         node localhost {
             SPOutgoingEmailSettings FarmWideEmailSettings
-            {  
+            {
                 WebAppUrl             = "http://sharepoint1:2013"
                 SMTPServer            = "smtp.contoso.com"
                 FromAddress           = "sharepoint`@contoso.com"
@@ -71,7 +71,7 @@ This example shows to set outgoing email settings for a specific web app
 
         node localhost {
             SPOutgoingEmailSettings FarmWideEmailSettings
-            {  
+            {
                 WebAppUrl             = "http://site.contoso.com"
                 SMTPServer            = "smtp.contoso.com"
                 FromAddress           = "sharepoint`@contoso.com"

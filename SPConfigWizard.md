@@ -7,7 +7,7 @@
 | **Ensure** | Key | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
 | **DatabaseUpgradeDays** | Write | String[] | Specify on which dates running the Configuration Wizard is allowed |mon, tue, wed, thu, fri, sat, sun|
 | **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

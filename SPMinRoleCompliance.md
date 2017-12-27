@@ -1,0 +1,44 @@
+﻿# SPMinRoleCompliance
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **State** | Key | string | Should the state be set to compliant |Compliant,  NonCompliant|
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+
+## Description
+
+This resource will help manage compliance of MinRole based servers. Each time
+the resource runs it will investigate which service instances should be running
+based on the role of servers anywhere in the farm, and if they are not in a
+compliant state it will tell SharePoint to create timer jobs to make the
+necesssary modifications to make the farm compliant again.
+
+## Examples
+
+### Example 1
+
+This example shows how to ensure the farm is always compliant with MinRole settings
+
+````powershell
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPMinRoleCompliance MinRoleCompliance 
+            {
+                State                = "Compliant"
+                PSDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+````
+

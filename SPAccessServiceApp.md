@@ -8,7 +8,7 @@
 | **ApplicationPool** | Required | string | The name of the application pool to run the service app in ||
 | **DatabaseServer** | Required | string | The name of the database server to host Access Services databases ||
 | **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

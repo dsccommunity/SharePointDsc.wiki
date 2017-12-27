@@ -7,7 +7,7 @@
 | **WebAppUrl** | Key | string | The URL of the web application ||
 | **AllowAppPurchases** | Write | Boolean | Specifies if App Purchases from the SharePoint Store are allowed ||
 | **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

@@ -8,7 +8,7 @@
 | **CreatePersonalSite** | Required | string[] | A list of user principals that will have the Create personal site permission ||
 | **FollowAndEditProfile** | Required | string[] | A list of user principals that will have the Follow users and edit profile permission ||
 | **UseTagsAndNotes** | Required | string[] | A list of user principals that will have the Use tags and notes permission ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

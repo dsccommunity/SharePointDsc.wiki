@@ -12,7 +12,9 @@
 | **TermStoreAdministrators** | Write | string[] | A list of the users/groups who are administrators of the term store ||
 | **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
 | **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) ||
+| **Languages** | Write | UInt32[] | The LCIDs of the working languages (only set when the app is provisioned) ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -21,9 +23,15 @@ specifies which application pool it should use, and will reset the application
 back to this pool if it is changed after its initial provisioning. The
 database server and database name properties are only used during
 provisioning, and will not be altered as part of the ongoing operation of the
+set method.
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
+
+The content type hub url will be set or reset.
+
+The language settings (default and working) are only changed if they are part of
+the bound parameters. Otherwise they will not be altered.
 
 ## Examples
 
@@ -44,7 +52,7 @@ This example shows how to deploy the Managed Metadata service app to the local S
 
         node localhost {
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {  
+            {
                 Name              = "Managed Metadata Service Application"
                 InstallAccount    = $SetupAccount
                 ApplicationPool   = "SharePoint Service Applications"
@@ -76,7 +84,7 @@ be supplied for these as it will be ignored.
 
         node localhost {
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {  
+            {
                 Name              = "Managed Metadata Service Application"
                 InstallAccount    = $SetupAccount
                 ApplicationPool   = "none"
@@ -93,7 +101,7 @@ and also include a specific list of users to be the term store administrators.
 
 ````powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -104,7 +112,7 @@ and also include a specific list of users to be the term store administrators.
 
         node localhost {
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {  
+            {
                 Name                    = "Managed Metadata Service Application"
                 InstallAccount          = $SetupAccount
                 ApplicationPool         = "SharePoint Service Applications"
@@ -117,5 +125,70 @@ and also include a specific list of users to be the term store administrators.
             }
         }
     }
+````
+
+### Example 4
+
+This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
+and also include a specific list of users to be the term store administrators.
+
+````powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+            {
+                Name                    = "Managed Metadata Service Application"
+                ApplicationPool         = "SharePoint Service Applications"
+                DatabaseServer          = "SQL.contoso.local"
+                DatabaseName            = "SP_ManagedMetadata"
+                TermStoreAdministrators = @(
+                    "CONTOSO\user1",
+                    "CONTOSO\user2"
+                )
+                DefaultLanguage      = 1033
+                Languages            = @(1031, 1033)
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+````
+
+### Example 5
+
+This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
+and also include a specific list of users to be the term store administrators.
+
+````powershell
+
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                 = "Managed Metadata Service Application"
+            PSDscRunAsCredential = $SetupAccount
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseServer       = "SQL.contoso.local"
+            DatabaseName         = "SP_ManagedMetadata"
+            ContentTypeHubUrl    = "http://contoso.sharepoint.com/sites/ct"
+        }
+    }
+}
 ````
 

@@ -9,7 +9,7 @@
 | **MembersToInclude** | Write | String[] | List of all accounts that must be in the Web Policy group ||
 | **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have any Web Policy permissions ||
 | **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

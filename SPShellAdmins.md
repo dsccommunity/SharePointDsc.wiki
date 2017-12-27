@@ -8,9 +8,9 @@
 | **Members** | Write | String[] | Exact list of accounts that will have to get Shell Admin permissions ||
 | **MembersToInclude** | Write | String[] | List of all accounts that must be in the Shell Admins group ||
 | **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have Shell Admin permissions ||
-| **ContentDatabases** | Write | String[] | Shell Admin configuration of Content Databases ||
-| **AllContentDatabases** | Write | Boolean | Specify if all content databases must get the same config as the general config ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Databases** | Write | String[] | Shell Admin configuration of Databases ||
+| **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -62,9 +62,9 @@ all content databases in the local farm.
         node localhost {
             SPShellAdmins ShellAdmins
             {
-                Name                = "Shell Admins"
-                Members             = "CONTOSO\user1", "CONTOSO\user2"
-                AllContentDatabases = $true
+                Name         = "Shell Admins"
+                Members      = "CONTOSO\user1", "CONTOSO\user2"
+                AllDatabases = $true
             }
         }
     }
@@ -89,14 +89,14 @@ all content databases in the local farm.
         node localhost {
             SPShellAdmins ShellAdmins
             {
-                Name                = "Shell Admins"
-                Members             = "CONTOSO\user1", "CONTOSO\user2"
-                ContentDatabases    = @(
-                    @(MSFT_SPContentDatabasePermissions {
+                Name         = "Shell Admins"
+                Members      = "CONTOSO\user1", "CONTOSO\user2"
+                Databases    = @(
+                    @(MSFT_SPDatabasePermissions {
                         Name = "SharePoint_Content_1"
                         Members = "CONTOSO\user2", "CONTOSO\user3"
                     })
-                    @(MSFT_SPContentDatabasePermissions {
+                    @(MSFT_SPDatabasePermissions {
                         Name = "SharePoint_Content_2"
                         Members = "CONTOSO\user3", "CONTOSO\user4"
                     })

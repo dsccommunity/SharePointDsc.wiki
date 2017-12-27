@@ -14,7 +14,8 @@
 | **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. ||
 | **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. ||
 | **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **RequestAccessEmail** | Write | string | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -51,6 +52,73 @@ This example deploys a subsite in a specific location
                 Template                 = "STS#0"
                 Language                 = 1033
                 AddToTopNav              = $true
+                PsDscRunAsCredential     = $SetupAccount
+            }
+        }
+    }
+````
+
+### Example 2
+
+This example deploys a subsite in a specific location and enables
+access requests for this web
+
+````powershell
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWeb TeamSite
+            {
+                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
+                Name                     = "Team Sites"
+                Ensure                   = "Present"
+                Description              = "A place to share documents with your team."
+                Template                 = "STS#0"
+                Language                 = 1033
+                AddToTopNav              = $true
+                UniquePermissions        = $true
+                RequestAccessEmail       = "sample@contoso.com"
+                PsDscRunAsCredential     = $SetupAccount
+            }
+        }
+    }
+````
+
+### Example 3
+
+This example deploys a subsite in a specific location and disables
+access requests for this web
+
+````powershell
+
+    Configuration Example 
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPWeb TeamSite
+            {
+                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
+                Name                     = "Team Sites"
+                Ensure                   = "Present"
+                Description              = "A place to share documents with your team."
+                Template                 = "STS#0"
+                Language                 = 1033
+                AddToTopNav              = $true
+                RequestAccessEmail       = ""
                 PsDscRunAsCredential     = $SetupAccount
             }
         }

@@ -15,7 +15,7 @@
 | **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer ||
 | **ProviderSignOutUri** | Write | String | Sign-out URL ||
 | **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

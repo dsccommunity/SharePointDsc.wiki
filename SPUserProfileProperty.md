@@ -8,7 +8,7 @@
 | **Ensure** | Write | string | Present if the property should exist, absent if it should be removed |Present, Absent|
 | **UserProfileService** | Required | string | The name of the user profile service application ||
 | **DisplayName** | Write | string | The display name of the property ||
-| **Type** | Write | string | The type of the property |BigInteger, Binary, Boolean, Date, DateNoYear, DateTime, Email, Float, Guid, HTML, Integer, Person, String, StringMultiValue, TimeZone, URL|
+| **Type** | Write | string | The type of the property |Big Integer, Binary, Boolean, Date, DateNoYear, Date Time, Email, Float, HTML, Integer, Person, String (Single Value), String (Multi Value), TimeZone, Unique Identifier, URL|
 | **Description** | Write | string | The description of the property ||
 | **PolicySetting** | Write | string | The policy setting to apply to the property |Mandatory, Optin, Optout, Disabled|
 | **PrivacySetting** | Write | string | The privacy setting for the property |Public, Contacts, Organization, Manager, Private|
@@ -27,7 +27,7 @@
 | **TermStore** | Write | string | The name of the term store to look up managed terms from ||
 | **TermGroup** | Write | string | The name of the term store group that terms are in for this field ||
 | **TermSet** | Write | string | The name of the term set to allow values to be selected from ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

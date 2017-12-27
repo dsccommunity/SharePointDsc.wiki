@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the service instance to manage ||
 | **ManagedAccount** | Required | string | The user name of a managed account that will be used to run the service ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsAccount if using PowerShell 5 ||
 
 ## Description
 
@@ -37,7 +37,7 @@ Configuration Example
         node localhost {
  
             SPServiceIdentity SandBoxUserAccount
-            {  
+            {
                 Name           = "Microsoft SharePoint Foundation Sandboxed Code Service"
                 ManagedAccount = "CONTOSO\SPUserCode"
                 PsDscRunAsCredential = $SetupAccount

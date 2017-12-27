@@ -1,0 +1,70 @@
+﻿# SPProjectServerPermissionMode
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Url** | Key | string | The default zone URL of the Project site to set permissions for ||
+| **PermissionMode** | Required | string | What permission mode should PWA use |SharePoint, ProjectServer|
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+
+## Description
+
+This resource allows you to set the permissions mode (either SharePoint or
+ProjectServer) for a specific project server site.
+
+## Examples
+
+### Example 1
+
+This example shows how to a specific PWA site to use SharePoint permission mode.
+
+````powershell
+
+Configuration Example 
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPProjectServerPermissionMode PermissionMode
+        {
+            Url = "http://projects.contoso.com"
+            PermissionMode = "SharePoint"
+            InstallAccount  = $SetupAccount
+        }
+    }
+}
+````
+
+### Example 2
+
+This example shows how to a specific PWA site to use Project server 
+permission mode.
+
+````powershell
+
+Configuration Example 
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPProjectServerPermissionMode PermissionMode
+        {
+            Url = "http://projects.contoso.com"
+            PermissionMode = "ProjectServer"
+            InstallAccount  = $SetupAccount
+        }
+    }
+}
+````
+

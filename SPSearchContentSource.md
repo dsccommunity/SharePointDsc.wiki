@@ -17,7 +17,7 @@
 | **LimitServerHops** | Write | Uint32 | How many server hops should the crawler make (-1 = unlimtied, website sources only) ||
 | **Ensure** | Write | string | Present if the source should exist, absent if it should not |Present, Absent|
 | **Force** | Write | Boolean | Specify true if DSC is allowed to delete and recreate a content source to apply the correct settings, otherwise false will just report errors if a change can not be applied. ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -53,13 +53,6 @@ This example shows how to create a SharePoint sites content source
                 Addresses            = @("http://sharepointsite1.contoso.com", "http://sharepointsite2.contoso.com")
                 CrawlSetting         = "CrawlEverything"
                 ContinuousCrawl      = $true
-                IncrementalSchedule  = MSFT_SPSearchCrawlSchedule {
-                                        ScheduleType = "Daily"
-                                        StartHour = "0"
-                                        StartMinute = "0"
-                                        CrawlScheduleRepeatDuration = "1440"
-                                        CrawlScheduleRepeatInterval = "5"
-                                       }
                 FullSchedule         = $null
                 Priority             = "Normal"
                 Ensure               = "Present"
@@ -93,7 +86,6 @@ This example shows how to create a website content source
                 Addresses            = @("http://www.contoso.com")
                 CrawlSetting         = "Custom"
                 LimitPageDepth       = 5
-                LimitServerHops      = 0
                 IncrementalSchedule  = MSFT_SPSearchCrawlSchedule{
                                         ScheduleType = "Daily"
                                         StartHour = "0"

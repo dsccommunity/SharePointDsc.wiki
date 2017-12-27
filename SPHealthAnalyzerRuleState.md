@@ -9,7 +9,7 @@
 | **RuleScope** | Write | String | What is the scope of this rule |All Servers, Any Server|
 | **Schedule** | Write | String | How often should the rule check |Hourly, Daily, Weekly, Monthly, OnDemandOnly|
 | **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

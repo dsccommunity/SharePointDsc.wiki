@@ -16,7 +16,7 @@
 | **ChangeLogEnabled** | Write | boolean | Is the change log enabled for this web app ||
 | **ChangeLogExpiryDays** | Write | uint32 | How many days does the change log store data for ||
 | **EventHandlersEnabled** | Write | boolean | Are event handlers enabled in the web application ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

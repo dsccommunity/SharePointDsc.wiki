@@ -7,7 +7,7 @@
 | **Zone** | Key | string | The zone for this binding |Internal-HTTP, Internal-HTTPS, External-HTTP, External-HTTPS|
 | **DnsName** | Required | string | The DNS name of the server/s that are running Office Web Apps ||
 | **Ensure** | Write | string | Present ensures the binding for this zone exists, absent ensures it doesn't |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

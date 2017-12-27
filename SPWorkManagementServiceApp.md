@@ -14,7 +14,7 @@
 | **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | uint32 | The number of subscription syncronisations per EWS sync run ||
 | **NumberOfUsersEwsSyncWillProcessAtOnce** | Write | uint32 | How many users will EWS calls include at once ||
 | **NumberOfUsersPerEwsSyncBatch** | Write | uint32 | How many users are included in a batch for EWS ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

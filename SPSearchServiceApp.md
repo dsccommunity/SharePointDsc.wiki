@@ -10,11 +10,11 @@
 | **SearchCenterUrl** | Write | string | The URL of the enterprise search center site collection ||
 | **DatabaseName** | Write | string | The name of the database (noting that some search databases will use this as a prefix) ||
 | **DatabaseServer** | Write | string | The server that host the databases for this service application ||
-| **DefaultContentAccessAccount** | Write | String | The default content access account for this search service app ||
+| **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app ||
 | **CloudIndex** | Write | boolean | Should this search service application be a cloud based service app ||
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **WindowsServiceAccount** | Write | string | Sets the windows services for search to run as this account ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -48,7 +48,7 @@ This example creates a new search service app in the local farm
 
         node localhost {
             SPSearchServiceApp SearchServiceApp
-            {  
+            {
                 Name                  = "Search Service Application"
                 DatabaseName          = "SP_Search"
                 ApplicationPool       = "SharePoint Service Applications"
@@ -76,7 +76,7 @@ parameter is still required but is not actually used, so its value does not matt
 
         node localhost {
             SPSearchServiceApp SearchServiceApp
-            {  
+            {
                 Name                  = "Search Service Application"
                 Ensure                = "Absent"
                 ApplicationPool       = "n/a"

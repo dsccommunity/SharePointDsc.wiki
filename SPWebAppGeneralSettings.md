@@ -24,7 +24,8 @@
 | **AllowOnlineWebPartCatalog** | Write | boolean | Should the Online WebPart Gallery be enabled for this web app ||
 | **SelfServiceSiteCreationEnabled** | Write | boolean | Should Self Service Site Creation be enabled ||
 | **PresenceEnabled** | Write | boolean | Is Skype for Business presence enabled for this web app ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **DefaultQuotaTemplate** | Write | string | What is the default quota template for this web app ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

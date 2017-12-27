@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The internal name of the timer job (not the display name) ||
-| **WebApplication** | Write | String | The name of the web application that the timer job belongs to ||
+| **TypeName** | Key | String | The type name of the timer job (not the display name) ||
+| **WebAppUrl** | Key | String | The URL of the web application that the timer job belongs to, N/A if no web application is applicable ||
 | **Enabled** | Write | Boolean | Should the timer job be enabled or not ||
 | **Schedule** | Write | String | The schedule for the timer job to execute on ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -28,9 +28,12 @@ Examples are:
 - Monthly at 15 15:00:00
 - Yearly at Jan 1 15:00:00
 
-NOTE: Make sure you use the internal timer job name, not the display name! Use
-"Get-SPTimerJob -WebApplication "http://servername" | select Name, DisplayName"
-to find the internal name for each Timer Job.
+NOTE: Make sure you use the typename timer job name, not the display name! Use
+"Get-SPTimerJob | Where-Object { $_.Title -eq "\<Display Name\>" } | Select typename"
+to find the typename for each Timer Job.
+
+NOTE2: You cannot use SPTimerJobState to change the Health Analyzer jobs, because
+these are configured to specific times by default.
 
 ## Examples
 
@@ -50,13 +53,13 @@ This example show how to disable the dead site delete job in the local farm.
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPTimerJobState DisableTimerJob_DeadSiteDelete
+            SPTimerJobState DisableTimerJob_AppServerJob
             {
-                Name                    = "job-dead-site-delete"
-                WebApplication          = "http://sites.sharepoint.contoso.com"
-                Enabled                 = $false
-                Schedule                ="weekly at sat 5:00"
-                PsDscRunAsCredential    = $SetupAccount
+                TypeName             = "Microsoft.Office.Server.Administration.ApplicationServerJob"
+                WebAppUrl            = "http://sites.sharepoint.contoso.com"
+                Enabled              = $false
+                Schedule             ="weekly at sat 5:00"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

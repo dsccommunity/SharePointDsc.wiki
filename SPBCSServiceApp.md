@@ -5,11 +5,12 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the BCS service app ||
+| **ProxyName** | Write | string | The name of the BCS service application proxy ||
 | **ApplicationPool** | Required | String | The application pool it should run in ||
 | **DatabaseName** | Write | string | Name of the database to create for the service app ||
 | **DatabaseServer** | Write | String | Name of the database server to host the database on ||
 | **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

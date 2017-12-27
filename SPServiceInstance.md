@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the service instance to manage ||
 | **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -37,7 +37,7 @@ on the local server.
 
         node localhost {
             SPServiceInstance ManagedMetadataServiceInstance
-            {  
+            {
                 Name           = "Managed Metadata Web Service"
                 Ensure         = "Present"
                 InstallAccount = $SetupAccount
@@ -64,7 +64,7 @@ is not running on the local server.
 
         node localhost {
             SPServiceInstance StopBCSServiceInstance
-            {  
+            {
                 Name           = "Business Data Connectivity Service"
                 Ensure         = "Absent"
                 InstallAccount = $SetupAccount

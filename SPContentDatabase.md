@@ -11,7 +11,7 @@
 | **WarningSiteCount** | Write | Uint16 | Specify the site collection warning limit for the content database ||
 | **MaximumSiteCount** | Write | Uint16 | Specify the site collection maximum limit for the content database ||
 | **Ensure** | Write | string | Present to create this database, absent to ensure it does not exist |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

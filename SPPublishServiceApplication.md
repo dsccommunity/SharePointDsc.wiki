@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The name of the service application to publish ||
 | **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -48,7 +48,7 @@ within the farm.
 
         node localhost {
             SPPublishServiceApplication PublishManagedMetadataServiceApp
-            {  
+            {
                 Name           = "Managed Metadata Service Application"
                 Ensure         = "Present"
                 InstallAccount = $SetupAccount
@@ -75,7 +75,7 @@ published within the farm.
 
         node localhost {
             SPPublishServiceApplication UnpublishSecureStoreServiceApp
-            {  
+            {
                 Name           = "Secure Store Service Application"
                 Ensure         = "Absent"
                 InstallAccount = $SetupAccount

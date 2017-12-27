@@ -10,7 +10,7 @@
 | **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint ||
 | **ServerProvisionOrder** | Write | String[] | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time ||
 | **CreateFirewallRules** | Required | Boolean | Should the Windows Firewall rules for distributed cache be created? ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

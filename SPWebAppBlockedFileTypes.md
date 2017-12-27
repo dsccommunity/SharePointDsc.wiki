@@ -8,7 +8,7 @@
 | **Blocked** | write | string[] | This is a fixed list to use for blocked file types in this web app ||
 | **EnsureBlocked** | write | string[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list ||
 | **EnsureAllowed** | write | string[] | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list ||
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

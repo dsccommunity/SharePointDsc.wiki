@@ -10,7 +10,7 @@
 | **ProviderType** | Required | String | The provider type to use for the result source |Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
 | **ConnectionUrl** | Write | String | The URI to connect to the remote location ||
 | **Ensure** | Write | string | Present if the result source should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

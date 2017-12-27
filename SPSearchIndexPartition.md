@@ -8,7 +8,7 @@
 | **Servers** | Required | String[] | A list of the servers that this partition should exist on ||
 | **RootDirectory** | Write | String | The directory that the index should use locally on each server to store data ||
 | **ServiceAppName** | Key | String | The name of the search service application ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

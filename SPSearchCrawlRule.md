@@ -9,10 +9,10 @@
 | **AuthenticationType** | Write | string | Authentication type used by the crawl rule |DefaultRuleAccess, BasicAccountRuleAccess, CertificateRuleAccess, NTLMAccountRuleAccess, FormRuleAccess, CookieRuleAccess, AnonymousAccess|
 | **RuleType** | Write | string | The type of the rule |InclusionRule, ExclusionRule|
 | **CrawlConfigurationRules** | Write | string[] | The configuration options for this rule |FollowLinksNoPageCrawl, CrawlComplexUrls, CrawlAsHTTP|
-| **AuthenticationCredentials** | Write | String | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) ||
+| **AuthenticationCredentials** | Write | PSCredential | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) ||
 | **CertificateName** | Write | string | The certificate used for this crawl rule (used for type CertificateRuleAccess) ||
 | **Ensure** | Write | string | Present if the crawl rule should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

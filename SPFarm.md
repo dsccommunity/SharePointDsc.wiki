@@ -7,14 +7,14 @@
 | **Ensure** | Key | string | Present to create/join the farm. Absent is currently not supported |Present, Absent|
 | **FarmConfigDatabaseName** | Required | String | Name of the configuration database ||
 | **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases ||
-| **FarmAccount** | Required | String | The account to use as the main farm account ||
-| **Passphrase** | Required | String | The passphrase to use to allow servers to join this farm ||
+| **FarmAccount** | Required | PSCredential | The account to use as the main farm account ||
+| **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm ||
 | **AdminContentDatabaseName** | Required | String | The name of the admin content database ||
 | **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? ||
 | **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 ||
 | **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application |NTLM, Kerberos|
 | **ServerRole** | Write | string | SharePoint 2016 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

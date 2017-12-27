@@ -8,7 +8,7 @@
 | **DaysBeforeExpiry** | Write | Uint32 | The number of days before password expiry to send send emails ||
 | **PasswordChangeWaitTimeSeconds** | Write | Uint32 | The duration that a password reset will wait for before it times out ||
 | **NumberOfRetries** | Write | Uint32 | How many retries if the password change fails ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -37,7 +37,7 @@ This example sets the password change settings for managed accounts in the local
 
         node localhost {
             SPPasswordChangeSettings ManagedAccountPasswordResetSettings
-            {  
+            {
                 MailAddress                   = "sharepoint`@contoso.com"
                 DaysBeforeExpiry              = "14"
                 PasswordChangeWaitTimeSeconds = "60"

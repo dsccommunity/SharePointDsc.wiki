@@ -9,7 +9,7 @@
 | **UserProfileService** | Required | string | The name of the user profile service application this section exists in ||
 | **DisplayName** | Write | string | The display name of the section ||
 | **DisplayOrder** | Write | uint32 | A number used to sort sections by ||
-| **InstallAccount** | Write | String | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 

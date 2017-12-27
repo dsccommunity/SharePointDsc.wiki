@@ -9,14 +9,12 @@
 | **Url** | Required | string | The URL of the web application extension ||
 | **Zone** | Key | string | Specifies one of the five zones with which the internal URL of this new extension is to be associated. |Default, Intranet, Internet, Extranet, Custom|
 | **AllowAnonymous** | Write | boolean | Should anonymous access be enabled for this web app extension ||
-| **AuthenticationMethod** | Write | string | What authentication mode should be used for the web app extension |NTLM, Kerberos, Claims|
-| **AuthenticationProvider** | Write | string | What authentication provider should be used for the web app. This value is required when AuthenticationMethod is set to Claims ||
 | **HostHeader** | Write | string | The host header to use for the web app extension ||
 | **Path** | Write | string | The path on the local servers to host the IIS web site from ||
 | **Port** | Write | string | The port to run the site on ||
 | **UseSSL** | Write | boolean | Should this web app extension use SSL ||
 | **Ensure** | Write | string | Present if the web app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | string | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
@@ -35,7 +33,7 @@ This example shows how to create a new web application extension in the local fa
 
 ````powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -50,7 +48,6 @@ This example shows how to create a new web application extension in the local fa
                 WebAppUrl              = "http://example.contoso.local"
                 Name                   = "Contoso Intranet Zone"
                 AllowAnonymous         = $false
-                AuthenticationMethod   = "NTLM"
                 Url                    = "http://intranet.contoso.local"
                 Zone                   = "Intranet"
                 HostHeader             = "intranet.contoso.local"
