@@ -5,9 +5,9 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ProxyName** | Key | string | The name of the proxy that is attached to the user profile service you wish to set permissions for ||
-| **CreatePersonalSite** | Required | string[] | A list of user principals that will have the Create personal site permission ||
-| **FollowAndEditProfile** | Required | string[] | A list of user principals that will have the Follow users and edit profile permission ||
-| **UseTagsAndNotes** | Required | string[] | A list of user principals that will have the Use tags and notes permission ||
+| **CreatePersonalSite** | Write | string[] | A list of user principals that will have the Create personal site permission ||
+| **FollowAndEditProfile** | Write | string[] | A list of user principals that will have the Follow users and edit profile permission ||
+| **UseTagsAndNotes** | Write | string[] | A list of user principals that will have the Use tags and notes permission ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description

@@ -25,7 +25,7 @@ The logic behind this is explained on the page "[Remote sessions and the Install
 
 #### Supported SharePoint versions
 
-SharePointDsc currently supports SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2012 R2.
+SharePointDsc currently supports SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2008 R2, Windows Server 2012 or Windows Server 2012 R2.
 It also supports SharePoint Server 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2016 TP4 (or higher).
 
 For SharePoint 2013 to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is also required. If you are installing SharePoint via the DSC resources, you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation.
@@ -56,6 +56,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPDatabaseAAG](SPDatabaseAAG)
 - [SPDesignerSettings](SPDesignerSettings)
 - [SPDiagnosticLoggingSettings](SPDiagnosticLoggingSettings)
+- [SPDiagnosticsProvider](SPDiagnosticsProvider)
 - [SPDistributedCacheService](SPDistributedCacheService)
 - [SPExcelServiceApp](SPExcelServiceApp)
 - [SPFarm](SPFarm)
@@ -64,6 +65,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPFarmSolution](SPFarmSolution)
 - [SPFeature](SPFeature)
 - [SPHealthAnalyzerRuleState](SPHealthAnalyzerRuleState)
+- [SPInfoPathFormsServiceConfig](SPInfoPathFormsServiceConfig)
 - [SPInstall](SPInstall)
 - [SPInstallLanguagePack](SPInstallLanguagePack)
 - [SPInstallPrereqs](SPInstallPrereqs)
@@ -94,7 +96,10 @@ The SharePointDsc module includes the following DSC resources
 - [SPPublishServiceApplication](SPPublishServiceApplication)
 - [SPQuotaTemplate](SPQuotaTemplate)
 - [SPRemoteFarmTrust](SPRemoteFarmTrust)
+- [SPSearchAuthoritivePage](SPSearchAuthoritivePage)
 - [SPSearchContentSource](SPSearchContentSource)
+- [SPSearchCrawlerImpactRule](SPSearchCrawlerImpactRule)
+- [SPSearchCrawlMapping](SPSearchCrawlMapping)
 - [SPSearchCrawlRule](SPSearchCrawlRule)
 - [SPSearchFileType](SPSearchFileType)
 - [SPSearchIndexPartition](SPSearchIndexPartition)
@@ -102,6 +107,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSearchServiceApp](SPSearchServiceApp)
 - [SPSearchTopology](SPSearchTopology)
 - [SPSecureStoreServiceApp](SPSecureStoreServiceApp)
+- [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig)
 - [SPServiceAppPool](SPServiceAppPool)
 - [SPServiceAppProxyGroup](SPServiceAppProxyGroup)
 - [SPServiceAppSecurity](SPServiceAppSecurity)
