@@ -36,116 +36,136 @@ SharePoint Foundation is not supported.
 
 Where possible, resources in SharePointDsc have been written in a way that they should support working with multiple language packs for multilongual deployments. However due to constraints in how we set up and install the product, only English ISOs are supported for installing SharePoint.
 
-### Included resources
+### Resources' structure
+
+Resources inside the SharePointDSC module are categorized into 4 main groups: Common Components, Specific Components, Distributed Components and Utility Components.
+
+## Common Components
+
+These components need to be defined within every node in the farm. The parameters specify for the resources associated with Common Components should be the same for each server (e.g. the same language packs need to be installed on all servers in the farm). As an example, the SPInstall resource, which installs the SharePoint binaries on a server, needs to be present within every node in the farm. It is not enough to have only one server with the binaries installed on in a multi-server farm. Common Components are identified in the list below with the mention ** Common **.
+
+## Specific Components
+
+Just like the Common Components, the Specific Components need to be included within every node in the farm. Their only difference, compare to Common Components, is that the resources' parameters may differ from one node to another in the farm. As an example, the SPServiceInstance resource, which allows us to enable specific services on a SharePoint Server, will be specified for each server in the farm, but with different "Ensure" value to allow certain services to be started on specific servers, but not on others. Specific Components are identified in the list below with the mention ** Specific **.
+
+## Distributed Components
+
+This category englobes the major part of the resources. Distributed Components should ONLY be defined within ONE node in the farm. As the name states it, those are distributed which means that components of this type are normally stored in a central database. Specifying these components on more than one node in the farm may introduce unexpected behaviors (race condition, performance issues, etc.). For example, if you wanted to create a new Web Application using the traditional PowerShell approach, you would pick one server and run the New-SPWebApplication cmdlet on it, you would not run it on each of the servers in the farm. To define these components, identify one server in your configuration (e.g. the first server to create/join the farm), and define all the Distributed Components within it. Distributed Components are identified in the list below with the mention ** Distributed **.
+
+## Utility Components
+
+Utility Components are components that do not generate an artefact per say. Their sole purpose is to help you initiate a check or apply a patch. As an example, the SPMinRoleCompliance resource simply returns true or false (in its Test-TargetResource function) if the services running on a server correspond to the services that are associated with its assigned MinRole. It does not enable, disable or even create any service instances. Utility Components are identified in the list below with the mention ** Utility **.
+
+## Included resources
 
 The SharePointDsc module includes the following DSC resources
 
-- [SPAccessServiceApp](SPAccessServiceApp)
-- [SPAlternateUrl](SPAlternateUrl)
-- [SPAntivirusSettings](SPAntivirusSettings)
-- [SPAppCatalog](SPAppCatalog)
-- [SPAppDomain](SPAppDomain)
-- [SPAppManagementServiceApp](SPAppManagementServiceApp)
-- [SPAppStoreSettings](SPAppStoreSettings)
-- [SPBCSServiceApp](SPBCSServiceApp)
-- [SPBlobCacheSettings](SPBlobCacheSettings)
-- [SPCacheAccounts](SPCacheAccounts)
-- [SPConfigWizard](SPConfigWizard)
-- [SPContentDatabase](SPContentDatabase)
-- [SPCreateFarm](SPCreateFarm)
-- [SPDatabaseAAG](SPDatabaseAAG)
-- [SPDesignerSettings](SPDesignerSettings)
-- [SPDiagnosticLoggingSettings](SPDiagnosticLoggingSettings)
-- [SPDiagnosticsProvider](SPDiagnosticsProvider)
-- [SPDistributedCacheService](SPDistributedCacheService)
-- [SPExcelServiceApp](SPExcelServiceApp)
-- [SPFarm](SPFarm)
-- [SPFarmAdministrators](SPFarmAdministrators)
-- [SPFarmPropertyBag](SPFarmPropertyBag)
-- [SPFarmSolution](SPFarmSolution)
-- [SPFeature](SPFeature)
-- [SPHealthAnalyzerRuleState](SPHealthAnalyzerRuleState)
-- [SPInfoPathFormsServiceConfig](SPInfoPathFormsServiceConfig)
-- [SPInstall](SPInstall)
-- [SPInstallLanguagePack](SPInstallLanguagePack)
-- [SPInstallPrereqs](SPInstallPrereqs)
-- [SPIrmSettings](SPIrmSettings)
-- [SPJoinFarm](SPJoinFarm)
-- [SPLogLevel](SPLogLevel)
-- [SPMachineTranslationServiceApp](SPMachineTranslationServiceApp)
-- [SPManagedAccount](SPManagedAccount)
-- [SPManagedMetaDataServiceApp](SPManagedMetaDataServiceApp)
-- [SPManagedMetaDataServiceAppDefault](SPManagedMetaDataServiceAppDefault)
-- [SPManagedPath](SPManagedPath)
-- [SPMinRoleCompliance](SPMinRoleCompliance)
-- [SPOfficeOnlineServerBinding](SPOfficeOnlineServerBinding)
-- [SPOutgoingEmailSettings](SPOutgoingEmailSettings)
-- [SPPasswordChangeSettings](SPPasswordChangeSettings)
-- [SPPerformancePointServiceApp](SPPerformancePointServiceApp)
-- [SPProductUpdate](SPProductUpdate)
-- [SPProjectServerAdditionalSettings](SPProjectServerAdditionalSettings)
-- [SPProjectServerADResourcePoolSync](SPProjectServerADResourcePoolSync)
-- [SPProjectServerGlobalPermissions](SPProjectServerGlobalPermissions)
-- [SPProjectServerGroup](SPProjectServerGroup)
-- [SPProjectServerLicense](SPProjectServerLicense)
-- [SPProjectServerPermissionMode](SPProjectServerPermissionMode)
-- [SPProjectServerServiceApp](SPProjectServerServiceApp)
-- [SPProjectServerTimeSheetSettings](SPProjectServerTimeSheetSettings)
-- [SPProjectServerUserSyncSettings](SPProjectServerUserSyncSettings)
-- [SPProjectServerWssSettings](SPProjectServerWssSettings)
-- [SPPublishServiceApplication](SPPublishServiceApplication)
-- [SPQuotaTemplate](SPQuotaTemplate)
-- [SPRemoteFarmTrust](SPRemoteFarmTrust)
-- [SPSearchAuthoritivePage](SPSearchAuthoritivePage)
-- [SPSearchContentSource](SPSearchContentSource)
-- [SPSearchCrawlerImpactRule](SPSearchCrawlerImpactRule)
-- [SPSearchCrawlMapping](SPSearchCrawlMapping)
-- [SPSearchCrawlRule](SPSearchCrawlRule)
-- [SPSearchFileType](SPSearchFileType)
-- [SPSearchIndexPartition](SPSearchIndexPartition)
-- [SPSearchResultSource](SPSearchResultSource)
-- [SPSearchServiceApp](SPSearchServiceApp)
-- [SPSearchTopology](SPSearchTopology)
-- [SPSecureStoreServiceApp](SPSecureStoreServiceApp)
-- [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig)
-- [SPServiceAppPool](SPServiceAppPool)
-- [SPServiceAppProxyGroup](SPServiceAppProxyGroup)
-- [SPServiceAppSecurity](SPServiceAppSecurity)
-- [SPServiceIdentity](SPServiceIdentity)
-- [SPServiceInstance](SPServiceInstance)
-- [SPSessionStateService](SPSessionStateService)
-- [SPShellAdmins](SPShellAdmins)
-- [SPSite](SPSite)
-- [SPStateServiceApp](SPStateServiceApp)
-- [SPSubscriptionSettingsServiceApp](SPSubscriptionSettingsServiceApp)
-- [SPTimerJobState](SPTimerJobState)
-- [SPTrustedIdentityTokenIssuer](SPTrustedIdentityTokenIssuer)
-- [SPUsageApplication](SPUsageApplication)
-- [SPUserProfileProperty](SPUserProfileProperty)
-- [SPUserProfileSection](SPUserProfileSection)
-- [SPUserProfileServiceApp](SPUserProfileServiceApp)
-- [SPUserProfileServiceAppPermissions](SPUserProfileServiceAppPermissions)
-- [SPUserProfileSyncConnection](SPUserProfileSyncConnection)
-- [SPUserProfileSyncService](SPUserProfileSyncService)
-- [SPVisioServiceApp](SPVisioServiceApp)
-- [SPWeb](SPWeb)
-- [SPWebAppAuthentication](SPWebAppAuthentication)
-- [SPWebAppBlockedFileTypes](SPWebAppBlockedFileTypes)
-- [SPWebAppGeneralSettings](SPWebAppGeneralSettings)
-- [SPWebApplication](SPWebApplication)
-- [SPWebApplicationAppDomain](SPWebApplicationAppDomain)
-- [SPWebApplicationExtension](SPWebApplicationExtension)
-- [SPWebAppPeoplePickerSettings](SPWebAppPeoplePickerSettings)
-- [SPWebAppPermissions](SPWebAppPermissions)
-- [SPWebAppPolicy](SPWebAppPolicy)
-- [SPWebAppProxyGroup](SPWebAppProxyGroup)
-- [SPWebAppSiteUseAndDeletion](SPWebAppSiteUseAndDeletion)
-- [SPWebAppSuiteBar](SPWebAppSuiteBar)
-- [SPWebAppThrottlingSettings](SPWebAppThrottlingSettings)
-- [SPWebAppWorkflowSettings](SPWebAppWorkflowSettings)
-- [SPWordAutomationServiceApp](SPWordAutomationServiceApp)
-- [SPWorkflowService](SPWorkflowService)
-- [SPWorkManagementServiceApp](SPWorkManagementServiceApp)
+- [SPAccessServiceApp](SPAccessServiceApp) ** Distributed **
+- [SPAlternateUrl](SPAlternateUrl) ** Distributed **
+- [SPAntivirusSettings](SPAntivirusSettings) ** Distributed **
+- [SPAppCatalog](SPAppCatalog) ** Distributed **
+- [SPAppDomain](SPAppDomain) ** Distributed **
+- [SPAppManagementServiceApp](SPAppManagementServiceApp) ** Distributed **
+- [SPAppStoreSettings](SPAppStoreSettings) ** Distributed **
+- [SPBCSServiceApp](SPBCSServiceApp) ** Distributed **
+- [SPBlobCacheSettings](SPBlobCacheSettings) ** Specific **
+- [SPCacheAccounts](SPCacheAccounts) ** Distributed **
+- [SPConfigWizard](SPConfigWizard) ** Utility **
+- [SPContentDatabase](SPContentDatabase) ** Distributed **
+- [SPCreateFarm](SPCreateFarm) ** Deprecated **
+- [SPDatabaseAAG](SPDatabaseAAG) ** Distributed **
+- [SPDesignerSettings](SPDesignerSettings) ** Distributed **
+- [SPDiagnosticLoggingSettings](SPDiagnosticLoggingSettings) ** Distributed **
+- [SPDiagnosticsProvider](SPDiagnosticsProvider) ** Distributed **
+- [SPDistributedCacheService](SPDistributedCacheService) ** Specific **
+- [SPExcelServiceApp](SPExcelServiceApp) ** Distributed **
+- [SPFarm](SPFarm) ** Specific **
+- [SPFarmAdministrators](SPFarmAdministrators) ** Distributed **
+- [SPFarmPropertyBag](SPFarmPropertyBag) ** Distributed **
+- [SPFarmSolution](SPFarmSolution) ** Distributed **
+- [SPFeature](SPFeature) ** Distributed **
+- [SPHealthAnalyzerRuleState](SPHealthAnalyzerRuleState) ** Distributed **
+- [SPInfoPathFormsServiceConfig](SPInfoPathFormsServiceConfig) ** Distributed **
+- [SPInstall](SPInstall) ** Common **
+- [SPInstallLanguagePack](SPInstallLanguagePack) ** Common **
+- [SPInstallPrereqs](SPInstallPrereqs) ** Common **
+- [SPIrmSettings](SPIrmSettings) ** Distributed **
+- [SPJoinFarm](SPJoinFarm) ** Deprecated **
+- [SPLogLevel](SPLogLevel) ** Distributed **
+- [SPMachineTranslationServiceApp](SPMachineTranslationServiceApp) ** Distributed **
+- [SPManagedAccount](SPManagedAccount) ** Distributed **
+- [SPManagedMetaDataServiceApp](SPManagedMetaDataServiceApp) ** Distributed **
+- [SPManagedMetaDataServiceAppDefault](SPManagedMetaDataServiceAppDefault) ** Distributed **
+- [SPManagedPath](SPManagedPath) ** Distributed **
+- [SPMinRoleCompliance](SPMinRoleCompliance) ** Utility **
+- [SPOfficeOnlineServerBinding](SPOfficeOnlineServerBinding) ** Distributed **
+- [SPOutgoingEmailSettings](SPOutgoingEmailSettings) ** Distributed **
+- [SPPasswordChangeSettings](SPPasswordChangeSettings) ** Distributed **
+- [SPPerformancePointServiceApp](SPPerformancePointServiceApp) ** Distributed **
+- [SPProductUpdate](SPProductUpdate) ** Common **
+- [SPProjectServerAdditionalSettings](SPProjectServerAdditionalSettings) ** Distributed **
+- [SPProjectServerADResourcePoolSync](SPProjectServerADResourcePoolSync) ** Distributed **
+- [SPProjectServerGlobalPermissions](SPProjectServerGlobalPermissions) ** Distributed **
+- [SPProjectServerGroup](SPProjectServerGroup) ** Distributed **
+- [SPProjectServerLicense](SPProjectServerLicense) ** Distributed **
+- [SPProjectServerPermissionMode](SPProjectServerPermissionMode) ** Distributed **
+- [SPProjectServerServiceApp](SPProjectServerServiceApp) ** Distributed **
+- [SPProjectServerTimeSheetSettings](SPProjectServerTimeSheetSettings) ** Distributed **
+- [SPProjectServerUserSyncSettings](SPProjectServerUserSyncSettings) ** Distributed **
+- [SPProjectServerWssSettings](SPProjectServerWssSettings) ** Distributed **
+- [SPPublishServiceApplication](SPPublishServiceApplication) ** Distributed **
+- [SPQuotaTemplate](SPQuotaTemplate) ** Distributed **
+- [SPRemoteFarmTrust](SPRemoteFarmTrust) ** Distributed **
+- [SPSearchAuthoritivePage](SPSearchAuthoritivePage) ** Distributed **
+- [SPSearchContentSource](SPSearchContentSource) ** Distributed **
+- [SPSearchCrawlerImpactRule](SPSearchCrawlerImpactRule) ** Distributed **
+- [SPSearchCrawlMapping](SPSearchCrawlMapping) ** Distributed **
+- [SPSearchCrawlRule](SPSearchCrawlRule) ** Distributed **
+- [SPSearchFileType](SPSearchFileType) ** Distributed **
+- [SPSearchIndexPartition](SPSearchIndexPartition) ** Distributed **
+- [SPSearchResultSource](SPSearchResultSource) ** Distributed **
+- [SPSearchServiceApp](SPSearchServiceApp) ** Distributed **
+- [SPSearchTopology](SPSearchTopology) ** Distributed **
+- [SPSecureStoreServiceApp](SPSecureStoreServiceApp) ** Distributed **
+- [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig) ** Distributed **
+- [SPServiceAppPool](SPServiceAppPool) ** Distributed **
+- [SPServiceAppProxyGroup](SPServiceAppProxyGroup) ** Distributed **
+- [SPServiceAppSecurity](SPServiceAppSecurity) ** Distributed **
+- [SPServiceIdentity](SPServiceIdentity) ** Distributed **
+- [SPServiceInstance](SPServiceInstance) ** Specific **
+- [SPSessionStateService](SPSessionStateService) ** Distributed **
+- [SPShellAdmins](SPShellAdmins) ** Distributed **
+- [SPSite](SPSite) ** Distributed **
+- [SPStateServiceApp](SPStateServiceApp) ** Distributed **
+- [SPSubscriptionSettingsServiceApp](SPSubscriptionSettingsServiceApp) ** Distributed **
+- [SPTimerJobState](SPTimerJobState) ** Distributed **
+- [SPTrustedIdentityTokenIssuer](SPTrustedIdentityTokenIssuer) ** Distributed **
+- [SPUsageApplication](SPUsageApplication) ** Distributed **
+- [SPUserProfileProperty](SPUserProfileProperty) ** Distributed **
+- [SPUserProfileSection](SPUserProfileSection) ** Distributed **
+- [SPUserProfileServiceApp](SPUserProfileServiceApp) ** Distributed **
+- [SPUserProfileServiceAppPermissions](SPUserProfileServiceAppPermissions) ** Distributed **
+- [SPUserProfileSyncConnection](SPUserProfileSyncConnection) ** Distributed **
+- [SPUserProfileSyncService](SPUserProfileSyncService) ** Specific **
+- [SPVisioServiceApp](SPVisioServiceApp) ** Distributed **
+- [SPWeb](SPWeb) ** Distributed **
+- [SPWebAppAuthentication](SPWebAppAuthentication) ** Distributed **
+- [SPWebAppBlockedFileTypes](SPWebAppBlockedFileTypes) ** Distributed **
+- [SPWebAppGeneralSettings](SPWebAppGeneralSettings) ** Distributed **
+- [SPWebApplication](SPWebApplication) ** Distributed **
+- [SPWebApplicationAppDomain](SPWebApplicationAppDomain) ** Distributed **
+- [SPWebApplicationExtension](SPWebApplicationExtension) ** Distributed **
+- [SPWebAppPeoplePickerSettings](SPWebAppPeoplePickerSettings) ** Distributed **
+- [SPWebAppPermissions](SPWebAppPermissions) ** Distributed **
+- [SPWebAppPolicy](SPWebAppPolicy) ** Distributed **
+- [SPWebAppProxyGroup](SPWebAppProxyGroup) ** Distributed **
+- [SPWebAppSiteUseAndDeletion](SPWebAppSiteUseAndDeletion) ** Distributed **
+- [SPWebAppSuiteBar](SPWebAppSuiteBar) ** Distributed **
+- [SPWebAppThrottlingSettings](SPWebAppThrottlingSettings) ** Distributed **
+- [SPWebAppWorkflowSettings](SPWebAppWorkflowSettings) ** Distributed **
+- [SPWordAutomationServiceApp](SPWordAutomationServiceApp) ** Distributed **
+- [SPWorkflowService](SPWorkflowService) ** Distributed **
+- [SPWorkManagementServiceApp](SPWorkManagementServiceApp) ** Distributed **
 
 ### Known issues
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
