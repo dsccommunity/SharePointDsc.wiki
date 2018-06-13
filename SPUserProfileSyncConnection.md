@@ -11,12 +11,16 @@
 | **IncludedOUs** | Required | string[] | A list of the OUs to import users from ||
 | **ExcludedOUs** | Write | string[] | A list of the OUs to ignore users from ||
 | **Server** | Write | string | The specific AD server to connect to ||
+| **Port** | Write | uint32 | The specific port to connect to ||
 | **UseSSL** | Write | boolean | Should SSL be used for the connection ||
+| **UseDisabledFilter** | Write | boolean | Should disabled accounts be filtered ||
 | **Force** | Write | boolean | Set to true to run the set method on every call to this resource ||
 | **ConnectionType** | Write | string | The type of the connection - currently only Active Directory is supported |ActiveDirectory, BusinessDataCatalog|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
+
+**Type:** Distributed
 
 This resource will ensure a specifc user profile sync connection
 is in place and that it is configured accordingly to its definition

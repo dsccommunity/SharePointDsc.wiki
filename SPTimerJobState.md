@@ -5,12 +5,14 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **TypeName** | Key | String | The type name of the timer job (not the display name) ||
-| **WebAppUrl** | Key | String | The URL of the web application that the timer job belongs to, N/A if no web application is applicable ||
+| **WebAppUrl** | Key | String | The URL of the web application that the timer job belongs to. Use the value 'N/A' if no web application is applicable ||
 | **Enabled** | Write | Boolean | Should the timer job be enabled or not ||
 | **Schedule** | Write | String | The schedule for the timer job to execute on ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
+
+**Type:** Distributed
 
 This resource is used to configure a timer job and make sure it is in a
 specific state. The resource can be used to enable or disabled the job and

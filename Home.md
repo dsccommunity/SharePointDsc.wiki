@@ -78,6 +78,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPDiagnosticLoggingSettings](SPDiagnosticLoggingSettings) ** Distributed **
 - [SPDiagnosticsProvider](SPDiagnosticsProvider) ** Distributed **
 - [SPDistributedCacheService](SPDistributedCacheService) ** Specific **
+- [SPDistributedCacheClientSettings](SPDistributedCacheClientSettings) ** Distributed **
 - [SPExcelServiceApp](SPExcelServiceApp) ** Distributed **
 - [SPFarm](SPFarm) ** Specific **
 - [SPFarmAdministrators](SPFarmAdministrators) ** Distributed **
@@ -140,6 +141,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSubscriptionSettingsServiceApp](SPSubscriptionSettingsServiceApp) ** Distributed **
 - [SPTimerJobState](SPTimerJobState) ** Distributed **
 - [SPTrustedIdentityTokenIssuer](SPTrustedIdentityTokenIssuer) ** Distributed **
+- [SPTrustedIdentityTokenIssuerProviderRealms](SPTrustedIdentityTokenIssuerProviderRealms) ** Distributed **
 - [SPUsageApplication](SPUsageApplication) ** Distributed **
 - [SPUserProfileProperty](SPUserProfileProperty) ** Distributed **
 - [SPUserProfileSection](SPUserProfileSection) ** Distributed **
