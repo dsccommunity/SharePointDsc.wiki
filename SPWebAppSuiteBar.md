@@ -34,7 +34,7 @@ SuiteNavBrandingText should be.
 This example sets the branding for the suite bar of a given
 Web Application in SharePoint 2016.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -57,14 +57,14 @@ Web Application in SharePoint 2016.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example sets the branding for the suite bar of a given
 Web Application in SharePoint 2013.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -84,5 +84,5 @@ Web Application in SharePoint 2013.
             }
         }
     }
-````
+```
 

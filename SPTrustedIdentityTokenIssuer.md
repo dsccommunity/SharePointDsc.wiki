@@ -56,7 +56,7 @@ parameter, the token issuer is created.
 
 This example deploys a trusted token issuer to the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -94,13 +94,13 @@ This example deploys a trusted token issuer to the local farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example deploys a trusted token issuer to the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -138,5 +138,5 @@ This example deploys a trusted token issuer to the local farm.
             }
         }
     }
-````
+```
 

@@ -27,7 +27,7 @@ parameter, the service application is provisioned.
 
 This example creates a new session state service on the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -48,5 +48,5 @@ This example creates a new session state service on the local farm.
             }
         }
     }
-````
+```
 

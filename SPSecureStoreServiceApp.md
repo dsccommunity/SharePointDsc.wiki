@@ -37,7 +37,7 @@ parameter, the service application is provisioned.
 
 This example creates a new secure store service app.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -60,7 +60,7 @@ This example creates a new secure store service app.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -68,7 +68,7 @@ This example removes a secure store service app. The ApplicationPool and
 AuditingEnabled parameters are required, but are not used so their values
 are able to be set to anything.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -90,5 +90,5 @@ are able to be set to anything.
             }
         }
     }
-````
+```
 

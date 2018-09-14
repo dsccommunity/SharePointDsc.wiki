@@ -23,7 +23,7 @@ projects and project sites.
 
 This example demonstrates how to set user sync settings for a PWA site
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -46,5 +46,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

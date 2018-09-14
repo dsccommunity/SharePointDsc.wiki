@@ -26,7 +26,7 @@ You must specify a unique name for each instance of this resource in a configura
 
 This example sets an Area / Category item to a custom value.
 
-````powershell
+```powershell
 Configuration Example
 {
     param(
@@ -52,13 +52,13 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This example sets an entire Area to the default values
 
-````powershell
+```powershell
 Configuration Example
 {
     param(
@@ -84,13 +84,13 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
 This example sets multiple items to custom values
 
-````powershell
+```powershell
 Configuration Example
 {
     param(
@@ -122,5 +122,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

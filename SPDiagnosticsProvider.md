@@ -25,7 +25,7 @@ This resource can only apply configuration, not ensure they don't exist.
 
 This example shows how to configure the retention period for a Diagnostics Provider.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -48,5 +48,5 @@ This example shows how to configure the retention period for a Diagnostics Provi
             }
         }
     }
-````
+```
 

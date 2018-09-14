@@ -46,7 +46,7 @@ be used to create the site and enable the feature.
 This example shows how to create a new project server services service app
 in the local farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -66,7 +66,7 @@ in the local farm
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -74,7 +74,7 @@ This example shows how to remove a project server service app in the local farm.
 The ApplicationPool property is still required but is not used when removing, so
 the value used here doesn't matter.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -95,5 +95,5 @@ the value used here doesn't matter.
             }
         }
     }
-````
+```
 

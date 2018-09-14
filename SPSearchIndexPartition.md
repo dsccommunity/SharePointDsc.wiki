@@ -36,7 +36,7 @@ actual index component.
 
 This example adds an extra search partition to the local farms topology
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -58,5 +58,5 @@ This example adds an extra search partition to the local farms topology
             }
         }
     }
-````
+```
 

@@ -6,7 +6,7 @@ Please leave comments, feature requests, and bug reports in the [issues section]
 
 ### Getting started
 
-To get started, download SharePointDsc from the [PowerShell Gallery](http://www.powershellgallery.com/packages/SharePointDsc/) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules). 
+To get started, download SharePointDsc from the [PowerShell Gallery](http://www.powershellgallery.com/packages/SharePointDsc/) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules).
 To install from the PowerShell gallery using PowerShellGet (in PowerShell 5.0), run the following command:
 
     Find-Module -Name SharePointDsc -Repository PSGallery | Install-Module
@@ -137,6 +137,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSessionStateService](SPSessionStateService) ** Distributed **
 - [SPShellAdmins](SPShellAdmins) ** Distributed **
 - [SPSite](SPSite) ** Distributed **
+- [SPSiteUrl](SPSiteUrl) ** Distributed **
 - [SPStateServiceApp](SPStateServiceApp) ** Distributed **
 - [SPSubscriptionSettingsServiceApp](SPSubscriptionSettingsServiceApp) ** Distributed **
 - [SPTimerJobState](SPTimerJobState) ** Distributed **

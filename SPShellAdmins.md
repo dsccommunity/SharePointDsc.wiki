@@ -10,6 +10,7 @@
 | **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have Shell Admin permissions ||
 | **Databases** | Write | String[] | Shell Admin configuration of Databases ||
 | **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config ||
+| **ExcludeDatabases** | Write | String[] | Specify all databases that must be excluded from AllDatabases ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
@@ -37,6 +38,16 @@ Requirements:
 * Do not combine the ContentDatabase property with the AllContentDatabases
   property.
 
+Required permissions:
+
+The documentation of the Shell Admin cmdlets states that you need the following
+permissions to successfully run this resource:
+"When you run this cmdlet to add a user to the SharePoint_Shell_Access role,
+you must have membership in the securityadmin fixed server role on the SQL
+Server instance, membership in the db_owner fixed database role on all
+affected databases, and local administrative permission on the local computer."
+https://docs.microsoft.com/en-us/powershell/module/sharepoint-server/add-spshelladmin?view=sharepoint-ps
+
 Notes:
 1.) If a content database is created using the Central Admin, the farm account
 is the owner of that content database in SQL Server. When this is true, you
@@ -50,7 +61,7 @@ and the resource will throw an error. Workaround: Change database owner in SQL
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -70,14 +81,14 @@ all content databases in the local farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -106,5 +117,34 @@ all content databases in the local farm.
             }
         }
     }
-````
+```
+
+### Example 3
+
+This example gives admin access to the specified users for the local farm as
+well as all content databases in the local farm, with the exception of database
+WSS_Content_Portal.
+
+```powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPShellAdmins ShellAdmins
+            {
+                Name             = "Shell Admins"
+                Members          = "CONTOSO\user1", "CONTOSO\user2"
+                AllDatabases     = $true
+                ExcludeDatabases = "WSS_Content_Portal"
+            }
+        }
+    }
+```
 

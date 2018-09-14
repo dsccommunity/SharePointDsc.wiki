@@ -37,7 +37,7 @@ parameter, the service application is provisioned.
 This example shows how to ensure that the managed metadata service is published
 within the farm. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -57,14 +57,14 @@ within the farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows how to ensure that the Secure Store Service is not 
 published within the farm. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -84,5 +84,5 @@ published within the farm.
             }
         }
     }
-````
+```
 

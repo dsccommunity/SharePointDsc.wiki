@@ -29,7 +29,7 @@ parameter, the service application is provisioned.
 
 This example creates a state service application in the local farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -50,5 +50,5 @@ This example creates a state service application in the local farm
             }
         }
     }
-````
+```
 

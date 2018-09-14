@@ -51,7 +51,7 @@ implement the following order:
 This example installs the Cumulative Update only in the specified window.
 It also shuts down services to speed up the installation process.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -74,14 +74,14 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example installs the SharePoint 2013 Service Pack only in the specified window.
 It also shuts down services to speed up the installation process.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -104,14 +104,14 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
-````
+```
 
 ### Example 3
 
 This example installs the SharePoint 2013 Dutch Language Pack Service Pack only in the specified window.
 It also shuts down services to speed up the installation process.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -134,5 +134,5 @@ It also shuts down services to speed up the installation process.
             }
         }
     }
-````
+```
 

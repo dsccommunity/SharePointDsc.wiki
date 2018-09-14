@@ -27,7 +27,7 @@ proxy should be used as default for these two settings.
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
-````powershell
+```powershell
 
 Configuration Example
 {
@@ -48,5 +48,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

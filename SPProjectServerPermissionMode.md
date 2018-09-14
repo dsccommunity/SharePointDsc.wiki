@@ -21,7 +21,7 @@ ProjectServer) for a specific project server site.
 
 This example shows how to a specific PWA site to use SharePoint permission mode.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -41,14 +41,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This example shows how to a specific PWA site to use Project server 
 permission mode.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -68,5 +68,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

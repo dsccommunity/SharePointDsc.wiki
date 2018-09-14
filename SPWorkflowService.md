@@ -26,7 +26,7 @@ connect to.
 
 This example registers the workflow service over http.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -47,5 +47,5 @@ This example registers the workflow service over http.
             }
         }
     }
-````
+```
 

@@ -26,7 +26,7 @@ parameter, the service instance is started.
 This example shows how to ensure that the managed metadata service is running
 on the local server. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -46,14 +46,14 @@ on the local server.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows how to ensure that the Business Data Connectivity Service 
 is not running on the local server. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -73,5 +73,5 @@ is not running on the local server.
             }
         }
     }
-````
+```
 

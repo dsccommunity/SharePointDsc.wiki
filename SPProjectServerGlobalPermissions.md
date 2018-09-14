@@ -24,7 +24,7 @@ specific project server group or an individual resource.
 
 This example shows how to set permissions for a specific resource in a PWA site
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -80,13 +80,13 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This example shows how to set permissions for a specific group that exists in a PWA site
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -142,5 +142,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

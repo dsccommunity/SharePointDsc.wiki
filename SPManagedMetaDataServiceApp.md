@@ -41,7 +41,7 @@ the bound parameters. Otherwise they will not be altered.
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -63,7 +63,7 @@ This example shows how to deploy the Managed Metadata service app to the local S
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -73,7 +73,7 @@ local SharePoint farm. Because Application pool parameter is required
 but is not acutally needed to remove the app, any text value can 
 be supplied for these as it will be ignored. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -94,14 +94,14 @@ be supplied for these as it will be ignored.
             }
         }
     }
-````
+```
 
 ### Example 3
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -127,14 +127,14 @@ and also include a specific list of users to be the term store administrators.
             }
         }
     }
-````
+```
 
 ### Example 4
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -162,14 +162,14 @@ and also include a specific list of users to be the term store administrators.
             }
         }
     }
-````
+```
 
 ### Example 5
 
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
 
-````powershell
+```powershell
 
 Configuration Example
 {
@@ -192,5 +192,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

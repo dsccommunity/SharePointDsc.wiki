@@ -35,7 +35,7 @@ https://technet.microsoft.com/en-us/library/gg602075(v=office.15).aspx#section3
 
 This example shows how to configure the people picker settings on the specified web application
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -69,5 +69,5 @@ This example shows how to configure the people picker settings on the specified 
             }
         }
     }
-````
+```
 

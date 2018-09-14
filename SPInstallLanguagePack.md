@@ -33,7 +33,7 @@ This module will install the SharePoint Language Pack. The binaries for
 SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -52,7 +52,7 @@ C:\SPInstall\Setup.exe)
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -60,7 +60,7 @@ This module will install the SharePoint Language Pack in the specified timeframe
 The binaries for SharePoint in this scenario are stored at C:\SPInstall (so it
 will look to run C:\SPInstall\Setup.exe)
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -81,5 +81,5 @@ will look to run C:\SPInstall\Setup.exe)
             }
         }
     }
-````
+```
 

@@ -33,7 +33,7 @@ unique, otherwise existing RealmUrn value will be updated/replaced.
 This example adds provider realms to existing trusted token issuer.
 Existing will be removed.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -65,14 +65,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This example adds provider realms to existing trusted token issuer.
 Existing are left and not removed.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -105,7 +105,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
@@ -113,7 +113,7 @@ This example excludes provider realms from
 existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -145,7 +145,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 4
 
@@ -153,7 +153,7 @@ This example includes and excludes provider realms
 from existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -197,5 +197,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

@@ -48,7 +48,7 @@ not hold an actual index component.
 
 This example shows how to apply a specific topology to the search service app
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -74,5 +74,5 @@ This example shows how to apply a specific topology to the search service app
             }
         }
     }
-````
+```
 

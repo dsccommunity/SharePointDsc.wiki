@@ -26,7 +26,7 @@ being send, if sites have to be deleted automatically and if so after how many
 
 This example shows how to apply site use and deletion settings to the specified web application
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -49,5 +49,5 @@ This example shows how to apply site use and deletion settings to the specified 
             }
         }
     }
-````
+```
 

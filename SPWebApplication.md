@@ -44,7 +44,7 @@ resource in the xWebAdministration module.
 
 This example shows how to create a new web application in the local farm
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -71,5 +71,5 @@ This example shows how to create a new web application in the local farm
             }
         }
     }
-````
+```
 

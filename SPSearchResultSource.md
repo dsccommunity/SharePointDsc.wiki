@@ -36,7 +36,7 @@ parameter, the result source is created.
 
 This example shows how to create a remote sharepoint search result source
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -58,5 +58,5 @@ This example shows how to create a remote sharepoint search result source
             }
         }
     }
-````
+```
 

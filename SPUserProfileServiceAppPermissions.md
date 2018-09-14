@@ -27,7 +27,7 @@ specify that there should be no permissions on a type, use "none"
 This example applies permissions for the user profile service application to limit
 access to specific features.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -49,5 +49,5 @@ access to specific features.
             }
         }
     }
-````
+```
 

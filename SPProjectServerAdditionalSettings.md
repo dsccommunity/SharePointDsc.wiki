@@ -23,7 +23,7 @@ This resource is used to manage the "additional settings" for a PWA instance
 
 This example shows how to apply additional settings to the PWA site
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -45,5 +45,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

@@ -17,6 +17,7 @@
 | **SyncDBServer** | Write | string | The name of the database server to host the sync database ||
 | **EnableNetBIOS** | Write | boolean | Whether Farm should resolve NetBIOS domain names ||
 | **NoILMUsed** | Write | boolean | Specifies if the service application should be configured to use AD Import ||
+| **SiteNamingConflictResolution** | Write | string | Specifies which SiteNamingConflictResolution should be used |Username_CollisionError, Username_CollisionDomain, Domain_Username|
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
@@ -40,6 +41,11 @@ and remove it again later on.
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
+The parameter SiteNamingConflictResolution accepts three values: Username_CollisionError,
+Username_CollisionDomain and Domain_Username. More information on each of these
+parameters can be found at:
+https://docs.microsoft.com/en-us/dotnet/api/microsoft.office.server.userprofiles.sitenameformat?view=sharepoint-server
+
 NOTE:
 Due to the fact that SharePoint requires certain User Profile components to be
 provisioned as the Farm account, this resource and SPUserProfileSyncService
@@ -54,7 +60,7 @@ http://www.powershellmagazine.com/2014/03/06/accidental-sabotage-beware-of-creds
 
 This example adds a new user profile service application to the local farm
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -83,13 +89,13 @@ This example adds a new user profile service application to the local farm
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example adds a new user profile service application to the local farm
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -123,5 +129,45 @@ This example adds a new user profile service application to the local farm
             }
         }
     }
-````
+```
+
+### Example 3
+
+This example adds a new user profile service application to the local farm
+
+```powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount,
+
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $FarmAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPUserProfileServiceApp UserProfileServiceApp
+            {
+                Name                         = "User Profile Service Application"
+                ApplicationPool              = "SharePoint Service Applications"
+                MySiteHostLocation           = "http://my.sharepoint.contoso.local"
+                MySiteManagedPath            = "personal"
+                ProfileDBName                = "SP_UserProfiles"
+                ProfileDBServer              = "SQL.contoso.local\SQLINSTANCE"
+                SocialDBName                 = "SP_Social"
+                SocialDBServer               = "SQL.contoso.local\SQLINSTANCE"
+                SyncDBName                   = "SP_ProfileSync"
+                SyncDBServer                 = "SQL.contoso.local\SQLINSTANCE"
+                EnableNetBIOS                = $false
+                SiteNamingConflictResolution = "Domain_Username"
+                PsDscRunAsCredential         = $SetupAccount
+            }
+        }
+    }
+```
 

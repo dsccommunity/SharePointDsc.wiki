@@ -33,7 +33,7 @@ parameter, the zone is configured.
 This example shows how to create bindings to the internal-https zone for the 
 local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -53,14 +53,14 @@ local SharePoint farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows how to remove bindings from the internal-http zone for the 
 local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -81,5 +81,5 @@ local SharePoint farm.
             }
         }
     }
-````
+```
 

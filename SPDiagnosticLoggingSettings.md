@@ -41,7 +41,7 @@ This example applies the specified diagnostic logging settings to the local
 SharPoint farm. Any setting not defined will be left as it default, or to
 whatever value has been manually configured outside of DSC.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -77,5 +77,5 @@ whatever value has been manually configured outside of DSC.
             }
         }
     }
-````
+```
 

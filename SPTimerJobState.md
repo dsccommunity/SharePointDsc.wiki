@@ -44,7 +44,7 @@ these are configured to specific times by default.
 
 This example show how to disable the dead site delete job in the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -66,5 +66,5 @@ This example show how to disable the dead site delete job in the local farm.
             }
         }
     }
-````
+```
 

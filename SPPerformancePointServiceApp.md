@@ -29,7 +29,7 @@ parameter, the service application is provisioned.
 
 This example creates a new performance point service app in the local farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -49,7 +49,7 @@ This example creates a new performance point service app in the local farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -57,7 +57,7 @@ This example removes the specific performance point service app from the local
 farm. The ApplicationPool parameter is still mandatory but it is not used, so
 the value can be anything. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -78,5 +78,5 @@ the value can be anything.
             }
         }
     }
-````
+```
 

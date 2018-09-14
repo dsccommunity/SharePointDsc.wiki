@@ -26,7 +26,7 @@ notifications of when passwords are reset, as well as behavior when a reset
 
 This example sets the password change settings for managed accounts in the local farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -48,5 +48,5 @@ This example sets the password change settings for managed accounts in the local
             }
         }
     }
-````
+```
 

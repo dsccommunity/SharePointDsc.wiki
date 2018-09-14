@@ -41,7 +41,7 @@ in the same farm.
 
 This example enables Project Server AD resource pool sync
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -62,13 +62,13 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This example disables Project Server AD resource pool sync
 
-````powershell
+```powershell
 
 Configuration Example 
 {
@@ -88,5 +88,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

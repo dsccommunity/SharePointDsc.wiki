@@ -39,7 +39,7 @@ claim provider. A SPTrustedIdentityTokenIssuer is created named Contoso, then th
 is referenced by the SPWebAppAuthentication as the AuthenticationProvider and the AuthenticationMethod is set
 to "Federated" value.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -70,7 +70,7 @@ to "Federated" value.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -79,7 +79,7 @@ claim provider. A SPTrustedIdentityTokenIssuer is created named Contoso, then th
 is referenced by the SPWebAppAuthentication as the AuthenticationProvider and the AuthenticationMethod is set
 to "Federated" value.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -137,5 +137,5 @@ to "Federated" value.
             }
         }
     }
-````
+```
 

@@ -27,7 +27,7 @@ resource before this is applied to customise a specific zone.
 
 This example shows how to set the app domain for a specified web application
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -50,5 +50,5 @@ This example shows how to set the app domain for a specified web application
             }
         }
     }
-````
+```
 

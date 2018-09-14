@@ -28,7 +28,7 @@ proxies with it. Within your configuration, that resource should be a
 
 This example shows how to assign a specific proxy group to the specified web app 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -48,5 +48,5 @@ This example shows how to assign a specific proxy group to the specified web app
             }
         }
     }
-````
+```
 

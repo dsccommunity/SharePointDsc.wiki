@@ -16,7 +16,8 @@
 
 This resource is used to trust a remote SharePoint farm. This is used when
 federating search results between two different SharePoint farms. The
-technique is described at
+technique is described at:
+https://technet.microsoft.com/en-us/library/dn133749.aspx
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the remote farm trust is created.
@@ -28,7 +29,7 @@ parameter, the remote farm trust is created.
 This example creates a remote farm trust so that the local web app trusts calls 
 that will come from the remote web app. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -48,5 +49,5 @@ that will come from the remote web app.
             }
         }
     }
-````
+```
 

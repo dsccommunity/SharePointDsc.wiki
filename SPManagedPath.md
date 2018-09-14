@@ -32,7 +32,7 @@ parameter, the managed path is created.
 
 This example shows how to deploy an explicit managed path to a specifici web application
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -54,13 +54,13 @@ This example shows how to deploy an explicit managed path to a specifici web app
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows how to add a wildcard managed path to a specific web application
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -82,13 +82,13 @@ This example shows how to add a wildcard managed path to a specific web applicat
             }
         }
     }
-````
+```
 
 ### Example 3
 
 This example shows how to remove a wildcard managed path from a specific web application
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -111,5 +111,5 @@ This example shows how to remove a wildcard managed path from a specific web app
             }
         }
     }
-````
+```
 

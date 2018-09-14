@@ -35,7 +35,7 @@ parameter, the service application is provisioned.
 This example shows how to create a new app management service application in the 
 local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -57,7 +57,7 @@ local SharePoint farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -65,7 +65,7 @@ This example shows how to remove a specific app management service application i
 local SharePoint farm. The application pool property is still mandatory but it is not
 used so therefore the value is not important. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -86,5 +86,5 @@ used so therefore the value is not important.
             }
         }
     }
-````
+```
 

@@ -52,7 +52,7 @@ This module will install SharePoint to the default locations. The binaries for
 SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -71,14 +71,14 @@ C:\SPInstall\Setup.exe)
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This module will install SharePoint to the specific locations set for the
 InstallPath and DataPath directories. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -99,13 +99,13 @@ InstallPath and DataPath directories.
             }
         }
     }
-````
+```
 
 ### Example 3
 
 This module will install SharePoint Foundation 2013 to the local server
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -128,5 +128,5 @@ This module will install SharePoint Foundation 2013 to the local server
             }
         }
     }
-````
+```
 

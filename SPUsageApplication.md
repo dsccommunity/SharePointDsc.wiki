@@ -33,7 +33,7 @@ parameter, the service application is provisioned.
 
 This example deploys a usage application to the local farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -57,5 +57,5 @@ This example deploys a usage application to the local farm
             }
         }
     }
-````
+```
 

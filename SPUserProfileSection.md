@@ -31,7 +31,7 @@ parameter, the user profile section is created.
 This example adds a new section for profile properties to the specified
 user profile service app
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -54,5 +54,5 @@ user profile service app
             }
         }
     }
-````
+```
 

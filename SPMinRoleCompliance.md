@@ -23,7 +23,7 @@ necesssary modifications to make the farm compliant again.
 
 This example shows how to ensure the farm is always compliant with MinRole settings
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -42,5 +42,5 @@ This example shows how to ensure the farm is always compliant with MinRole setti
             }
         }
     }
-````
+```
 

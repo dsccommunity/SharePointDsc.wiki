@@ -31,7 +31,7 @@ reply to address and the character set to be used for emails.
 This example shows to set outgoing email settings for the entire farm. Use the URL
 of the central admin site for the web app URL to apply for the entire farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -54,13 +54,13 @@ of the central admin site for the web app URL to apply for the entire farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows to set outgoing email settings for a specific web app
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -83,5 +83,5 @@ This example shows to set outgoing email settings for a specific web app
             }
         }
     }
-````
+```
 

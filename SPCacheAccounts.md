@@ -25,7 +25,7 @@ for the specified web application object (as described in the TechNet article
 This example sets the super use and reader accounts for the specified web app. It will
 also set the appropriate web app policies by default for these accounts.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -46,7 +46,7 @@ also set the appropriate web app policies by default for these accounts.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -54,7 +54,7 @@ This example sets the super use and reader accounts for the specified web app. I
 not set the web app policies for these accounts though, allowing them to be controlled
 elsewhere (either manually or with SPWebAppPolicy)
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -76,5 +76,5 @@ elsewhere (either manually or with SPWebAppPolicy)
             }
         }
     }
-````
+```
 

@@ -48,7 +48,7 @@ https://technet.microsoft.com/en-us/library/mt346112(v=office.16).aspx
 
 This example creates a new work management service app in the local farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -69,5 +69,5 @@ This example creates a new work management service app in the local farm
             }
         }
     }
-````
+```
 

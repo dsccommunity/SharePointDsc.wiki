@@ -42,7 +42,7 @@ operating system swap files or server log files are stored.
 This example shows how to configure the blob cache settings on the local server for the
 specified web application and zone 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -66,5 +66,5 @@ specified web application and zone
             }
         }
     }
-````
+```
 

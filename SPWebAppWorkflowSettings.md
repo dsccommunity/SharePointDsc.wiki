@@ -26,7 +26,7 @@ settings can be applied. Any settings not included will be left as the default
 
 This example shows how to apply workflow settings to the specific web application
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -47,5 +47,5 @@ This example shows how to apply workflow settings to the specific web applicatio
             }
         }
     }
-````
+```
 

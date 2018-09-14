@@ -56,7 +56,7 @@ parameter, the user profile property is created.
 This example deploys/updates the WorkEmail2 property in the user profile service
 app
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -97,5 +97,5 @@ app
             }
         }
     }
-````
+```
 

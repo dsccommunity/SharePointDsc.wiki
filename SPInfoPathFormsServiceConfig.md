@@ -35,7 +35,7 @@ This resource can only apply configuration, not ensure they don't exist.
 This example shows how to configure the InfoPath Forms Service
 in the local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -66,5 +66,5 @@ in the local SharePoint farm.
             }
         }
     }
-````
+```
 

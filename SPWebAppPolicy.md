@@ -39,7 +39,7 @@ ActAsSystemAccount property to $true without setting the permission level to
 This example sets the specific web app policy for the specified web app to
 match the provided list below.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -70,14 +70,14 @@ match the provided list below.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This example shows how to include specific members while excluding other members
 from the policy of the web app. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -112,5 +112,5 @@ from the policy of the web app.
             }
         }
     }
-````
+```
 

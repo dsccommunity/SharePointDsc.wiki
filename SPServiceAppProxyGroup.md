@@ -42,7 +42,7 @@ parameter, the proxy group is created.
 This example creates two seperate proxy groups of service apps that can be 
 assigned to web apps in the farm
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -69,5 +69,5 @@ assigned to web apps in the farm
             }
         }
     }
-````
+```
 

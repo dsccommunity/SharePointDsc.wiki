@@ -43,7 +43,7 @@ parameter, the service application is provisioned.
 
 This example shows how to deploy Excel Services to the local SharePoint farm.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -63,7 +63,7 @@ This example shows how to deploy Excel Services to the local SharePoint farm.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -71,7 +71,7 @@ This example shows how to remove Excel Services from the local SharePoint farm.
 Here application pool is a required parameter, but it is not actually used when
 removing a service app and as such can be ignored and set to any value. 
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -92,5 +92,5 @@ removing a service app and as such can be ignored and set to any value.
             }
         }
     }
-````
+```
 

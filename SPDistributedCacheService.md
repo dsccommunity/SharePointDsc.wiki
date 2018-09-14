@@ -47,7 +47,7 @@ This example applies the distributed cache service to the current server,
 also setting the rules in Windows firewall to allow communication with
 other cache hosts.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -69,7 +69,7 @@ other cache hosts.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -78,7 +78,7 @@ but will not apply the rules to allow it to communicate with other cache
 hosts to the Windows Firewall. Use this approach if you have an alternate
 firewall solution.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -100,7 +100,7 @@ firewall solution.
             }
         }
     }
-````
+```
 
 ### Example 3
 
@@ -111,7 +111,7 @@ create the cache at the same time, resuling in errors.
 
 Note: Do not allow plain text passwords in production environments.
 
-````powershell
+```powershell
 
     $ConfigurationData = @{
         AllNodes = @(
@@ -161,5 +161,5 @@ Note: Do not allow plain text passwords in production environments.
             }
         }
     }
-````
+```
 

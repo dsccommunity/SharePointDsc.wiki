@@ -26,7 +26,7 @@ parameter, the service application pool is provisioned.
 
 This example creates a service application pool for service apps to run in.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -47,5 +47,5 @@ This example creates a service application pool for service apps to run in.
             }
         }
     }
-````
+```
 

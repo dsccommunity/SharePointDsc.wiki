@@ -36,7 +36,7 @@ This example shows how full control permission can be given to the farm
 account and service app pool account to the user profile service app's 
 sharing permission.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -67,5 +67,5 @@ sharing permission.
             }
         }
     }
-````
+```
 

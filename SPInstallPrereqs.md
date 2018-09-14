@@ -80,7 +80,7 @@ https://technet.microsoft.com/en-us/library/cc262485(v=office.16).aspx#section5
 This module will install the prerequisites for SharePoint. This resource will run in
 online mode, looking to download all prerequisites from the internet.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -99,14 +99,14 @@ online mode, looking to download all prerequisites from the internet.
             }
         }
     }
-````
+```
 
 ### Example 2
 
 This module will install the prerequisites for SharePoint 2013. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -137,14 +137,14 @@ offline mode, running all prerequisite installations from the specified paths.
             }
         }
     }
-````
+```
 
 ### Example 3
 
 This module will install the prerequisites for SharePoint 2016. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
-````powershell
+```powershell
 
     Configuration Example
     {
@@ -175,5 +175,5 @@ offline mode, running all prerequisite installations from the specified paths.
             }
         }
     }
-````
+```
 

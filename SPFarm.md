@@ -60,7 +60,7 @@ are specified, and the accounts to run the setup as, the farm account and the pa
 all passed in to the configuration to be applied. By default the central admin site in this
 example is provisioned to port 9999 using NTLM authentication.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -93,7 +93,7 @@ example is provisioned to port 9999 using NTLM authentication.
             }
         }
     }
-````
+```
 
 ### Example 2
 
@@ -102,7 +102,7 @@ are specified, and the accounts to run the setup as, the farm account and the pa
 all passed in to the configuration to be applied. Here the port for the central admin site to
 run on, as well as the authentication mode for the site are also specified.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -137,7 +137,7 @@ run on, as well as the authentication mode for the site are also specified.
             }
         }
     }
-````
+```
 
 ### Example 3
  
@@ -149,7 +149,7 @@ the server role defined as "Application" which tells SharePoint 2016 the role to
 this server as soon as the farm is created. This property is not supported for SharePoint 2013
 and so this specific example would fail if used against that verison.
 
-````powershell
+```powershell
 
     Configuration Example 
     {
@@ -183,5 +183,5 @@ and so this specific example would fail if used against that verison.
             }
         }
     }
-````
+```
 
