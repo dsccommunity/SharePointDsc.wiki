@@ -9,7 +9,7 @@ We follow all of the standard contribution guidelines for DSC resources [outline
 
 ### SharePointDsc specific coding principles
 
-The Get-TargetResource should not return $null as a result. In case it should return a hashtable where the properties have a $null value. For example:
+The Get-TargetResource function should not return $null as a result. It may, however, return a hashtable where some properties have a $null value. For example:
 ```
 function Get-TargetResource
 {
@@ -24,7 +24,7 @@ function Get-TargetResource
 }
 ```
 
-In some cases SharePoint does not publically publish information via the object model. If this is the case, reflection can be used to call internal method, however this comes with significant risks. That is why we only allow reflection to be used to retrieve data and **not** to set data.
+In some cases, SharePoint does not publically publish information via the object model. If this is the case, reflection can be used to call the internal method. Since this comes with significant risks, however, we only allow reflection to be used to retrieve data and **not** to set data.
 
 ## Design Guidelines
 
