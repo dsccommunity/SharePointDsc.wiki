@@ -2,7 +2,7 @@ If you are keen to make SharePointDsc better, why not consider contributing your
 
 ## Core contribution guidelines
 
-We follow all of the standard contribution guidelines for DSC resources [outlined in the DscResources repo](https://github.com/PowerShell/DscResources/blob/master/CONTRIBUTING.md), so please review these as a baseline for contributing. Specifically be sure to read the following linked articles from that page:
+We follow all of the standard contribution guidelines for DSC resources [outlined in the DscResources repo](https://github.com/PowerShell/DscResources/blob/master/CONTRIBUTING.md), so please review these as a baseline for contributing. Specifically, be sure to read the following linked articles from that page:
 
 * [Style Guidelines](https://github.com/PowerShell/DscResources/blob/master/StyleGuidelines.md)
 * [Best Practices](https://github.com/PowerShell/DscResources/blob/master/BestPractices.md)
