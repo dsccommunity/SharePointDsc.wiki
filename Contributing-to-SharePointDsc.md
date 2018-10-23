@@ -63,7 +63,7 @@ Where a resource applies to only a specific version (such as [xSPUserProfileSync
 
 ### Test your changes on a SharePoint test environment
 
-This might sound a little stupid, but in the past we noticed that code changes were submitted that could never work on a SharePoint environment. So always make sure you test your updates against a real life SharePoint environment!
+This might sound a little stupid, but in the past we noticed that code changes were submitted that could never work on a SharePoint environment. So always make sure you test your updates against a real life SharePoint environment! You can use [this](https://github.com/PowerShell/SharePointDsc/wiki/Creating%20an%20Azure%20development%20environment) article to create your own test environment in Azure.
 
 ## Tools
 
@@ -76,6 +76,9 @@ In order to work with a local copy of the repository, you need the [GitHub Deskt
 ### Visual Studio Code
 
 To develop SharePointDsc, we recommend the use of [Visual Studio Code](https://code.visualstudio.com/) and install PowerShell plugin to enable PowerShell support. The SharePointDsc project already contains some definitions which configure Visual Studio Code to use the correct formatting.
+
+### PSScriptAnalyzer
+To check code for compliance to PowerShell best practices, we are using [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer). You can install this module locally as well and have your code checked. Visual Studio Code is also using this module to display possible issues in your PowerShell code.
 
 ### AppVeyor
 
