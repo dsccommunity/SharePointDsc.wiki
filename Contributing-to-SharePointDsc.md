@@ -39,7 +39,7 @@ To help ensure that SharePointDsc resources are created in a consistent manner, 
   * A resource is removed
   * A change in the expected outcome of how a resource behaves is made
   * Any change that modifies the list of prerequisites for the module to run
-4. Resources that will make changes within site collections should not be part of SharePointDsc. The reason is that these types of changes can conflict with actions performed by the site collection owners/administrators. For example: In SPSite we use the title field during site creation, but do not update the title later on. This because a site collection administrator can have a reason for changing the title and in such a case, SharePointDsc would reset the title confusing the site collection administration.
+4. Resources that will make changes within site collections should not be part of SharePointDsc. The reason is that these types of changes can conflict with actions performed by the site collection owners/administrators. For example: In SPSite we use the title field during site creation, but do not update the title later on. This is because a site collection administrator can have a reason for changing the title and in such a case, SharePointDsc would reset the title, confusing the site collection administrator.
   * Only in specific cases can we deviate from this principle.
   * One exception is the SPWeb resource. That was fully coded already and submitted as a Pull Request. Since we didn't want to throw away that code, we decided to include it into the module.
 
@@ -57,7 +57,7 @@ With these items in place, we can dynamically generate the help files for PowerS
 
 ### Testing against SharePoint Server 2013, SharePoint Server 2016 and SharePoint 2019
 
-SharePointDsc is designed to work correctly against both the Server 2013, 2016 and 2019 versions of the product. The automated unit tests that are run in SharePointDsc will execute against all versions of the product using the stub modules we include in the unit tests directory.
+SharePointDsc is designed to work correctly against the Server 2013, 2016 and 2019 versions of the product. The automated unit tests that are run in SharePointDsc will execute against all versions of the product using the stub modules we include in the unit tests directory.
 
 Where a resource applies to only a specific version (such as [xSPUserProfileSyncService](https://github.com/PowerShell/xSharePoint/blob/dev/Modules/SharePointDsc/DSCResources/MSFT_SPUserProfileSyncService/MSFT_SPUserProfileSyncService.psm1)) the code should throw meaningful errors to indicate that it should not be used with the installed version of the product.
 
@@ -75,7 +75,7 @@ In order to work with a local copy of the repository, you need the [GitHub Deskt
 
 ### Visual Studio Code
 
-To develop SharePointDsc, we recommend the use of [Visual Studio Code](https://code.visualstudio.com/) and install PowerShell plugin to enable PowerShell support. The SharePointDsc project already contains some definitions which configure Visual Studio Code to use the correct formatting.
+To develop SharePointDsc, we recommend the use of [Visual Studio Code](https://code.visualstudio.com/) with the [PowerShell extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell) to enable PowerShell support. The SharePointDsc project already contains some definitions that configure Visual Studio Code to use the correct formatting.
 
 ### PSScriptAnalyzer
 To check code for compliance to PowerShell best practices, we are using [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer). You can install this module locally as well and have your code checked. Visual Studio Code is also using this module to display possible issues in your PowerShell code.
