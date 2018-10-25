@@ -88,7 +88,7 @@ Since the AppVeyor log currently has more than 12.000 lines, a quick way to see 
 
 ### Pester
 
-All DSC Resource kit modules are using [Pester](https://github.com/pester/Pester) for performing Unit tests on the code. Pester is also able to calculate the code coverage off all tests. Checkout the training section below if you want to learn more about Pester.
+All DSC Resource Kit modules are using [Pester](https://github.com/pester/Pester) to perform Unit tests on the code. Pester is also able to calculate the code coverage off all tests. Check out the training section below if you want to learn more about Pester.
 
 You can run all tests by performing these steps:
 * Open PowerShell
@@ -147,11 +147,11 @@ It is also possible to run the tests for just one resource:
 
 ### CodeCov
 
-We are using [CodeCov](https://codecov.io/) to check the overall code coverage across all supported versions. For the entire project, we require a 80% code coverage (currently at 91%). Each new Pull Request should therefore have a code coverage lower than 5% below the current coverage. For all new lines in a Pull Request, tests should at least cover 87% (92% - 5%) of these new lines. We will not be able to merge the Pull Request if these thresholds are not met.
+We are using [CodeCov](https://codecov.io/) to check the overall code coverage across all supported versions. For the entire project, we require an 80% code coverage (currently at 91%). Each new Pull Request should therefore have a code coverage lower than 5% below the current coverage. For all new lines in a Pull Request, tests should at least cover 87% (92% - 5%) of these new lines. We will not be able to merge the Pull Request if these thresholds are not met.
 
 ### Reviewable
 
-When a Pull Request is submitted, a code review will have to take place to ensure it meets all defined standard. The code review will be done via [Reviewable](https://reviewable.io), a platform that easily enables reviewers to check code changes, add comments and approve changes. Only when all review comments are resolved, will we be able to merge the Pull Request.
+When a Pull Request is submitted, a code review will have to take place to ensure it meets all defined standards. The code review will be done via [Reviewable](https://reviewable.io), a platform that easily enables reviewers to check code changes, add comments and approve changes. Only when all review comments are resolved will we be able to merge the Pull Request.
 
 ## Troubleshooting
 
@@ -163,7 +163,7 @@ Debug-Runspace -Id 9
   ```
 By running these commands, you connect to the remote machine, entering a debug session.
 
-Another debug option is to open the Pester file and the resource pms1 file. By placing breakpoints in those files and running the Pester file, PowerShell stops at the set breakpoint. This enables you to step through the code, troubleshooting either the resource or the Pester test.
+Another debug option is to open the Pester file and the resource psm1 file. By placing breakpoints in those files and running the Pester file, PowerShell stops at the set breakpoint. This enables you to step through the code, troubleshooting either the resource or the Pester test.
 
 ## Training
 
