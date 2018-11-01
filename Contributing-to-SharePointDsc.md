@@ -155,6 +155,8 @@ When a Pull Request is submitted, a code review will have to take place to ensur
 
 ## Troubleshooting
 
+The Microsoft Docs site has a good [article on troubleshooting DSC](https://docs.microsoft.com/en-us/powershell/dsc/troubleshooting) which has a list of tips and tricks on how to collect information while troubleshooting DSC.
+
 When troubleshooting an issue, you can use the [built-in debugging possibilities](https://docs.microsoft.com/en-us/powershell/dsc/debugresource) in PowerShell DSC. Running the command `Enable-DscDebug -BreakAll` on the target machine enables debugging. By running `Start-DscConfiguration` and specifying the configuration to deploy, a new deployment starts, stopping with the following information:
   ```
 Enter-PSSession -ComputerName TEST-SRV -Credential <credentials>
