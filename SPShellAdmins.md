@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name for the config, used for administration purposes ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
 | **Members** | Write | String[] | Exact list of accounts that will have to get Shell Admin permissions ||
 | **MembersToInclude** | Write | String[] | List of all accounts that must be in the Shell Admins group ||
 | **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have Shell Admin permissions ||
@@ -16,6 +16,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to manage the users with Shell Admin permissions. There
 are a number of approaches to how this can be implemented. The "Members"
@@ -63,7 +64,7 @@ all content databases in the local farm.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -75,9 +76,9 @@ all content databases in the local farm.
         node localhost {
             SPShellAdmins ShellAdmins
             {
-                Name         = "Shell Admins"
-                Members      = "CONTOSO\user1", "CONTOSO\user2"
-                AllDatabases = $true
+                IsSingleInstance = "Yes"
+                Members          = "CONTOSO\user1", "CONTOSO\user2"
+                AllDatabases     = $true
             }
         }
     }
@@ -90,7 +91,7 @@ all content databases in the local farm.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -102,9 +103,9 @@ all content databases in the local farm.
         node localhost {
             SPShellAdmins ShellAdmins
             {
-                Name         = "Shell Admins"
-                Members      = "CONTOSO\user1", "CONTOSO\user2"
-                Databases    = @(
+                IsSingleInstance = "Yes"
+                Members          = "CONTOSO\user1", "CONTOSO\user2"
+                Databases        = @(
                     @(MSFT_SPDatabasePermissions {
                         Name = "SharePoint_Content_1"
                         Members = "CONTOSO\user2", "CONTOSO\user3"
@@ -139,7 +140,7 @@ WSS_Content_Portal.
         node localhost {
             SPShellAdmins ShellAdmins
             {
-                Name             = "Shell Admins"
+                IsSingleInstance = "Yes"
                 Members          = "CONTOSO\user1", "CONTOSO\user2"
                 AllDatabases     = $true
                 ExcludeDatabases = "WSS_Content_Portal"

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application ||
+| **WebAppUrl** | Key | string | The URL of the web application ||
 | **ListViewThreshold** | Write | uint32 | What should the list view threshold for this site be set to ||
 | **AllowObjectModelOverride** | Write | boolean | Should object model code be able to be override the list view threshold ||
 | **AdminThreshold** | Write | uint32 | What is the list view threshold for site administrators ||
@@ -21,6 +21,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for setting web application settings that are
 found under the "resource throttling" screen in central admin. The web
@@ -38,7 +39,7 @@ This example shows how to apply throttling settings to a specific web app
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -50,7 +51,7 @@ This example shows how to apply throttling settings to a specific web app
         node localhost {
             SPWebAppThrottlingSettings PrimaryWebAppThrottlingSettings
             {
-                Url                      = "http://exmaple.contoso.local"
+                WebAppUrl                = "http://exmaple.contoso.local"
                 ListViewThreshold        = 5000
                 AllowObjectModelOverride = $false
                 HappyHourEnabled         = $true

@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ScanOnDownload** | Key | Boolean | Should documents be scanned before being downloaded ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded ||
 | **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload ||
 | **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded ||
 | **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning ||
@@ -15,6 +16,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to set the global antivirus settings for the local farm.
 These settings will be used to control the behavior of an external anti-virus
@@ -30,7 +32,7 @@ This example shows how to apply specific anti-virus configuration to the farm
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -42,6 +44,7 @@ This example shows how to apply specific anti-virus configuration to the farm
         node localhost {
             SPAntivirusSettings AVSettings
             {
+                IsSingleInstance      = "Yes"
                 ScanOnDownload        = $true
                 ScanOnUpload          = $true
                 AllowDownloadInfected = $false

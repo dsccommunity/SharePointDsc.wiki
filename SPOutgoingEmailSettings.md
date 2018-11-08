@@ -9,13 +9,14 @@
 | **FromAddress** | Required | string | The from address to put on messages ||
 | **ReplyToAddress** | Required | string | The email address that replies should be directed to ||
 | **CharacterSet** | Required | string | The character set to use on messages ||
-| **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 only) ||
-| **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 only) ||
+| **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) ||
+| **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 and 2019 only) ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to set the outgoing email settings for either a single
 web application, or the whole farm. To configure the resource for a specific

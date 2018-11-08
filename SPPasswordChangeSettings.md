@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **MailAddress** | key | string | The email address to send notifications of password changes to ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **MailAddress** | Required | string | The email address to send notifications of password changes to ||
 | **DaysBeforeExpiry** | Write | Uint32 | The number of days before password expiry to send send emails ||
 | **PasswordChangeWaitTimeSeconds** | Write | Uint32 | The duration that a password reset will wait for before it times out ||
 | **NumberOfRetries** | Write | Uint32 | How many retries if the password change fails ||
@@ -13,6 +14,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to control settings that relate to the automatic
 changing of passwords for managed accounts (where they opt-in to be managed by
@@ -28,7 +30,7 @@ This example sets the password change settings for managed accounts in the local
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -40,7 +42,8 @@ This example sets the password change settings for managed accounts in the local
         node localhost {
             SPPasswordChangeSettings ManagedAccountPasswordResetSettings
             {
-                MailAddress                   = "sharepoint`@contoso.com"
+                IsSingleInstance              = "Yes"
+                MailAddress                   = "sharepoint@contoso.com"
                 DaysBeforeExpiry              = "14"
                 PasswordChangeWaitTimeSeconds = "60"
                 NumberOfRetries               = "3"

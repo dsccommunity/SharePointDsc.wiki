@@ -14,12 +14,14 @@
 | **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already ||
 | **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer ||
 | **ProviderSignOutUri** | Write | String | Sign-out URL ||
+| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication ||
 | **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed |Present, Absent|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to create or remove SPTrustedIdentityTokenIssuer in a
 SharePoint farm.

@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Key | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **Ensure** | Write | string | Present to run the Configuration Wizard. Absent is currently not supported |Present, Absent|
 | **DatabaseUpgradeDays** | Write | String[] | Specify on which dates running the Configuration Wizard is allowed |mon, tue, wed, thu, fri, sat, sun|
 | **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
@@ -12,6 +13,7 @@
 ## Description
 
 **Type:** Utility
+**Requires CredSSP:** No
 
 This resource is used to perform the upgrade step of installing SharePoint
 updates, like Cumulative Updates, Service Packs and Language Packs. The
@@ -27,7 +29,7 @@ This example runs the Configuration Wizard as soon as it is applied.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -39,7 +41,7 @@ This example runs the Configuration Wizard as soon as it is applied.
         node localhost {
             SPConfigWizard RunConfigWizard
             {
-                Ensure               = "Present"
+                IsSingleInstance     = "Yes"
                 PsDscRunAsCredential = $SetupAccount
             }
         }
@@ -53,7 +55,7 @@ This example only runs the Configuration Wizard in the specified window:
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -65,7 +67,7 @@ This example only runs the Configuration Wizard in the specified window:
         node localhost {
             SPConfigWizard RunConfigWizard
             {
-                Ensure               = "Present"
+                IsSingleInstance     = "Yes"
                 DatabaseUpgradeDays  = "sat", "sun"
                 DatabaseUpgradeTime  = "3:00am to 5:00am"
                 PsDscRunAsCredential = $SetupAccount

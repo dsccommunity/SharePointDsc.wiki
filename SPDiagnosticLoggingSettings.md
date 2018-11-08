@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **LogPath** | Key | string | The physical path on each server to store ULS logs ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **LogPath** | Required | string | The physical path on each server to store ULS logs ||
 | **LogSpaceInGB** | Required | uint32 | The space in GB that should be used to store ULS logs ||
 | **AppAnalyticsAutomaticUploadEnabled** | Write | boolean | Should app analytics automatically be uploaded ||
 | **CustomerExperienceImprovementProgramEnabled** | Write | boolean | Should the customer experience program be enabled in this farm ||
@@ -27,6 +28,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for configuring settings to do with the diagnostic
 (ULS) logging on servers in the farm. These settings are applied to the
@@ -43,7 +45,7 @@ whatever value has been manually configured outside of DSC.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -55,7 +57,7 @@ whatever value has been manually configured outside of DSC.
         node localhost {
             SPDiagnosticLoggingSettings ApplyDiagnosticLogSettings
             {
-                PsDscRunAsCredential                        = $SetupAccount
+                IsSingleInstance                            = "Yes"
                 LogPath                                     = "L:\ULSLogs"
                 LogSpaceInGB                                = 10
                 AppAnalyticsAutomaticUploadEnabled          = $false
@@ -74,6 +76,7 @@ whatever value has been manually configured outside of DSC.
                 ScriptErrorReportingDelay                   = 30
                 ScriptErrorReportingEnabled                 = $true
                 ScriptErrorReportingRequireAuth             = $true
+                PsDscRunAsCredential                        = $SetupAccount
             }
         }
     }

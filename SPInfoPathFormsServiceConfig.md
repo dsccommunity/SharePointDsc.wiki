@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Key | string | Present ensures the settings are applied |Present, Absent|
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **Ensure** | Write | string | Present ensures the settings are applied |Present, Absent|
 | **AllowUserFormBrowserEnabling** | Write | Boolean | True sets the InfoPath Forms Service to allow users to browse forms ||
 | **AllowUserFormBrowserRendering** | Write | Boolean | True sets the InfoPath Forms Service to render forms in the browser ||
 | **MaxDataConnectionTimeout** | Write | Uint32 | Sets the maximum connection timeout in milliseconds ||
@@ -23,6 +24,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for configuring the InfoPath Forms service within
 the local SharePoint farm. Using Ensure equals to Absent is not supported.
@@ -49,7 +51,7 @@ in the local SharePoint farm.
         node localhost {
             SPInfoPathFormsServiceConfig InfoPathFormsServiceConfig
             {
-                Ensure                                   = "Present"
+                IsSingleInstance                         = "Yes"
                 AllowUserFormBrowserEnabling             = $true
                 AllowUserFormBrowserRendering            = $true
                 MaxDataConnectionTimeout                 = 20000

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | A generic name for this resource, its value is not important ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
 | **Members** | Write | String[] | A list of members to set the group to. Those not in this list will be removed ||
 | **MembersToInclude** | Write | String[] | A list of members to add. Members not in this list will be left in the group ||
 | **MembersToExclude** | Write | String[] | A list of members to remove. Members not in this list will be left in the group ||
@@ -13,6 +13,7 @@
 ## Description
 
 **Type:** Common
+**Requires CredSSP:** No
 
 This resource is used to manage the membership of the farm administrators
 group. There are a number of approaches to how this can be implemented. The
@@ -29,11 +30,11 @@ management outside of this configuration resource.
 ### Example 1
 
 This example shows how to set a specific list of members for the farm admins group.
-Any members not in this list will be removed. 
+Any members not in this list will be removed.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -45,7 +46,7 @@ Any members not in this list will be removed.
         node localhost {
             SPFarmAdministrators LocalFarmAdmins
             {
-                Name                 = "Farm Administrators"
+                IsSingleInstance     = "Yes"
                 Members              = @("CONTOSO\user1", "CONTOSO\user2")
                 PsDscRunAsCredential = $SetupAccount
             }
@@ -62,7 +63,7 @@ in either of these properties are left alone.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -74,7 +75,7 @@ in either of these properties are left alone.
         node localhost {
             SPFarmAdministrators LocalFarmAdmins
             {
-                Name                 = "Farm Administrators"
+                IsSingleInstance     = "Yes"
                 MembersToInclude     = @("CONTOSO\user1")
                 MembersToExclude     = @("CONTOSO\user2")
                 PsDscRunAsCredential = $SetupAccount

@@ -46,7 +46,7 @@ You will need a storage account that will contain the installer for SharePoint s
 
 Once you have created the account you will need to create a container in it, and then copy the files for SharePoint in to this. This can be done through the portal (under the "blobs" or "containers" section), or via the [New-AzureStorageContainer](https://docs.microsoft.com/en-us/powershell/module/azure.storage/New-AzureStorageContainer?view=azurermps-4.2.0) PowerShell cmdlet.
 
-There are a number of ways of copying files in to Azure storage - see "[moving data to and from Azure storage](https://docs.microsoft.com/en-us/azure/storage/storage-moving-data)" for specific methods. You will need to take the entire contents of the SharePoint 2013 or 2016 ISO and copy them in to the container you created above. You can also slipstream updates in to the "Updates" folder at this point to install SharePoint to a specific CU level.
+There are a number of ways of copying files in to Azure storage - see "[moving data to and from Azure storage](https://docs.microsoft.com/en-us/azure/storage/storage-moving-data)" for specific methods. You will need to take the entire contents of the SharePoint 2013, 2016 or 2019 ISO and copy them in to the container you created above. You can also slipstream updates in to the "Updates" folder at this point to install SharePoint to a specific CU level.
 
 ## Step Five - Create a new dev environment
 

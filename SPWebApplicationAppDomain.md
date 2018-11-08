@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebApplication** | Key | string | The URL of the web application to set the app domain for ||
+| **WebAppUrl** | Key | string | The URL of the web application to set the app domain for ||
 | **Zone** | Key | string | The zone that this app domain applies to |Default, Internet, Intranet, Extranet, Custom|
 | **AppDomain** | Required | string | The domain for apps in this web app zone ||
 | **Port** | Write | string | The port to run apps on ||
@@ -14,6 +14,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource will configure the App Domain at a specific zone for the given
 Web Application. The configuration is done per zone on the specified web
@@ -29,7 +30,7 @@ This example shows how to set the app domain for a specified web application
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -42,7 +43,7 @@ This example shows how to set the app domain for a specified web application
             SPWebApplicationAppDomain Domain
             {
                 AppDomain = "contosointranetapps.com"
-                WebApplication ="http://portal.contoso.com";
+                WebAppUrl ="http://portal.contoso.com";
                 Zone = "Default";
                 Port = 80;
                 SSL = $false;

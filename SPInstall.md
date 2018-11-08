@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **BinaryDir** | Required | String | The directory that contains all of the SharePoint binaries ||
 | **ProductKey** | Required | String | The product key to use during the installation ||
 | **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults ||
 | **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults ||
@@ -13,6 +14,7 @@
 ## Description
 
 **Type:** Common
+**Requires CredSSP:** No
 
 This resource is used to install the SharePoint binaries. The BinaryDir
 parameter should point to the path that setup.exe is located (not to setup.exe
@@ -54,7 +56,7 @@ C:\SPInstall\Setup.exe)
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -66,8 +68,9 @@ C:\SPInstall\Setup.exe)
         node localhost {
             SPInstall InstallBinaries
             {
-                BinaryDir  = "C:\SPInstall"
-                ProductKey = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+                IsSingleInstance = "Yes"
+                BinaryDir        = "C:\SPInstall"
+                ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
             }
         }
     }
@@ -76,11 +79,11 @@ C:\SPInstall\Setup.exe)
 ### Example 2
 
 This module will install SharePoint to the specific locations set for the
-InstallPath and DataPath directories. 
+InstallPath and DataPath directories.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -92,10 +95,11 @@ InstallPath and DataPath directories.
         node localhost {
             SPInstall InstallBinaries
             {
-                BinaryDir   = "D:\SharePoint\Binaries"
-                InstallPath = "D:\SharePoint\Install"
-                DataPath    = "D:\SharePoint\Data"
-                ProductKey  = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+                IsSingleInstance = "Yes"
+                BinaryDir        = "D:\SharePoint\Binaries"
+                InstallPath      = "D:\SharePoint\Install"
+                DataPath         = "D:\SharePoint\Data"
+                ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
             }
         }
     }
@@ -107,7 +111,7 @@ This module will install SharePoint Foundation 2013 to the local server
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

@@ -16,6 +16,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to add and remove Content Databases to web applications
 and configure these databases.

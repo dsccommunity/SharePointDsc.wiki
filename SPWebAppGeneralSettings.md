@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web app to set the general settings for ||
+| **WebAppUrl** | Key | string | The URL of the web app to set the general settings for ||
 | **TimeZone** | Write | uint32 | The timezone code to use for this web app. A full list is at https://msdn.microsoft.com/en-us/library/office/microsoft.sharepoint.spregionalsettings.timezones.aspx ||
 | **Alerts** | Write | boolean | Should alerts be enabled for this web app ||
 | **AlertsLimit** | Write | uint32 | What is the maximum number of alerts that a user can create in this web app ||
@@ -30,6 +30,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for setting web application settings that are
 found under the "general settings" screen in central admin. The web
@@ -41,12 +42,12 @@ settings can be applied. Any settings not included will be left as the default
 
 ### Example 1
 
-This example shows how to apply some of the available general settings to the 
+This example shows how to apply some of the available general settings to the
 specified web app
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -58,7 +59,7 @@ specified web app
         node localhost {
             SPWebAppGeneralSettings PrimaryWebAppGeneralSettings
             {
-                Url                    = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://exmaple.contoso.local"
                 TimeZone               = 76
                 Alerts                 = $true
                 RSS                    = $false

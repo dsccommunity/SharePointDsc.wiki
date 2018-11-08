@@ -12,9 +12,7 @@
 | **Description** | Write | string | The description of the property ||
 | **PolicySetting** | Write | string | The policy setting to apply to the property |Mandatory, Optin, Optout, Disabled|
 | **PrivacySetting** | Write | string | The privacy setting for the property |Public, Contacts, Organization, Manager, Private|
-| **MappingConnectionName** | Write | string | The name of the UPS connect to map this property to ||
-| **MappingPropertyName** | Write | string | The name of the property from the UPS connection to map to ||
-| **MappingDirection** | Write | string | The direction of the mapping, either Import or Export ||
+| **PropertyMappings** | Write | string[] | The details about the property mapping ||
 | **Length** | Write | uint32 | The length of the field ||
 | **DisplayOrder** | Write | uint32 | The display order to put the property in to the list at ||
 | **IsEventLog** | Write | boolean | Is this field used for event logging ||
@@ -32,6 +30,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource will create a property in a user profile service application. It
 creates, update or delete a property using the parameters that are passed in to
@@ -43,8 +42,6 @@ DisplayOrder needs to be 5005. If no DisplayOrder is added then SharePoint
 adds it as the last property of section X.
 
 Length is only relevant if Field type is "String".
-
-This Resource doesn't currently support removing existing user profile
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the user profile property is created.
@@ -58,44 +55,49 @@ app
 
 ```powershell
 
-    Configuration Example 
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
-            SPUserProfileProperty WorkEmailProperty
-            {
-                Name = "WorkEmail2"
-                Ensure = "Present"
-                UserProfileService = "User Profile Service Application"
-                DisplayName = "Work Email"
-                Type = "Email"
-                Description = "" #implementation isn't using it yet
-                PolicySetting = "Mandatory"
-                PrivacySetting = "Public"
-                MappingConnectionName = "contoso.com"
-                MappingPropertyName = "mail"
-                MappingDirection = "Import"
-                Length = 10
-                DisplayOrder =25 
-                IsEventLog =$false
-                IsVisibleOnEditor=$true
-                IsVisibleOnViewer = $true
-                IsUserEditable = $true
-                IsAlias = $false 
-                IsSearchable = $false 
-                TermStore = ""
-                TermGroup = ""
-                TermSet = "" 
-                UserOverridePrivacy = $false
-                PsDscRunAsCredential = $SetupAccount
-            }
+    node localhost {
+
+        SPUserProfileProperty WorkEmailProperty
+        {
+            Name                 = "WorkEmail2"
+            Ensure               = "Present"
+            UserProfileService   = "User Profile Service Application"
+            DisplayName          = "Work Email"
+            Type                 = "Email"
+            Description          = "" #implementation isn't using it yet
+            PolicySetting        = "Mandatory"
+            PrivacySetting       = "Public"
+            PropertyMappings     = @(
+                MSFT_SPUserProfilePropertyMapping {
+                    ConnectionName = "contoso.com"
+                    PropertyName   = "mail"
+                    Direction      = "Import"
+                }
+            )
+            Length               = 10
+            DisplayOrder         = 25
+            IsEventLog           = $false
+            IsVisibleOnEditor    = $true
+            IsVisibleOnViewer    = $true
+            IsUserEditable       = $true
+            IsAlias              = $false
+            IsSearchable         = $false
+            TermStore            = ""
+            TermGroup            = ""
+            TermSet              = ""
+            UserOverridePrivacy  = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -7,7 +7,7 @@
 | **Name** | Key | string | The name of the web application ||
 | **ApplicationPool** | Required | string | The name of the application pool to run this site in ||
 | **ApplicationPoolAccount** | Required | string | The name of the managed account to run the app pool with ||
-| **Url** | Required | string | The URL of the web application ||
+| **WebAppUrl** | Required | string | The URL of the web application ||
 | **AllowAnonymous** | Write | boolean | Should anonymous access be enabled for this web app ||
 | **UseClassic** | Write | boolean | Create the web application with Classic authentication (only used during creation of a new web application) ||
 | **DatabaseName** | Write | string | The name of the first content database to be created with this web app ||
@@ -21,6 +21,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for creating a web application within the local
 SharePoint farm. The resource will provision the web application with all of
@@ -64,7 +65,7 @@ This example shows how to create a new web application in the local farm
                 AllowAnonymous         = $false
                 DatabaseName           = "SP_Content_01"
                 DatabaseServer         = "SQL.contoso.local\SQLINSTANCE"
-                Url                    = "http://example.contoso.local"
+                WebAppUrl              = "http://example.contoso.local"
                 Port                   = 80
                 Ensure                 = "Present"
                 PsDscRunAsCredential   = $SetupAccount

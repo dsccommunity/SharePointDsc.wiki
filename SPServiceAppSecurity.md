@@ -14,6 +14,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to manage the sharing security settings of a specific
 service application. There are a number of approaches to how this can be
@@ -28,17 +29,63 @@ The "MembersToInclude" and "MembersToExclude" properties will allow you to
 control a specific set of users to add or remove, without changing any other
 members that are in the group already that may not be specified here, allowing
 
+NOTE:
+In order to specify Local Farm you can use the token "\{LocalFarm\}"
+as the username. The token is case sensitive.
+
+## Permission overview
+
+Available permissions for Administrators are Full Control except for these
+service applications:
+
+Secure Store Service Application:
+
+- Full Control
+- Create Target Application
+- Delete Target Application
+- Manage Target Application
+- All Target Applications
+
+User Profile Service Application:
+
+- Full Control
+- Manage Profiles
+- Manage Audiences
+- Manage Permissions
+- Retrieve People Data for Search Crawlers
+- Manage Social Data
+
+Search Service Application:
+
+- Full Control
+- Read (Diagnostics Pages Only)
+
+Permissions for Sharing Permissions are Full Control except for these
+service applications:
+
+Managed Metadata Service Application:
+
+- Read Access to Term Store
+- Read and Restricted Write Access to Term Store
+- Full Access to Term Store
+
+NOTE:
+Multiple permissions can be specified for each principal. Full Control
+will include all other permissions. It is not required to specify all
+available permissions if Full Control is specified.
+
 ## Examples
 
 ### Example 1
 
-This example shows how full control permission can be given to the farm 
-account and service app pool account to the user profile service app's 
+This example shows how full control permission can be given to the farm
+account and service app pool account to the user profile service app's
 sharing permission.
+It also shows granting access to specific areas to a user.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -50,12 +97,16 @@ sharing permission.
         node localhost {
             $membersToInclude = @()
             $membersToInclude += MSFT_SPServiceAppSecurityEntry {
-                                    Username    = "CONTOSO\SharePointFarmAccount"
-                                    AccessLevel = "Full Control"
+                                    Username     = "CONTOSO\SharePointFarmAccount"
+                                    AccessLevels = @("Full Control")
                                 }
             $membersToInclude += MSFT_SPServiceAppSecurityEntry {
-                                    Username    = "CONTOSO\SharePointServiceApps"
-                                    AccessLevel = "Full Control"
+                                    Username     = "CONTOSO\SharePointServiceApps"
+                                    AccessLevels = @("Full Control")
+                                }
+            $membersToInclude += MSFT_SPServiceAppSecurityEntry {
+                                    Username     = "CONTOSO\User1"
+                                    AccessLevels = @("Manage Profiles", "Manage Social Data")
                                 }
             SPServiceAppSecurity UserProfileServiceSecurity
             {
@@ -63,7 +114,41 @@ sharing permission.
                 SecurityType         = "SharingPermissions"
                 MembersToInclude     = $membersToInclude
                 MembersToExclude     = @("CONTOSO\BadAccount1", "CONTOSO\BadAccount2")
-                PsDscRunAsCredential = $SetupAccount 
+                PsDscRunAsCredential = $SetupAccount
+            }
+        }
+    }
+```
+
+### Example 2
+
+This example shows how to use the local farm token to grant
+full control permission to the local farm to the
+user profile service app's sharing permission.
+
+```powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            $members = @()
+            $members += MSFT_SPServiceAppSecurityEntry {
+                                    Username     = "{LocalFarm}"
+                                    AccessLevels = @("Full Control")
+                                }
+            SPServiceAppSecurity UserProfileServiceSecurity
+            {
+                ServiceAppName       = "User Profile Service Application"
+                SecurityType         = "SharingPermissions"
+                Members              = $members
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application to set blocked file types for ||
+| **WebAppUrl** | Key | string | The URL of the web application to set blocked file types for ||
 | **Blocked** | write | string[] | This is a fixed list to use for blocked file types in this web app ||
 | **EnsureBlocked** | write | string[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list ||
 | **EnsureAllowed** | write | string[] | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list ||
@@ -13,6 +13,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for controlling the blocked file type setting on a
 specific web application. It has two modes of operation, the first is to use
@@ -30,13 +31,13 @@ leave the full list as it is otherwise, whereas the blocked property resets
 
 ### Example 1
 
-This example shows how to ensure that specific file types are always blocked while 
+This example shows how to ensure that specific file types are always blocked while
 others will always be allowed. Any file types not mentioned in this config will be
 able to be managed manually.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -48,7 +49,7 @@ able to be managed manually.
         node localhost {
             SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
             {
-                Url                    = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://exmaple.contoso.local"
                 EnsureBlocked          = @("exe", "dll", "msi")
                 EnsureAllowed          = @("pdf", "docx", "xlsx")
                 PsDscRunAsCredential   = $SetupAccount
@@ -64,7 +65,7 @@ specifically matches this list.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -76,7 +77,7 @@ specifically matches this list.
         node localhost {
             SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
             {
-                Url                    = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://exmaple.contoso.local"
                 Blocked                = @("exe", "dll", "msi")
                 PsDscRunAsCredential   = $SetupAccount
             }

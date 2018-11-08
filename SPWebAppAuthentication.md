@@ -15,6 +15,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for configuring the authentication on a web
 application within the local SharePoint farm. The resource is able to

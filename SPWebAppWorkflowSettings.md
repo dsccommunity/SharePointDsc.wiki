@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application ||
+| **WebAppUrl** | Key | string | The URL of the web application ||
 | **ExternalWorkflowParticipantsEnabled** | Write | boolean | Are external workflow participants enabled in the web app ||
 | **UserDefinedWorkflowsEnabled** | Write | boolean | Are user defined workflows enabled in this web app ||
 | **EmailToNoPermissionWorkflowParticipantsEnable** | Write | boolean | Are documents sent via email to external participants of workflow ||
@@ -13,6 +13,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for setting web application settings that are
 found under the "workflow settings" screen in central admin. The web
@@ -28,7 +29,7 @@ This example shows how to apply workflow settings to the specific web applicatio
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -40,7 +41,7 @@ This example shows how to apply workflow settings to the specific web applicatio
         node localhost {
             SPWebAppWorkflowSettings PrimaryWebAppWorkflowSettings
             {
-                Url                                           = "Shttp://exmaple.contoso.local"
+                WebAppUrl                                     = "Shttp://exmaple.contoso.local"
                 ExternalWorkflowParticipantsEnabled           = $false
                 EmailToNoPermissionWorkflowParticipantsEnable = $false
                 PsDscRunAsCredential                          = $SetupAccount

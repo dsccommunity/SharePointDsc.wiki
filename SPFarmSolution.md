@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | string | The filename of the WSP package ||
 | **LiteralPath** | Required | string | The full path to the WSP file ||
-| **WebApplications** | Write | string[] | A list of the web applications to deploy this to ||
+| **WebAppUrls** | Write | string[] | A list of the web applications to deploy this to ||
 | **Ensure** | Write | string | Present if the WSP should be deployed, or Absent if it should be removed |Present, Absent|
 | **Version** | Write | string | The version of the package that is being modified ||
 | **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm ||
@@ -16,6 +16,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to make sure that a specific farm solution is either
 present or absent in a farm. The solution can be deployed to one or more web
@@ -31,11 +32,11 @@ parameter, the solution is deployed.
 
 ### Example 1
 
-This example shows how to deploy a WSP to specific web applications. 
+This example shows how to deploy a WSP to specific web applications.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -51,7 +52,7 @@ This example shows how to deploy a WSP to specific web applications.
                 LiteralPath          = "C:\src\MySolution.wsp"
                 Ensure               = "Present"
                 Version              = "1.0.0"
-                WebApplications      = @("http://collaboration", "http://mysites")
+                WebAppUrls           = @("http://collaboration", "http://mysites")
                 PsDscRunAsCredential = $SetupAccount
             }
         }

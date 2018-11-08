@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application or site collection to configure ||
+| **WebAppUrl** | Key | string | The URL of the web application or site collection to configure ||
 | **SettingsScope** | Required | string | Define the scope of the configuration - either WebApplication or SiteCollection |WebApplication, SiteCollection|
 | **AllowSharePointDesigner** | Write | Boolean | Allow the use of SharePoint Designer ||
 | **AllowDetachPagesFromDefinition** | Write | Boolean | Allow pages to be un-ghosted by SharePoint Designer ||
@@ -18,6 +18,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to set the SharePoint Designer settings for the local
 farm or site collections. These settings will be used to control if users are
@@ -40,12 +41,12 @@ Consider implementing PowerShell v5 and switching to the PsDscRunAsCredential
 
 ### Example 1
 
-This example applies settings to disable SharePoint Designer access to the 
+This example applies settings to disable SharePoint Designer access to the
 specified web application.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -57,7 +58,7 @@ specified web application.
         node localhost {
             SPDesignerSettings MainWebAppSPDSettings
             {
-                Url                                     = "https://intranet.sharepoint.contoso.com"
+                WebAppUrl                               = "https://intranet.sharepoint.contoso.com"
                 SettingsScope                           = "WebApplication"
                 AllowSharePointDesigner                 = $false
                 AllowDetachPagesFromDefinition          = $false

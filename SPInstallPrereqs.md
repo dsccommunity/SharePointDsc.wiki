@@ -4,7 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **InstallerPath** | Key | String | The full path to prerequisiteinstaller.exe ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
+| **InstallerPath** | Required | String | The full path to prerequisiteinstaller.exe ||
 | **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not ||
 | **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update ||
 | **SQLNCli** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
@@ -23,11 +24,14 @@
 | **KB3092423** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
 | **ODBC** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
 | **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
+| **DotNet472** | Write | String | The path to the installer for this prerequisite (SP2019 only) ||
+| **MSVCRT141** | Write | String | The path to the installer for this prerequisite (SP2019 only) ||
 | **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported |Present, Absent|
 
 ## Description
 
 **Type:** Common
+**Requires CredSSP:** No
 
 This resource is responsible for ensuring the installation of all SharePoint
 prerequisites. It makes use of the PrerequisiteInstaller.exe file that is part
@@ -73,6 +77,8 @@ https://technet.microsoft.com/library/a88d3f72-7ac3-4f08-b302-c4ca0a796268%28v=o
 SharePoint 2016:
 https://technet.microsoft.com/en-us/library/cc262485(v=office.16).aspx#section5
 
+SharePoint 2019:
+
 ## Examples
 
 ### Example 1
@@ -82,7 +88,7 @@ online mode, looking to download all prerequisites from the internet.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -94,6 +100,7 @@ online mode, looking to download all prerequisites from the internet.
         node localhost {
             SPInstallPrereqs InstallPrerequisites
             {
+                IsSingleInstance  = "Yes"
                 InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
                 OnlineMode        = $true
             }
@@ -108,7 +115,7 @@ offline mode, running all prerequisite installations from the specified paths.
 
 ```powershell
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -120,6 +127,7 @@ offline mode, running all prerequisite installations from the specified paths.
         node localhost {
             SPInstallPrereqs InstallPrerequisites
             {
+                IsSingleInstance  = "Yes"
                 InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
                 OnlineMode        = $false
                 SXSpath          = "c:\SPInstall\Windows2012r2-SXS"
@@ -141,7 +149,7 @@ offline mode, running all prerequisite installations from the specified paths.
 
 ### Example 3
 
-This module will install the prerequisites for SharePoint 2016. This resource will run in
+This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
 ```powershell
@@ -158,6 +166,7 @@ offline mode, running all prerequisite installations from the specified paths.
         node localhost {
             SPInstallPrereqs InstallPrerequisites
             {
+                IsSingleInstance  = "Yes"
                 InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
                 OnlineMode        = $false
                 SXSpath           = "C:\SPInstall\Windows2012r2-SXS"

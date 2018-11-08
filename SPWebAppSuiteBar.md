@@ -9,30 +9,30 @@
 | **SuiteNavBrandingLogoTitle** | Write | String | SP2016+: Alternative text for the Suite Bar Logo ||
 | **SuiteNavBrandingLogoUrl** | Write | String | SP2016+: URL of the logo for the Suite Bar ||
 | **SuiteNavBrandingText** | Write | String | SP2016+: Text to display at the left hand side of the suite bar ||
-| **SuiteBarBrandingElementHtml** | Write | String | SP2013: HTML to inject in the left hand-side of the Suite Bar ||
+| **SuiteBarBrandingElementHtml** | Write | String | SP2013+: HTML to inject in the left hand-side of the Suite Bar ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is used to set the Suite Bar branding for web
 applications. It supports both the SharePoint 2013 and SharePoint
-2016 ways of branding the suite bar.
+2016/2019 ways of branding the suite bar.
 
 Requirements:
-For SharePoint 2013, only the SuiteBarBrandingElementHtml
-should be specified, whereas for SharePoint 2016, only one
-or all of SuiteNavBrandingLogoNavigationUrl,
-SuiteNavBrandingLogoTitle, SuiteNavBrandingLogoUrl or
-SuiteNavBrandingText should be.
+For SharePoint 2013, only the SuiteBarBrandingElementHtml should
+be specified, whereas for SharePoint 2016/2019, all properties
+are supported. Note that SuiteBarBrandingElementHtml has no
+effect unless using a SharePoint 2013 master page.
 
 ## Examples
 
 ### Example 1
 
 This example sets the branding for the suite bar of a given
-Web Application in SharePoint 2016.
+Web Application in SharePoint 2016/2019.
 
 ```powershell
 

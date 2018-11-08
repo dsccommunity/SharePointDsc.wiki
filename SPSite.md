@@ -17,11 +17,14 @@
 | **SecondaryEmail** | Write | string | The secondary site collection admin email address ||
 | **SecondaryOwnerAlias** | Write | string | The secondary site collection admin username ||
 | **Template** | Write | string | The template to apply to the site collection ||
+| **CreateDefaultGroups** | Write | boolean | Create the default site groups in the site collection ||
+| **AdministrationSiteType** | Write | string | Specifies the type of the site collection: Regular site or tenant administration site |TenantAdministration, None|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource will provision a site collection to the current farm, based on
 the settings that are passed through. These settings map to the New-SPSite
@@ -38,6 +41,15 @@ IIS site and prevent the site from listening for the URL of the Host Header
 Site Collection.
 If you want to change the IIS website binding settings, please use the xWebsite
 resource in the xWebAdministration module.
+
+NOTE2:
+The CreateDefaultGroups parameter is only used for creating default site
+groups. It will not remove or change the default groups if they already exist.
+
+NOTE3:
+AdministrationSiteType is used in combination with the resource
+SPWebAppClientCallableSettings. The required proxy library must be configured
+before the administration site type has any effect.
 
 ## Examples
 
@@ -94,6 +106,36 @@ This example creates a site collection with the provided details
                 Name                     = "Team Sites"
                 Template                 = "STS#0"
                 QuotaTemplate            = "Teamsite"
+                PsDscRunAsCredential     = $SetupAccount
+            }
+        }
+    }
+```
+
+### Example 3
+
+This example creates a site collection with the provided details
+
+```powershell
+
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSite TeamSite
+            {
+                Url                      = "http://sharepoint.contoso.com"
+                OwnerAlias               = "CONTOSO\ExampleUser"
+                HostHeaderWebApplication = "http://spsites.contoso.com"
+                Name                     = "Team Sites"
+                Template                 = "STS#0"
+                AdministrationSiteType   = "TenantAdministration"
                 PsDscRunAsCredential     = $SetupAccount
             }
         }

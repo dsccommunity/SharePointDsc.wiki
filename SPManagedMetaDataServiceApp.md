@@ -14,11 +14,14 @@
 | **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) ||
 | **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) ||
 | **Languages** | Write | UInt32[] | The LCIDs of the working languages (only set when the app is provisioned) ||
+| **ContentTypePushdownEnabled** | Write | boolean | Specifies that existing instances of changed content types in subsites and libraries will be updated. ||
+| **ContentTypeSyndicationEnabled** | Write | boolean | Specifies that this connection will provide access to the content types that are associated with the managed metadata service application. ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 Creates a managed metadata service application. The application pool property
 specifies which application pool it should use, and will reset the application
@@ -34,6 +37,9 @@ The content type hub url will be set or reset.
 
 The language settings (default and working) are only changed if they are part of
 the bound parameters. Otherwise they will not be altered.
+
+ContentTypePushdownEnabled and ContentTypeSyndicationEnabled will only be altered
+if they are part of the bound parameters.
 
 ## Examples
 
@@ -189,6 +195,38 @@ Configuration Example
             DatabaseServer       = "SQL.contoso.local"
             DatabaseName         = "SP_ManagedMetadata"
             ContentTypeHubUrl    = "http://contoso.sharepoint.com/sites/ct"
+        }
+    }
+}
+```
+
+### Example 6
+
+This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
+and also include a specific list of users to be the term store administrators.
+
+```powershell
+
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                          = "Managed Metadata Service Application"
+            PSDscRunAsCredential          = $SetupAccount
+            ApplicationPool               = "SharePoint Service Applications"
+            DatabaseServer                = "SQL.contoso.local"
+            DatabaseName                  = "SP_ManagedMetadata"
+            ContentTypeHubUrl             = "http://contoso.sharepoint.com/sites/ct"
+            ContentTypePushdownEnabled    = $true
+            ContentTypeSyndicationEnabled = $true
         }
     }
 }

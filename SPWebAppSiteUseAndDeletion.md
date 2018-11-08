@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web application ||
+| **WebAppUrl** | Key | string | The URL of the web application ||
 | **SendUnusedSiteCollectionNotifications** | Write | boolean | Should emails be sent to notify site owners of unused site collections ||
 | **UnusedSiteNotificationPeriod** | Write | uint32 | How many days should pass before a site is flagged as unused ||
 | **AutomaticallyDeleteUnusedSiteCollections** | Write | boolean | Should unused site collection be automatically deleted ||
@@ -14,6 +14,7 @@
 ## Description
 
 **Type:** Distributed
+**Requires CredSSP:** No
 
 This resource is responsible for controlling the Site Use and Deletion
 settings on a specific web application. You can enable or disable the Site Use
@@ -40,7 +41,7 @@ This example shows how to apply site use and deletion settings to the specified 
         node localhost {
             SPWebAppSiteUseAndDeletion ConfigureSiteUseAndDeletion
             {
-                Url                                      = "http://example.contoso.local"
+                WebAppUrl                                = "http://example.contoso.local"
                 SendUnusedSiteCollectionNotifications    = $true
                 UnusedSiteNotificationPeriod             = 90
                 AutomaticallyDeleteUnusedSiteCollections = $true

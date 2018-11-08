@@ -25,8 +25,10 @@ The logic behind this is explained on the page "[Remote sessions and the Install
 
 #### Supported SharePoint versions
 
-SharePointDsc currently supports SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2008 R2, Windows Server 2012 or Windows Server 2012 R2.
-It also supports SharePoint Server 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2016 TP4 (or higher).
+SharePointDsc currently supports:
+- SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2008 R2, Windows Server 2012 or Windows Server 2012 R2.
+- SharePoint Server 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2019.
+- SharePoint Server 2019 RTM (or higher) running on either Windows Server 2016 or Windows Server 2019.
 
 For SharePoint 2013 to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is also required. If you are installing SharePoint via the DSC resources, you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation.
 
@@ -61,9 +63,10 @@ Utility Components are components that do not generate an artefact per say. Thei
 The SharePointDsc module includes the following DSC resources
 
 - [SPAccessServiceApp](SPAccessServiceApp) ** Distributed **
+- [SPAccessServices2010](SPAccessServices2010) ** Distributed **
 - [SPAlternateUrl](SPAlternateUrl) ** Distributed **
 - [SPAntivirusSettings](SPAntivirusSettings) ** Distributed **
-- [SPAppCatalog](SPAppCatalog) ** Distributed **
+- [SPAppCatalog](SPAppCatalog) ** Distributed ** Requires CredSSP **
 - [SPAppDomain](SPAppDomain) ** Distributed **
 - [SPAppManagementServiceApp](SPAppManagementServiceApp) ** Distributed **
 - [SPAppStoreSettings](SPAppStoreSettings) ** Distributed **
@@ -72,13 +75,12 @@ The SharePointDsc module includes the following DSC resources
 - [SPCacheAccounts](SPCacheAccounts) ** Distributed **
 - [SPConfigWizard](SPConfigWizard) ** Utility **
 - [SPContentDatabase](SPContentDatabase) ** Distributed **
-- [SPCreateFarm](SPCreateFarm) ** Deprecated **
 - [SPDatabaseAAG](SPDatabaseAAG) ** Distributed **
 - [SPDesignerSettings](SPDesignerSettings) ** Distributed **
 - [SPDiagnosticLoggingSettings](SPDiagnosticLoggingSettings) ** Distributed **
 - [SPDiagnosticsProvider](SPDiagnosticsProvider) ** Distributed **
-- [SPDistributedCacheService](SPDistributedCacheService) ** Specific **
 - [SPDistributedCacheClientSettings](SPDistributedCacheClientSettings) ** Distributed **
+- [SPDistributedCacheService](SPDistributedCacheService) ** Specific **
 - [SPExcelServiceApp](SPExcelServiceApp) ** Distributed **
 - [SPFarm](SPFarm) ** Specific **
 - [SPFarmAdministrators](SPFarmAdministrators) ** Distributed **
@@ -91,7 +93,6 @@ The SharePointDsc module includes the following DSC resources
 - [SPInstallLanguagePack](SPInstallLanguagePack) ** Common **
 - [SPInstallPrereqs](SPInstallPrereqs) ** Common **
 - [SPIrmSettings](SPIrmSettings) ** Distributed **
-- [SPJoinFarm](SPJoinFarm) ** Deprecated **
 - [SPLogLevel](SPLogLevel) ** Distributed **
 - [SPMachineTranslationServiceApp](SPMachineTranslationServiceApp) ** Distributed **
 - [SPManagedAccount](SPManagedAccount) ** Distributed **
@@ -103,6 +104,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPOutgoingEmailSettings](SPOutgoingEmailSettings) ** Distributed **
 - [SPPasswordChangeSettings](SPPasswordChangeSettings) ** Distributed **
 - [SPPerformancePointServiceApp](SPPerformancePointServiceApp) ** Distributed **
+- [SPPowerPointAutomationServiceApp](SPPowerPointAutomationServiceApp) ** Distributed **
 - [SPProductUpdate](SPProductUpdate) ** Common **
 - [SPProjectServerAdditionalSettings](SPProjectServerAdditionalSettings) ** Distributed **
 - [SPProjectServerADResourcePoolSync](SPProjectServerADResourcePoolSync) ** Distributed **
@@ -124,11 +126,14 @@ The SharePointDsc module includes the following DSC resources
 - [SPSearchCrawlRule](SPSearchCrawlRule) ** Distributed **
 - [SPSearchFileType](SPSearchFileType) ** Distributed **
 - [SPSearchIndexPartition](SPSearchIndexPartition) ** Distributed **
+- [SPSearchManagedProperty](SPSearchManagedProperty) ** Distributed **
+- [SPSearchMetadataCategory](SPSearchMetadataCategory) ** Distributed **
 - [SPSearchResultSource](SPSearchResultSource) ** Distributed **
 - [SPSearchServiceApp](SPSearchServiceApp) ** Distributed **
 - [SPSearchTopology](SPSearchTopology) ** Distributed **
 - [SPSecureStoreServiceApp](SPSecureStoreServiceApp) ** Distributed **
 - [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig) ** Distributed **
+- [SPSelfServiceSiteCreation](SPSelfServiceSiteCreation) ** Distributed **
 - [SPServiceAppPool](SPServiceAppPool) ** Distributed **
 - [SPServiceAppProxyGroup](SPServiceAppProxyGroup) ** Distributed **
 - [SPServiceAppSecurity](SPServiceAppSecurity) ** Distributed **
@@ -143,17 +148,19 @@ The SharePointDsc module includes the following DSC resources
 - [SPTimerJobState](SPTimerJobState) ** Distributed **
 - [SPTrustedIdentityTokenIssuer](SPTrustedIdentityTokenIssuer) ** Distributed **
 - [SPTrustedIdentityTokenIssuerProviderRealms](SPTrustedIdentityTokenIssuerProviderRealms) ** Distributed **
+- [SPTrustedRootAuthority](SPTrustedRootAuthority) ** Distributed **
 - [SPUsageApplication](SPUsageApplication) ** Distributed **
 - [SPUserProfileProperty](SPUserProfileProperty) ** Distributed **
 - [SPUserProfileSection](SPUserProfileSection) ** Distributed **
-- [SPUserProfileServiceApp](SPUserProfileServiceApp) ** Distributed **
+- [SPUserProfileServiceApp](SPUserProfileServiceApp) ** Distributed ** Requires CredSSP **
 - [SPUserProfileServiceAppPermissions](SPUserProfileServiceAppPermissions) ** Distributed **
 - [SPUserProfileSyncConnection](SPUserProfileSyncConnection) ** Distributed **
-- [SPUserProfileSyncService](SPUserProfileSyncService) ** Specific **
+- [SPUserProfileSyncService](SPUserProfileSyncService) ** Specific ** Requires CredSSP **
 - [SPVisioServiceApp](SPVisioServiceApp) ** Distributed **
 - [SPWeb](SPWeb) ** Distributed **
 - [SPWebAppAuthentication](SPWebAppAuthentication) ** Distributed **
 - [SPWebAppBlockedFileTypes](SPWebAppBlockedFileTypes) ** Distributed **
+- [SPWebAppClientCallableSettings](SPWebAppClientCallableSettings) ** Distributed **
 - [SPWebAppGeneralSettings](SPWebAppGeneralSettings) ** Distributed **
 - [SPWebApplication](SPWebApplication) ** Distributed **
 - [SPWebApplicationAppDomain](SPWebApplicationAppDomain) ** Distributed **
@@ -161,6 +168,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPWebAppPeoplePickerSettings](SPWebAppPeoplePickerSettings) ** Distributed **
 - [SPWebAppPermissions](SPWebAppPermissions) ** Distributed **
 - [SPWebAppPolicy](SPWebAppPolicy) ** Distributed **
+- [SPWebAppPropertyBag](SPWebAppPropertyBag) ** Distributed **
 - [SPWebAppProxyGroup](SPWebAppProxyGroup) ** Distributed **
 - [SPWebAppSiteUseAndDeletion](SPWebAppSiteUseAndDeletion) ** Distributed **
 - [SPWebAppSuiteBar](SPWebAppSuiteBar) ** Distributed **
