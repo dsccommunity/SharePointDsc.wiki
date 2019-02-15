@@ -1,6 +1,6 @@
 Setting up Central Administration on HTTPS is still not a straight forward process. Here, we describe one way to accomplish this using DSC with a choice of a couple of workarounds to ensure it stays configured properly. Starting in SharePoint 2016, the PowerShell cmdlet New-SPCentralAdministration added support for a -SecureSocketsLayer argument to initialize CA with HTTPS. This cmdlet still does not, however, support specifying a hostname to use with SNI to avoid conflicts with creating web applications on the same IP/port in IIS. So we're going to use DSC to create our farm with CA on HTTP using a high port like 9999 and then later (after creating our web apps) update the IIS binding to HTTPS with a hostname using SNI and update the AAM in SharePoint.
 
-For the code, please see the [SharePoint.SSL.ps1](https://github.com/PowerShell/SharePointDsc/blob/feature-central-admin-ssl/Modules/SharePointDsc/Examples/Small%20Farm/SharePoint.SSL.ps1) example in the Examples/Small Farm folder.
+For the code, please see the [SharePoint.SSL.ps1](https://github.com/PowerShell/SharePointDsc/blob/dev/Modules/SharePointDsc/Examples/Small%20Farm/SharePoint.SSL.ps1) example in the Examples/Small Farm folder.
 
 ### Workarounds
 
