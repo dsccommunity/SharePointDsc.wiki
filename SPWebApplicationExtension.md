@@ -35,7 +35,6 @@ enabled web application externsion.
 This example shows how to create a new web application extension in the local farm
 
 ```powershell
-
     Configuration Example
     {
         param(

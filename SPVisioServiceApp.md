@@ -29,8 +29,7 @@ parameter, the service application is provisioned.
 This example shows how to create a new visio services service app in the local farm
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -42,9 +41,9 @@ This example shows how to create a new visio services service app in the local f
         node localhost {
             SPVisioServiceApp VisioServices
             {
-                Name = "Visio Graphics Service Application"
-                ApplicationPool = "SharePoint Web Services"
-                InstallAccount  = $SetupAccount
+                Name                 = "Visio Graphics Service Application"
+                ApplicationPool      = "SharePoint Web Services"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -57,8 +56,7 @@ The ApplicationPool property is still requried but is not used when removing, so
 the value used here doesn't matter.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -70,10 +68,10 @@ the value used here doesn't matter.
         node localhost {
             SPVisioServiceApp VisioServices
             {
-                Name = "Visio Graphics Service Application"
-                ApplicationPool = "n/a"
-                Ensure = "Absent"
-                InstallAccount  = $SetupAccount
+                Name                 = "Visio Graphics Service Application"
+                ApplicationPool      = "n/a"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

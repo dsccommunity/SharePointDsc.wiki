@@ -30,7 +30,6 @@ mode and for Project Server 2016 only.
 This example shows how to create a group with a specific list of members in a PWA site
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -61,7 +60,6 @@ Configuration Example
 This example shows how to create a PWA group mapped to a group in AD
 
 ```powershell
-
 Configuration Example 
 {
     param(

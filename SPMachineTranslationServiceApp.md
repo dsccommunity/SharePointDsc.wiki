@@ -33,7 +33,6 @@ parameter, the service application is provisioned.
 This example shows how to deploy the SP Machine Translation Service App to the local SharePoint farm.
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -62,7 +61,6 @@ Configuration Example
 This example shows how to remove the SP Machine Translation Service App to the local SharePoint farm.
 
 ```powershell
-
 Configuration Example 
 {
     param(

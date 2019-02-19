@@ -30,7 +30,6 @@ parameter, the Metadata Category is created.
 This example shows how to create a new Search Metadata Category, using the required parameters
 
 ```powershell
-
     Configuration Example
     {
         param(

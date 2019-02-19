@@ -55,6 +55,10 @@ This does however mean that CredSSP is required, which has some security
 implications. More information about these risks can be found at:
 http://www.powershellmagazine.com/2014/03/06/accidental-sabotage-beware-of-credssp/
 
+NOTE2:
+You should always specify the MySiteHostLocation parameter. Currently this is not
+a required parameter, but will be as of SharePointDsc v4.0.
+
 ## Examples
 
 ### Example 1
@@ -62,7 +66,6 @@ http://www.powershellmagazine.com/2014/03/06/accidental-sabotage-beware-of-creds
 This example adds a new user profile service application to the local farm
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -97,7 +100,6 @@ This example adds a new user profile service application to the local farm
 This example adds a new user profile service application to the local farm
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -137,7 +139,6 @@ This example adds a new user profile service application to the local farm
 This example adds a new user profile service application to the local farm
 
 ```powershell
-
     Configuration Example
     {
         param(

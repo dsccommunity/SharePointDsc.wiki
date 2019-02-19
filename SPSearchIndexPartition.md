@@ -38,7 +38,6 @@ actual index component.
 This example adds an extra search partition to the local farms topology
 
 ```powershell
-
     Configuration Example 
     {
         param(

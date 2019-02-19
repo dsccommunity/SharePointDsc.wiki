@@ -37,7 +37,6 @@ https://technet.microsoft.com/en-us/library/gg602075(v=office.15).aspx#section3
 This example shows how to configure the people picker settings on the specified web application
 
 ```powershell
-
     Configuration Example
     {
         param(

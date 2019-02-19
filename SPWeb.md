@@ -35,7 +35,6 @@ parameter, the web is created.
 This example deploys a subsite in a specific location
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -67,7 +66,6 @@ This example deploys a subsite in a specific location and enables
 access requests for this web
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -101,7 +99,6 @@ This example deploys a subsite in a specific location and disables
 access requests for this web
 
 ```powershell
-
     Configuration Example 
     {
         param(

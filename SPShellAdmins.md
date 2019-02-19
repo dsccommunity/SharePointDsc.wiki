@@ -63,7 +63,6 @@ This example gives admin access to the specified users for the local farm as wel
 all content databases in the local farm.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -90,7 +89,6 @@ This example gives admin access to the specified users for the local farm as wel
 all content databases in the local farm.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -127,7 +125,6 @@ well as all content databases in the local farm, with the exception of database
 WSS_Content_Portal.
 
 ```powershell
-
     Configuration Example
     {
         param(

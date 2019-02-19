@@ -44,7 +44,6 @@ This example shows how to configure the blob cache settings on the local server 
 specified web application and zone 
 
 ```powershell
-
     Configuration Example 
     {
         param(

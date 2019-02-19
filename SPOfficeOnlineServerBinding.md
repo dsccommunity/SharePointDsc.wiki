@@ -35,7 +35,6 @@ This example shows how to create bindings to the internal-https zone for the
 local SharePoint farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -62,7 +61,6 @@ This example shows how to remove bindings from the internal-http zone for the
 local SharePoint farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(

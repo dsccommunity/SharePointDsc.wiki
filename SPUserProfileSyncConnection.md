@@ -8,14 +8,15 @@
 | **Forest** | Required | string | The name of the AD forest to read from ||
 | **UserProfileService** | Required | string | The name of the user profile service that this connection is attached to ||
 | **ConnectionCredentials** | Required | PSCredential | The credentials to connect to Active Directory with ||
-| **IncludedOUs** | Required | string[] | A list of the OUs to import users from ||
-| **ExcludedOUs** | Write | string[] | A list of the OUs to ignore users from ||
+| **IncludedOUs** | Required | string[] | A list of the OUs to import users from. For SharePoint 2016/2019 existing OUs will not be removed if not included in this list. Use ExludedOUs for removing OUs in SharePoint 2016/2019 ||
+| **ExcludedOUs** | Write | string[] | A list of the OUs to ignore users from. For SharePoint 2016/2019 matching existing OUs to include are removed. ||
 | **Server** | Write | string | The specific AD server to connect to ||
 | **Port** | Write | uint32 | The specific port to connect to ||
 | **UseSSL** | Write | boolean | Should SSL be used for the connection ||
 | **UseDisabledFilter** | Write | boolean | Should disabled accounts be filtered ||
-| **Force** | Write | boolean | Set to true to run the set method on every call to this resource ||
+| **Force** | Write | boolean | Set to true to run the set method on every call to this resource. Only has effect on SharePoint 2013 ||
 | **ConnectionType** | Write | string | The type of the connection - currently only Active Directory is supported |ActiveDirectory, BusinessDataCatalog|
+| **Ensure** | Write | string | Present if the connection should exist, absent if it should not |Present, Absent|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
@@ -28,6 +29,13 @@ is in place and that it is configured accordingly to its definition
 
 This resource currently supports AD only.
 
+Force only works with SharePoint 2013. For SharePoint 2016/2019
+the resource is not able to remove existing OUs.
+You will have to use the ExcludedOUs for this. This means you need
+to know which OUs to remove. If any extra OUs exists after the
+configuration has run the test method will report the resource not
+in desired state.
+
 ## Examples
 
 ### Example 1
@@ -36,7 +44,6 @@ This example adds a new user profile sync connection to the specified user
 profile service app
 
 ```powershell
-
     Configuration Example 
     {
         param(

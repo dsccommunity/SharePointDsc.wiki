@@ -24,7 +24,6 @@ and Office apps.
 This example shows how to configure the AppCatalog in the farm
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -50,7 +49,6 @@ This example shows how to configure the AppCatalog in the farm
 This example shows how to configure the AppCatalog in the farm
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -77,7 +75,6 @@ This example shows how to configure the AppCatalog in the farm
 This example shows how to configure the AppCatalog in the farm
 
 ```powershell
-
     Configuration Example 
     {
         param(

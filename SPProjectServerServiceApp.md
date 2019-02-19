@@ -48,8 +48,7 @@ This example shows how to create a new project server services service app
 in the local farm
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -61,9 +60,9 @@ in the local farm
         node localhost {
             SPProjectServerServiceApp ProjectServiceApp
             {
-                Name = "Project Server Service Application"
-                ApplicationPool = "SharePoint Web Services"
-                InstallAccount  = $SetupAccount
+                Name                 = "Project Server Service Application"
+                ApplicationPool      = "SharePoint Web Services"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -76,8 +75,7 @@ The ApplicationPool property is still required but is not used when removing, so
 the value used here doesn't matter.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -89,10 +87,10 @@ the value used here doesn't matter.
         node localhost {
             SPProjectServerServiceApp ProjectServiceApp
             {
-                Name = "Project Server Service Application"
-                ApplicationPool = "n/a"
-                Ensure = "Absent"
-                InstallAccount  = $SetupAccount
+                Name                 = "Project Server Service Application"
+                ApplicationPool      = "n/a"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

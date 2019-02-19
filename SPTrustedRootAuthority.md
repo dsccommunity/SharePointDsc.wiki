@@ -26,7 +26,6 @@ work.
 This example deploys a SP Trusted Root Authority to the local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -53,7 +52,6 @@ This example deploys a SP Trusted Root Authority to the local farm.
 This example removes a SP Trusted Root Authority from the local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(

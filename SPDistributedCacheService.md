@@ -49,8 +49,7 @@ also setting the rules in Windows firewall to allow communication with
 other cache hosts.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -65,7 +64,7 @@ other cache hosts.
                 Name                 = "AppFabricCachingService"
                 CacheSizeInMB        = 8192
                 ServiceAccount       = "DEMO\ServiceAccount"
-                InstallAccount       = $SetupAccount
+                PsDscRunAsCredential = $SetupAccount
                 CreateFirewallRules  = $true
             }
         }
@@ -75,13 +74,12 @@ other cache hosts.
 ### Example 2
 
 This example applies the distributed cache service to the current server,
-but will not apply the rules to allow it to communicate with other cache 
+but will not apply the rules to allow it to communicate with other cache
 hosts to the Windows Firewall. Use this approach if you have an alternate
 firewall solution.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -96,7 +94,7 @@ firewall solution.
                 Name                 = "AppFabricCachingService"
                 CacheSizeInMB        = 8192
                 ServiceAccount       = "DEMO\ServiceAccount"
-                InstallAccount       = $SetupAccount
+                PsDscRunAsCredential = $SetupAccount
                 CreateFirewallRules  = $false
             }
         }
@@ -107,13 +105,12 @@ firewall solution.
 
 This example applies the distributed cache service to both "server1" and
 "server2". The ServerProvisionOrder will ensure that it applies it to
-server1 first and then server2, making sure they don't both attempt to 
+server1 first and then server2, making sure they don't both attempt to
 create the cache at the same time, resuling in errors.
 
 Note: Do not allow plain text passwords in production environments.
 
 ```powershell
-
     $ConfigurationData = @{
         AllNodes = @(
             @{
@@ -127,7 +124,7 @@ Note: Do not allow plain text passwords in production environments.
         )
     }
 
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -135,8 +132,8 @@ Note: Do not allow plain text passwords in production environments.
             $SetupAccount
         )
         Import-DscResource -ModuleName SharePointDsc
-        
-        node "Server1" 
+
+        node "Server1"
         {
             SPDistributedCacheService EnableDistributedCache
             {
@@ -145,7 +142,7 @@ Note: Do not allow plain text passwords in production environments.
                 ServiceAccount       = "DEMO\ServiceAccount"
                 ServerProvisionOrder = @("Server1","Server2")
                 CreateFirewallRules  = $true
-                InstallAccount       = $SetupAccount
+                PsDscRunAsCredential = $SetupAccount
             }
         }
 
@@ -158,7 +155,7 @@ Note: Do not allow plain text passwords in production environments.
                 ServiceAccount       = "DEMO\ServiceAccount"
                 ServerProvisionOrder = @("Server1","Server2")
                 CreateFirewallRules  = $true
-                InstallAccount       = $SetupAccount
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

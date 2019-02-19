@@ -35,7 +35,6 @@ This example adds provider realms to existing trusted token issuer.
 Existing will be removed.
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -74,7 +73,6 @@ This example adds provider realms to existing trusted token issuer.
 Existing are left and not removed.
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -115,7 +113,6 @@ existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -155,7 +152,6 @@ from existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
 ```powershell
-
 Configuration Example 
 {
     param(

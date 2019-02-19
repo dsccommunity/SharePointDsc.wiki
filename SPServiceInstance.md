@@ -25,11 +25,10 @@ parameter, the service instance is started.
 ### Example 1
 
 This example shows how to ensure that the managed metadata service is running
-on the local server. 
+on the local server.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -41,9 +40,9 @@ on the local server.
         node localhost {
             SPServiceInstance ManagedMetadataServiceInstance
             {
-                Name           = "Managed Metadata Web Service"
-                Ensure         = "Present"
-                InstallAccount = $SetupAccount
+                Name                 = "Managed Metadata Web Service"
+                Ensure               = "Present"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -51,12 +50,11 @@ on the local server.
 
 ### Example 2
 
-This example shows how to ensure that the Business Data Connectivity Service 
-is not running on the local server. 
+This example shows how to ensure that the Business Data Connectivity Service
+is not running on the local server.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -68,9 +66,9 @@ is not running on the local server.
         node localhost {
             SPServiceInstance StopBCSServiceInstance
             {
-                Name           = "Business Data Connectivity Service"
-                Ensure         = "Absent"
-                InstallAccount = $SetupAccount
+                Name                 = "Business Data Connectivity Service"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

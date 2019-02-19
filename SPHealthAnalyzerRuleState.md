@@ -26,7 +26,6 @@ The resource is able to enable/disable and configure the specified rule.
 This example shows how to disable a health analyzer rule 
 
 ```powershell
-
     Configuration Example 
     {
         param(

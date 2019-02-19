@@ -31,7 +31,6 @@ This example creates a remote farm trust so that the local web app trusts calls
 that will come from the remote web app. 
 
 ```powershell
-
     Configuration Example 
     {
         param(

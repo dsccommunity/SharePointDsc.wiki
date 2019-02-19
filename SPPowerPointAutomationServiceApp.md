@@ -34,7 +34,6 @@ parameter, the service application is provisioned.
 This example makes sure the service application exists and has a specific configuration
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -67,7 +66,6 @@ This example makes sure the service application exists and has a specific config
 This example removes a word automation service app
 
 ```powershell
-
     Configuration Example 
     {
         param(

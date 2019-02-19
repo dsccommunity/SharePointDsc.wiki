@@ -29,7 +29,6 @@ proxy should be used as default for these two settings.
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
 ```powershell
-
 Configuration Example
 {
     param(
@@ -45,7 +44,7 @@ Configuration Example
             IsSingleInstance               = "Yes"
             DefaultSiteCollectionProxyName = "Managed Metadata Service Application Proxy"
             DefaultKeywordProxyName        = "Managed Metadata Service Application Proxy"
-            InstallAccount                 = $SetupAccount
+            PsDscRunAsCredential           = $SetupAccount
         }
     }
 }

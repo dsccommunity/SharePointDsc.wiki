@@ -44,7 +44,6 @@ SharPoint farm. Any setting not defined will be left as it default, or to
 whatever value has been manually configured outside of DSC.
 
 ```powershell
-
     Configuration Example
     {
         param(

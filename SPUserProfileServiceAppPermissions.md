@@ -29,7 +29,6 @@ This example applies permissions for the user profile service application to lim
 access to specific features.
 
 ```powershell
-
     Configuration Example 
     {
         param(

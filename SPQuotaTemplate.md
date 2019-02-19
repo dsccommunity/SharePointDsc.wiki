@@ -31,7 +31,6 @@ parameter, the quota template is created.
 This example creates a specific quota template in the local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -40,7 +40,6 @@ parameter, the managed property is created.
 This example shows how create a new Managed Property, using the required parameters
 
 ```powershell
-
     Configuration Example
     {
         param(

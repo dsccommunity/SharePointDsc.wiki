@@ -29,7 +29,6 @@ This resource can only apply configuration, not ensure they don't exist.
 This example configures the Security Token Service
 
 ```powershell
-
     Configuration Example
     {
         param(

@@ -36,11 +36,10 @@ parameter, the service application is provisioned.
 ### Example 1
 
 This example shows how to ensure that the managed metadata service is published
-within the farm. 
+within the farm.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -52,9 +51,9 @@ within the farm.
         node localhost {
             SPPublishServiceApplication PublishManagedMetadataServiceApp
             {
-                Name           = "Managed Metadata Service Application"
-                Ensure         = "Present"
-                InstallAccount = $SetupAccount
+                Name                 = "Managed Metadata Service Application"
+                Ensure               = "Present"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -62,12 +61,11 @@ within the farm.
 
 ### Example 2
 
-This example shows how to ensure that the Secure Store Service is not 
-published within the farm. 
+This example shows how to ensure that the Secure Store Service is not
+published within the farm.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -79,9 +77,9 @@ published within the farm.
         node localhost {
             SPPublishServiceApplication UnpublishSecureStoreServiceApp
             {
-                Name           = "Secure Store Service Application"
-                Ensure         = "Absent"
-                InstallAccount = $SetupAccount
+                Name                 = "Secure Store Service Application"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

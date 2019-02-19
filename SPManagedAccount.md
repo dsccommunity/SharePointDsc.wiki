@@ -34,7 +34,6 @@ parameter, the managed account is created.
 This example shows how to create a new managed account in a local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -66,7 +65,6 @@ This example shows how to create a new managed account in a local farm, using
 the automatic password change schedule
 
 ```powershell
-
     Configuration Example 
     {
         param(

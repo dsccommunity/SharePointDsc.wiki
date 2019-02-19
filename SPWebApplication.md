@@ -46,7 +46,6 @@ resource in the xWebAdministration module.
 This example shows how to create a new web application in the local farm
 
 ```powershell
-
     Configuration Example
     {
         param(

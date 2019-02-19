@@ -5,16 +5,17 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Ensure** | Write | string | Present to create/join the farm. Absent is currently not supported |Present, Absent|
+| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported |Present, Absent|
 | **FarmConfigDatabaseName** | Required | String | Name of the configuration database ||
 | **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases ||
 | **FarmAccount** | Required | PSCredential | The account to use as the main farm account ||
 | **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm ||
 | **AdminContentDatabaseName** | Required | String | The name of the admin content database ||
 | **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? ||
-| **CentralAdministrationPort** | Write | uint32 | What port will Central Admin be provisioned to - default is 9999 ||
+| **CentralAdministrationPort** | Write | Uint32 | What port will Central Admin be provisioned to - default is 9999 ||
 | **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application |NTLM, Kerberos|
-| **ServerRole** | Write | string | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
+| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
+| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) |Off, On, OnDemand|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
@@ -53,6 +54,14 @@ CentralAdministrationAuth can be specified as "NTLM" or "KERBEROS". If not
 specified, it defaults to NTLM. If using Kerberos, make sure to have
 appropriate SPNs setup for Farm account and Central Administration URI.
 
+DeveloperDashboard can be specified as "On", "Off" and (only when using
+SharePoint 2013) to "OnDemand".
+
+NOTE:
+When using SharePoint 2016 and later and enabling the Developer Dashboard,
+please make sure you also provision the Usage and Health service application
+to make sure the Developer Dashboard works properly.
+
 ## Examples
 
 ### Example 1
@@ -63,7 +72,6 @@ all passed in to the configuration to be applied. By default the central admin s
 example is provisioned to port 9999 using NTLM authentication.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -105,7 +113,6 @@ all passed in to the configuration to be applied. Here the port for the central 
 run on, as well as the authentication mode for the site are also specified.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -152,7 +159,6 @@ this server as soon as the farm is created. This property is not supported for S
 and so this specific example would fail if used against that verison.
 
 ```powershell
-
     Configuration Example
     {
         param(

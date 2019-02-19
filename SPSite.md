@@ -58,7 +58,6 @@ before the administration site type has any effect.
 This example creates a site collection with the provided details
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -87,7 +86,6 @@ This example creates a site collection with the provided details
 This example creates a site collection with the provided details
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -117,7 +115,6 @@ This example creates a site collection with the provided details
 This example creates a site collection with the provided details
 
 ```powershell
-
     Configuration Example
     {
         param(

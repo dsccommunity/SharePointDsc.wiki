@@ -36,7 +36,6 @@ others will always be allowed. Any file types not mentioned in this config will 
 able to be managed manually.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -49,7 +48,7 @@ able to be managed manually.
         node localhost {
             SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
             {
-                WebAppUrl              = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://example.contoso.local"
                 EnsureBlocked          = @("exe", "dll", "msi")
                 EnsureAllowed          = @("pdf", "docx", "xlsx")
                 PsDscRunAsCredential   = $SetupAccount
@@ -64,7 +63,6 @@ This example shows how to ensure that the blocked file type list always
 specifically matches this list.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -77,7 +75,7 @@ specifically matches this list.
         node localhost {
             SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
             {
-                WebAppUrl              = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://example.contoso.local"
                 Blocked                = @("exe", "dll", "msi")
                 PsDscRunAsCredential   = $SetupAccount
             }

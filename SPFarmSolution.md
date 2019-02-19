@@ -35,7 +35,6 @@ parameter, the solution is deployed.
 This example shows how to deploy a WSP to specific web applications.
 
 ```powershell
-
     Configuration Example
     {
         param(

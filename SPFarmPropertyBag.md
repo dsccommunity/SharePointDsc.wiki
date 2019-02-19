@@ -27,7 +27,6 @@ parameter, the property bag is configured.
 This example shows how add property bag in the current farm.
 
 ```powershell
-
 Configuration Example 
 {
     param
@@ -57,7 +56,6 @@ Configuration Example
 This example shows how remove property bag in the current farm.
 
 ```powershell
-
 Configuration Example 
 {
     param

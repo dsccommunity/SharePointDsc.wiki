@@ -26,7 +26,6 @@ necesssary modifications to make the farm compliant again.
 This example shows how to ensure the farm is always compliant with MinRole settings
 
 ```powershell
-
     Configuration Example
     {
         param(

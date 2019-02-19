@@ -45,8 +45,7 @@ parameter, the service application is provisioned.
 This example shows how to deploy Excel Services to the local SharePoint farm.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -58,9 +57,9 @@ This example shows how to deploy Excel Services to the local SharePoint farm.
         node localhost {
             SPExcelServiceApp ExcelServices
             {
-                Name            = "Excel Services Service Application"
-                ApplicationPool = "SharePoint Service Applications"
-                InstallAccount  = $SetupAccount
+                Name                 = "Excel Services Service Application"
+                ApplicationPool      = "SharePoint Service Applications"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -70,11 +69,10 @@ This example shows how to deploy Excel Services to the local SharePoint farm.
 
 This example shows how to remove Excel Services from the local SharePoint farm.
 Here application pool is a required parameter, but it is not actually used when
-removing a service app and as such can be ignored and set to any value. 
+removing a service app and as such can be ignored and set to any value.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -86,10 +84,10 @@ removing a service app and as such can be ignored and set to any value.
         node localhost {
             SPExcelServiceApp ExcelServices
             {
-                Name            = "Excel Services Service Application"
-                ApplicationPool = "n/a"
-                Ensure          = "Absent"
-                InstallAccount  = $SetupAccount
+                Name                 = "Excel Services Service Application"
+                ApplicationPool      = "n/a"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

@@ -38,7 +38,6 @@ throughout the day. You can specify the start time of this window as well as
 This example shows how to apply throttling settings to a specific web app
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -51,7 +50,7 @@ This example shows how to apply throttling settings to a specific web app
         node localhost {
             SPWebAppThrottlingSettings PrimaryWebAppThrottlingSettings
             {
-                WebAppUrl                = "http://exmaple.contoso.local"
+                WebAppUrl                = "http://example.contoso.local"
                 ListViewThreshold        = 5000
                 AllowObjectModelOverride = $false
                 HappyHourEnabled         = $true

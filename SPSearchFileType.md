@@ -31,7 +31,6 @@ parameter, the file type is added.
 This example shows how to apply settings to a specific file type in search, using the required parameters
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -60,7 +59,6 @@ This example shows how to apply settings to a specific file type in search, usin
 This example shows how to disable a specific file type in search
 
 ```powershell
-
     Configuration Example 
     {
         param(

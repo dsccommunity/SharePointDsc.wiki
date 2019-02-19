@@ -35,7 +35,6 @@ SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -62,7 +61,6 @@ The binaries for SharePoint in this scenario are stored at C:\SPInstall (so it
 will look to run C:\SPInstall\Setup.exe)
 
 ```powershell
-
     Configuration Example 
     {
         param(

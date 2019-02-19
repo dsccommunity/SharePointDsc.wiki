@@ -44,7 +44,6 @@ This example creates two seperate proxy groups of service apps that can be
 assigned to web apps in the farm
 
 ```powershell
-
     Configuration Example 
     {
         param(

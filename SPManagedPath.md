@@ -34,8 +34,7 @@ parameter, the managed path is created.
 This example shows how to deploy an explicit managed path to a specifici web application
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -45,13 +44,13 @@ This example shows how to deploy an explicit managed path to a specifici web app
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPManagedPath TestManagedPath 
+            SPManagedPath TestManagedPath
             {
-                WebAppUrl      = "http://sharepoint.contoso.com"
-                InstallAccount = $SetupAccount
-                RelativeUrl    = "example"
-                Explicit       = $true
-                HostHeader     = $false
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                RelativeUrl          = "example"
+                Explicit             = $true
+                HostHeader           = $false
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -62,8 +61,7 @@ This example shows how to deploy an explicit managed path to a specifici web app
 This example shows how to add a wildcard managed path to a specific web application
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -73,13 +71,13 @@ This example shows how to add a wildcard managed path to a specific web applicat
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPManagedPath TestManagedPath 
+            SPManagedPath TestManagedPath
             {
-                WebAppUrl      = "http://sharepoint.contoso.com"
-                InstallAccount = $SetupAccount
-                RelativeUrl    = "teams"
-                Explicit       = $false
-                HostHeader     = $true
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                RelativeUrl          = "teams"
+                Explicit             = $false
+                HostHeader           = $true
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -90,8 +88,7 @@ This example shows how to add a wildcard managed path to a specific web applicat
 This example shows how to remove a wildcard managed path from a specific web application
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -101,14 +98,14 @@ This example shows how to remove a wildcard managed path from a specific web app
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPManagedPath TestManagedPath 
+            SPManagedPath TestManagedPath
             {
-                WebAppUrl      = "http://sharepoint.contoso.com"
-                InstallAccount = $SetupAccount
-                RelativeUrl    = "teams"
-                Explicit       = $false
-                HostHeader     = $true
-                Ensure         = "Absent"
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                RelativeUrl          = "teams"
+                Explicit             = $false
+                HostHeader           = $true
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

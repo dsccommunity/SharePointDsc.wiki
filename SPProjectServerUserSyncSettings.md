@@ -25,7 +25,6 @@ projects and project sites.
 This example demonstrates how to set user sync settings for a PWA site
 
 ```powershell
-
 Configuration Example 
 {
     param(

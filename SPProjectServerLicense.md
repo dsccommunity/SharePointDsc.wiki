@@ -24,7 +24,6 @@ This resource is used to enable a Project Server license in to a SharePoint
 This example enables Project Server in the current environment
 
 ```powershell
-
 Configuration Example
 {
     param(
@@ -50,7 +49,6 @@ Configuration Example
 This example disables Project Server in the current environment
 
 ```powershell
-
 Configuration Example
 {
     param(

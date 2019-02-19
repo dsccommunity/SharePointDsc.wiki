@@ -38,7 +38,6 @@ parameter, the content source is created.
 This example shows how to create a SharePoint sites content source
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -71,7 +70,6 @@ This example shows how to create a SharePoint sites content source
 This example shows how to create a website content source
 
 ```powershell
-
     Configuration Example 
     {
         param(

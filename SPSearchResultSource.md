@@ -9,7 +9,7 @@
 | **ScopeUrl** | Key | String | The URI of the site where to create the result source. Leave empty to have it created globally ||
 | **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with ||
 | **Query** | Required | String | The query to pass to the provider source ||
-| **ProviderType** | Required | String | The provider type to use for the result source |Exchange Search Provider, Local People Provider, Local SharePoint Provider, OpenSearch Provider, Remote People Provider, Remote SharePoint Provider|
+| **ProviderType** | Required | String | The provider type to use for the result source ||
 | **ConnectionUrl** | Write | String | The URI to connect to the remote location ||
 | **Ensure** | Write | string | Present if the result source should exist, absent if it should not |Present, Absent|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
@@ -30,11 +30,26 @@ following provider types:
 * Remote People Provider
 * Remote SharePoint Provider
 
+> **Important:**
+> The above provider types are specific to the used localized version of SharePoint.
+> Please make sure you use the correct localized values. Use the below script to
+> check of all possible values.
+
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the result source is created.
 
 To define a result source as global, use the value 'SSA' as the ScopeName
 value.
+
+## Script
+
+``` PowerShell
+$serviceApp = Get-SPEnterpriseSearchServiceApplication -Identity "SearchServiceAppName"
+
+$fedManager = New-Object Microsoft.Office.Server.Search.Administration.Query.FederationManager($serviceApp)
+$providers = $fedManager.ListProviders()
+$providers.Keys
+```
 
 ## Examples
 
@@ -43,7 +58,6 @@ value.
 This example shows how to create a remote sharepoint search result source
 
 ```powershell
-
     Configuration Example
     {
         param(

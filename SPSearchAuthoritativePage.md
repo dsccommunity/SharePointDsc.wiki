@@ -30,7 +30,6 @@ parameter the crawl rule is created.
 This example shows how to create a Search Authoritative Page
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -59,7 +58,6 @@ This example shows how to create a Search Authoritative Page
 This example shows how to create a Search Demoted Page
 
 ```powershell
-
     Configuration Example 
     {
         param(

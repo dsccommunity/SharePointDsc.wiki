@@ -29,7 +29,6 @@ More info about the permission levels:
 This example shows how to limit the available permisions within a web app
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -57,7 +56,6 @@ This example shows how to limit the available permisions within a web app
 This example shows how to ensure all permissions are available for a web app
 
 ```powershell
-
     Configuration Example 
     {
         param(

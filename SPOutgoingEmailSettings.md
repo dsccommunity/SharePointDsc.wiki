@@ -33,7 +33,6 @@ This example shows to set outgoing email settings for the entire farm. Use the U
 of the central admin site for the web app URL to apply for the entire farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -62,7 +61,6 @@ of the central admin site for the web app URL to apply for the entire farm.
 This example shows to set outgoing email settings for a specific web app
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -38,7 +38,6 @@ This example shows how to configure the InfoPath Forms Service
 in the local SharePoint farm.
 
 ```powershell
-
     Configuration Example
     {
         param(

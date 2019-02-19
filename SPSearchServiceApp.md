@@ -13,7 +13,7 @@
 | **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app ||
 | **CloudIndex** | Write | boolean | Should this search service application be a cloud based service app ||
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account ||
+| **WindowsServiceAccount** | Write | PSCredential | This setting is moved to SPSearchServiceSettings and deprecated here. ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
@@ -32,6 +32,10 @@ the admin database which matches the name, and then
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
+NOTE: The WindowsServiceAccount parameter is deprecated and no longer does
+anything. The functionality for changing this account has been moved to
+SPSearchServiceSettings.
+
 ## Examples
 
 ### Example 1
@@ -39,7 +43,6 @@ parameter, the service application is provisioned.
 This example creates a new search service app in the local farm
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -67,7 +70,6 @@ This example removes a search service app in the local farm. The ApplicationPool
 parameter is still required but is not actually used, so its value does not matter.
 
 ```powershell
-
     Configuration Example 
     {
         param(

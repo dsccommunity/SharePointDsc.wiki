@@ -72,12 +72,13 @@ then execute the installation from there.
 The SharePoint prerequisites can be downloaded from the following locations:
 
 SharePoint 2013:
-https://technet.microsoft.com/library/a88d3f72-7ac3-4f08-b302-c4ca0a796268%28v=office.16%29.aspx?#section5
+https://docs.microsoft.com/en-us/SharePoint/install/hardware-and-software-requirements-0#section5
 
 SharePoint 2016:
-https://technet.microsoft.com/en-us/library/cc262485(v=office.16).aspx#section5
+https://docs.microsoft.com/en-us/SharePoint/install/hardware-and-software-requirements#section5
 
 SharePoint 2019:
+https://docs.microsoft.com/en-us/sharepoint/install/hardware-and-software-requirements-2019#links-to-applicable-software
 
 ## Examples
 
@@ -87,7 +88,6 @@ This module will install the prerequisites for SharePoint. This resource will ru
 online mode, looking to download all prerequisites from the internet.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -114,7 +114,6 @@ This module will install the prerequisites for SharePoint 2013. This resource wi
 offline mode, running all prerequisite installations from the specified paths.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -153,7 +152,6 @@ This module will install the prerequisites for SharePoint 2016/2019. This resour
 offline mode, running all prerequisite installations from the specified paths.
 
 ```powershell
-
     Configuration Example
     {
         param(

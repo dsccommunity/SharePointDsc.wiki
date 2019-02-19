@@ -29,7 +29,6 @@ parameter, the service application is provisioned.
 This example shows how to deploy Access Services 2013 to the local SharePoint farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -60,7 +59,6 @@ parameters, but are not acutally needed to remove the app, any text value can
 be supplied for these as they will be ignored. 
 
 ```powershell
-
     Configuration Example 
     {
         param(

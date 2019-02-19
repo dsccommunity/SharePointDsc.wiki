@@ -48,8 +48,7 @@ if they are part of the bound parameters.
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -61,11 +60,11 @@ This example shows how to deploy the Managed Metadata service app to the local S
         node localhost {
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
             {
-                Name              = "Managed Metadata Service Application"
-                InstallAccount    = $SetupAccount
-                ApplicationPool   = "SharePoint Service Applications"
-                DatabaseServer    = "SQL.contoso.local"
-                DatabaseName      = "SP_ManagedMetadata"
+                Name                 = "Managed Metadata Service Application"
+                ApplicationPool      = "SharePoint Service Applications"
+                DatabaseServer       = "SQL.contoso.local"
+                DatabaseName         = "SP_ManagedMetadata"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -74,14 +73,13 @@ This example shows how to deploy the Managed Metadata service app to the local S
 ### Example 2
 
 
-This example shows how to remove a specific managed metadata service app from the 
+This example shows how to remove a specific managed metadata service app from the
 local SharePoint farm. Because Application pool parameter is required
-but is not acutally needed to remove the app, any text value can 
-be supplied for these as it will be ignored. 
+but is not acutally needed to remove the app, any text value can
+be supplied for these as it will be ignored.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -93,10 +91,10 @@ be supplied for these as it will be ignored.
         node localhost {
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
             {
-                Name              = "Managed Metadata Service Application"
-                InstallAccount    = $SetupAccount
-                ApplicationPool   = "none"
-                Ensure            = "Absent"
+                Name                 = "Managed Metadata Service Application"
+                ApplicationPool      = "none"
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -108,7 +106,6 @@ This example shows how to deploy the Managed Metadata service app to the local S
 and also include a specific list of users to be the term store administrators.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -122,7 +119,7 @@ and also include a specific list of users to be the term store administrators.
             SPManagedMetaDataServiceApp ManagedMetadataServiceApp
             {
                 Name                    = "Managed Metadata Service Application"
-                InstallAccount          = $SetupAccount
+                PsDscRunAsCredential    = $SetupAccount
                 ApplicationPool         = "SharePoint Service Applications"
                 DatabaseServer          = "SQL.contoso.local"
                 DatabaseName            = "SP_ManagedMetadata"
@@ -141,7 +138,6 @@ This example shows how to deploy the Managed Metadata service app to the local S
 and also include a specific list of users to be the term store administrators.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -176,7 +172,6 @@ This example shows how to deploy the Managed Metadata service app to the local S
 and also include a specific list of users to be the term store administrators.
 
 ```powershell
-
 Configuration Example
 {
     param(
@@ -206,7 +201,6 @@ This example shows how to deploy the Managed Metadata service app to the local S
 and also include a specific list of users to be the term store administrators.
 
 ```powershell
-
 Configuration Example
 {
     param(

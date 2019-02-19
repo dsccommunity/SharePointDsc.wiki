@@ -41,7 +41,6 @@ is referenced by the SPWebAppAuthentication as the AuthenticationProvider and th
 to "Federated" value.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -81,7 +80,6 @@ is referenced by the SPWebAppAuthentication as the AuthenticationProvider and th
 to "Federated" value.
 
 ```powershell
-
     Configuration Example
     {
         param(

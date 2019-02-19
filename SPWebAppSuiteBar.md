@@ -35,7 +35,6 @@ This example sets the branding for the suite bar of a given
 Web Application in SharePoint 2016/2019.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -65,7 +64,6 @@ This example sets the branding for the suite bar of a given
 Web Application in SharePoint 2013.
 
 ```powershell
-
     Configuration Example 
     {
         param(

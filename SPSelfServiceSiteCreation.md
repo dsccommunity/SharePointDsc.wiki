@@ -49,7 +49,6 @@ is configured using the Hybrid Picker.
 This example shows how to configure self-service site creation for a web application
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -81,7 +80,6 @@ This example shows how to configure self-service site creation for a web applica
 This example shows how to configure self-service site creation with a custom form for a web application
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -109,7 +107,6 @@ This example shows how to configure self-service site creation with a custom for
 This example shows how to disable self-service site creation for a web application
 
 ```powershell
-
     Configuration Example
     {
         param(

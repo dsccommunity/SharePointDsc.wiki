@@ -73,7 +73,6 @@ modifying the registered proxy libraries.
 This example shows how to set the client callable settings for a web application
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -107,7 +106,6 @@ This example shows how to set the client callable settings for a web application
 This example shows how to enable tenant administration for a web application in a SharePoint 2013 farm
 
 ```powershell
-
     Configuration Example
     {
         param(

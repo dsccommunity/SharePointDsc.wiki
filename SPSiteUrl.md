@@ -36,7 +36,6 @@ This example configures the site collection urls for the specified
 Host Named Site Collection
 
 ```powershell
-
     Configuration Example
     {
         param(

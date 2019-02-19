@@ -37,7 +37,6 @@ This example shows how to create a new app management service application in the
 local SharePoint farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -67,7 +66,6 @@ local SharePoint farm. The application pool property is still mandatory but it i
 used so therefore the value is not important. 
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -41,7 +41,6 @@ This example sets the specific web app policy for the specified web app to
 match the provided list below.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -79,7 +78,6 @@ This example shows how to include specific members while excluding other members
 from the policy of the web app. 
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -54,7 +54,6 @@ This example deploys/updates the WorkEmail2 property in the user profile service
 app
 
 ```powershell
-
 Configuration Example
 {
     param(

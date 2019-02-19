@@ -70,6 +70,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPAppDomain](SPAppDomain) ** Distributed **
 - [SPAppManagementServiceApp](SPAppManagementServiceApp) ** Distributed **
 - [SPAppStoreSettings](SPAppStoreSettings) ** Distributed **
+- [SPAuthenticationRealm](SPAuthenticationRealm) ** Distributed **
 - [SPBCSServiceApp](SPBCSServiceApp) ** Distributed **
 - [SPBlobCacheSettings](SPBlobCacheSettings) ** Specific **
 - [SPCacheAccounts](SPCacheAccounts) ** Distributed **
@@ -88,6 +89,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPFarmSolution](SPFarmSolution) ** Distributed **
 - [SPFeature](SPFeature) ** Distributed **
 - [SPHealthAnalyzerRuleState](SPHealthAnalyzerRuleState) ** Distributed **
+- [SPIncomingEmailSettings](SPIncomingEmailSettings) ** Distributed **
 - [SPInfoPathFormsServiceConfig](SPInfoPathFormsServiceConfig) ** Distributed **
 - [SPInstall](SPInstall) ** Common **
 - [SPInstallLanguagePack](SPInstallLanguagePack) ** Common **
@@ -130,6 +132,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSearchMetadataCategory](SPSearchMetadataCategory) ** Distributed **
 - [SPSearchResultSource](SPSearchResultSource) ** Distributed **
 - [SPSearchServiceApp](SPSearchServiceApp) ** Distributed **
+- [SPSearchServiceSettings](SPSearchServiceSettings) ** Distributed **
 - [SPSearchTopology](SPSearchTopology) ** Distributed **
 - [SPSecureStoreServiceApp](SPSecureStoreServiceApp) ** Distributed **
 - [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig) ** Distributed **

@@ -31,7 +31,6 @@ parameter, the feature is enabled.
 This example shows how to enable a site collection scoped feature 
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -59,7 +58,6 @@ This example shows how to enable a site collection scoped feature
 This example shows how to disable a site collection scoped feature 
 
 ```powershell
-
     Configuration Example 
     {
         param(

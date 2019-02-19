@@ -45,7 +45,6 @@ This example applies settings to disable SharePoint Designer access to the
 specified web application.
 
 ```powershell
-
     Configuration Example
     {
         param(

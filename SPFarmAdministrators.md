@@ -33,7 +33,6 @@ This example shows how to set a specific list of members for the farm admins gro
 Any members not in this list will be removed.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -62,7 +61,6 @@ property are removed. Any members that exist in the farm admins group that aren'
 in either of these properties are left alone.
 
 ```powershell
-
     Configuration Example
     {
         param(

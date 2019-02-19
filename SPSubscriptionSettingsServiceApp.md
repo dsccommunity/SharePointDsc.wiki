@@ -35,7 +35,6 @@ parameter, the service application is provisioned.
 This example creates a new subscription settings service app in the local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -65,7 +64,6 @@ The ApplicationPool property is required, but is ignored when removing a
 service app.
 
 ```powershell
-
     Configuration Example 
     {
         param(

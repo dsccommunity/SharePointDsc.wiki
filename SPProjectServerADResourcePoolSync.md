@@ -43,7 +43,6 @@ in the same farm.
 This example enables Project Server AD resource pool sync
 
 ```powershell
-
 Configuration Example 
 {
     param(
@@ -70,7 +69,6 @@ Configuration Example
 This example disables Project Server AD resource pool sync
 
 ```powershell
-
 Configuration Example 
 {
     param(

@@ -29,7 +29,6 @@ purpose to avoid receiving a "GeneralSecurityAccessDenied" error.
 This example demonstrates how to set WSS settings for a PWA site
 
 ```powershell
-
 Configuration Example 
 {
     param(

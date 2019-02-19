@@ -27,7 +27,6 @@ AppCatalog. This does mean it requires CredSSP to be setup!
 This example shows how to configure the AppCatalog in the farm
 
 ```powershell
-
     Configuration Example 
     {
         param(

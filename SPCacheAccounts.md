@@ -27,7 +27,6 @@ This example sets the super use and reader accounts for the specified web app. I
 also set the appropriate web app policies by default for these accounts.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -56,7 +55,6 @@ not set the web app policies for these accounts though, allowing them to be cont
 elsewhere (either manually or with SPWebAppPolicy)
 
 ```powershell
-
     Configuration Example 
     {
         param(

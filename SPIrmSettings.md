@@ -29,7 +29,6 @@ This example shows how to apply the RMS settings to a local farm, pointing to
 a specific RMS server
 
 ```powershell
-
     Configuration Example
     {
         param(

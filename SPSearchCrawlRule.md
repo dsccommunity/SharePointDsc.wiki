@@ -33,7 +33,6 @@ parameter, the crawl rule is created.
 This example shows how to apply settings to a sepcific URL in search
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -63,7 +62,6 @@ This example shows how to apply settings to a sepcific URL in search
 This example shows how to set a certificate for authentication to a content source
 
 ```powershell
-
     Configuration Example 
     {
         param(

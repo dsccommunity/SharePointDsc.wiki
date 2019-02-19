@@ -29,7 +29,6 @@ parameter the crawl rule is created.
 This example shows how to apply a Search Crawl Mapping rule to a search application.
 
 ```powershell
-
     Configuration Example 
     {
         param(

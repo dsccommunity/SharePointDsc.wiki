@@ -46,7 +46,6 @@ This example shows how to apply some of the available general settings to the
 specified web app
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -59,7 +58,7 @@ specified web app
         node localhost {
             SPWebAppGeneralSettings PrimaryWebAppGeneralSettings
             {
-                WebAppUrl              = "http://exmaple.contoso.local"
+                WebAppUrl              = "http://example.contoso.local"
                 TimeZone               = 76
                 Alerts                 = $true
                 RSS                    = $false

@@ -55,7 +55,6 @@ SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -82,7 +81,6 @@ This module will install SharePoint to the specific locations set for the
 InstallPath and DataPath directories.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -110,7 +108,6 @@ InstallPath and DataPath directories.
 This module will install SharePoint Foundation 2013 to the local server
 
 ```powershell
-
     Configuration Example
     {
         param(

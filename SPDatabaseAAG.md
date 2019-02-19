@@ -45,7 +45,6 @@ This example takes an existing SharePoint database and puts it in to the specifi
 AlwaysOn Availability Group (AAG).
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -73,7 +72,6 @@ This example takes existing SharePoint databases, based on the database name pat
 them in to the specified AlwaysOn Availability Group (AAG).
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -100,7 +98,6 @@ them in to the specified AlwaysOn Availability Group (AAG).
 This example removes a database from the specified AlwaysOn Availability Group (AAG)
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -34,11 +34,10 @@ parameter, the service application is provisioned.
 ### Example 1
 
 This example shows how to deploy a Business Connectivity Services application to the
-local SharePoint farm. 
+local SharePoint farm.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -50,11 +49,11 @@ local SharePoint farm.
         node localhost {
             SPBCSServiceApp BCSServiceApp
             {
-                Name            = "BCS Service Application"
-                ApplicationPool = "SharePoint Service Applications"
-                DatabaseName    = "SP_BCS"
-                DatabaseServer  = "SQL.contoso.local\SQLINSTANCE"
-                InstallAccount  = $SetupAccount
+                Name                 = "BCS Service Application"
+                ApplicationPool      = "SharePoint Service Applications"
+                DatabaseName         = "SP_BCS"
+                DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -67,7 +66,6 @@ local SharePoint farm. The application pool account is mandatory but the value i
 ignored when removing a service app, so the value entered here does not matter. 
 
 ```powershell
-
     Configuration Example 
     {
         param(

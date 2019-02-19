@@ -46,8 +46,7 @@ http://www.powershellmagazine.com/2014/03/06/accidental-sabotage-beware-of-creds
 This example provisions the user profile sync service to the local server
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -63,11 +62,11 @@ This example provisions the user profile sync service to the local server
         node localhost {
             SPUserProfileSyncService UserProfileSyncService
             {
-                UserProfileServiceAppName   = "User Profile Service Application"
-                Ensure                      = "Present"
-                FarmAccount                 = $FarmAccount
-                RunOnlyWhenWriteable        = $true
-                InstallAccount              = $SetupAccount
+                UserProfileServiceAppName = "User Profile Service Application"
+                Ensure                    = "Present"
+                FarmAccount               = $FarmAccount
+                RunOnlyWhenWriteable      = $true
+                PsDscRunAsCredential      = $SetupAccount
             }
         }
     }

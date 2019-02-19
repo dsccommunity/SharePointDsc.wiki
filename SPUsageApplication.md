@@ -35,8 +35,7 @@ parameter, the service application is provisioned.
 This example deploys a usage application to the local farm
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -46,7 +45,7 @@ This example deploys a usage application to the local farm
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPUsageApplication UsageApplication 
+            SPUsageApplication UsageApplication
             {
                 Name                  = "Usage Service Application"
                 DatabaseName          = "SP_Usage"
@@ -54,7 +53,7 @@ This example deploys a usage application to the local farm
                 UsageLogLocation      = "L:\UsageLogs"
                 UsageLogMaxFileSizeKB = 1024
                 Ensure                = "Present"
-                InstallAccount        = $SetupAccount
+                PsDscRunAsCredential  = $SetupAccount
             }
         }
     }

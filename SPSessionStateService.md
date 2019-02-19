@@ -29,7 +29,6 @@ parameter, the service application is provisioned.
 This example creates a new session state service on the local farm.
 
 ```powershell
-
     Configuration Example 
     {
         param(

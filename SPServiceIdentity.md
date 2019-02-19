@@ -27,7 +27,6 @@ This example shows how to set the SandBox Code Service to run under a specifed s
 The account must already be registered as a managed account.
 
 ```powershell
-
 Configuration Example 
     {
         param(

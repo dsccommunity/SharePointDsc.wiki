@@ -39,8 +39,7 @@ parameter, the service application is provisioned.
 This example creates a new secure store service app.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -52,12 +51,12 @@ This example creates a new secure store service app.
         node localhost {
             SPSecureStoreServiceApp SecureStoreServiceApp
             {
-                Name            = "Secure Store Service Application"
-                ApplicationPool = "SharePoint Service Applications"
-                AuditingEnabled = $true
-                AuditlogMaxSize = 30
-                DatabaseName    = "SP_SecureStore"
-                InstallAccount  = $SetupAccount
+                Name                 = "Secure Store Service Application"
+                ApplicationPool      = "SharePoint Service Applications"
+                AuditingEnabled      = $true
+                AuditlogMaxSize      = 30
+                DatabaseName         = "SP_SecureStore"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -70,8 +69,7 @@ AuditingEnabled parameters are required, but are not used so their values
 are able to be set to anything.
 
 ```powershell
-
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -83,11 +81,11 @@ are able to be set to anything.
         node localhost {
             SPSecureStoreServiceApp SecureStoreServiceApp
             {
-                Name            = "Secure Store Service Application"
-                ApplicationPool = "n/a"
-                AuditingEnabled = $false
-                InstallAccount  = $SetupAccount
-                Ensure          = "Absent"
+                Name                 = "Secure Store Service Application"
+                ApplicationPool      = "n/a"
+                AuditingEnabled      = $false
+                Ensure               = "Absent"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

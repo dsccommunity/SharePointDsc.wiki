@@ -28,7 +28,6 @@ update installation step, performed by SPProductUpdate.
 This example runs the Configuration Wizard as soon as it is applied.
 
 ```powershell
-
     Configuration Example
     {
         param(
@@ -54,7 +53,6 @@ This example only runs the Configuration Wizard in the specified window:
 - Saturday and Sunday night between 3am and 5am.
 
 ```powershell
-
     Configuration Example
     {
         param(

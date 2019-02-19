@@ -36,7 +36,6 @@ parameter, the content database is provisioned.
 This example creates a new content database for the specified web application.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -68,7 +67,6 @@ will not remove the database from SQL server however, only taking it out of the
 web applications configuration.
 
 ```powershell
-
     Configuration Example 
     {
         param(

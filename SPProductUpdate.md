@@ -53,7 +53,6 @@ This example installs the Cumulative Update only in the specified window.
 It also shuts down services to speed up the installation process.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -83,7 +82,6 @@ This example installs the SharePoint 2013 Service Pack only in the specified win
 It also shuts down services to speed up the installation process.
 
 ```powershell
-
     Configuration Example 
     {
         param(
@@ -113,7 +111,6 @@ This example installs the SharePoint 2013 Dutch Language Pack Service Pack only 
 It also shuts down services to speed up the installation process.
 
 ```powershell
-
     Configuration Example 
     {
         param(

@@ -23,8 +23,7 @@ ProjectServer) for a specific project server site.
 This example shows how to a specific PWA site to use SharePoint permission mode.
 
 ```powershell
-
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -36,9 +35,9 @@ Configuration Example
     node localhost {
         SPProjectServerPermissionMode PermissionMode
         {
-            Url = "http://projects.contoso.com"
-            PermissionMode = "SharePoint"
-            InstallAccount  = $SetupAccount
+            Url                  = "http://projects.contoso.com"
+            PermissionMode       = "SharePoint"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
 }
@@ -46,12 +45,11 @@ Configuration Example
 
 ### Example 2
 
-This example shows how to a specific PWA site to use Project server 
+This example shows how to a specific PWA site to use Project server
 permission mode.
 
 ```powershell
-
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -63,9 +61,9 @@ Configuration Example
     node localhost {
         SPProjectServerPermissionMode PermissionMode
         {
-            Url = "http://projects.contoso.com"
-            PermissionMode = "ProjectServer"
-            InstallAccount  = $SetupAccount
+            Url                  = "http://projects.contoso.com"
+            PermissionMode       = "ProjectServer"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
 }

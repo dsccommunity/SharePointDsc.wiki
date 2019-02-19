@@ -57,7 +57,6 @@ DistributedSecurityTrimmingCache, and DistributedServerToAppServerAccessTokenCac
 This example configures the distributed cache client settings.
 
 ```powershell
-
     Configuration Example
     {
         param(

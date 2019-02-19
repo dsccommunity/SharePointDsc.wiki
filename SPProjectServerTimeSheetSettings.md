@@ -42,7 +42,6 @@ This example demonstrates how to apply timesheet settings to a specific
 PWA instance
 
 ```powershell
-
 Configuration Example 
 {
     param(
