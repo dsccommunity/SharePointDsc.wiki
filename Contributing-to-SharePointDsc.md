@@ -115,14 +115,14 @@ It is also possible to run the tests for just one resource:
 * To run an individual Pester test, browse to the unit test folder in the project (<module folder>\Tests\Unit) and run the ps1 file of the resource. That will run the tests for SP2013.
   ```
   $resource = "SPSite"
-  .\SharePointDsc. $resource.Tests.ps1
+  .\SharePointDsc.$resource.Tests.ps1
   ```
 
 * If you want to run the tests for SP2016, run the following commands (Replace the module_path tag with the correct value for your situation):
   ```
   $resource = "SPSite"
-  $path16 = <module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  .\SharePointDsc. $resource.Tests.ps1 -SharePointCmdletModule $path16
+  $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
+  .\SharePointDsc.$resource.Tests.ps1 -SharePointCmdletModule $path16
   ```
 
 * If you want to check the code coverage and see which lines are not yet covered, run the following commands for SharePoint 2013:
@@ -134,9 +134,9 @@ It is also possible to run the tests for just one resource:
 * If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your situation):
   ```
   $resource = "SPSite"
-  $path15 = <module_path>\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1"
-  $path16 = <module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  Invoke-Pester -Script @(@{ Path =  '.\SharePointDsc. $resource.Tests.ps1'; Parameters = @{SharePointCmdletModule = $path16 } },@{ Path =  '.\SharePointDsc. $resource.Tests.ps1'; Parameters = @{SharePointCmdletModule = $path16 } }) -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource \MSFT_$resource.psm1
+  $path15 = "<module_path>\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1"
+  $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
+  Invoke-Pester -Script @(@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } },@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } }) -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
   ```
 
 **NOTE:** Make sure you have the latest version of Pester. Update the module from the PowerShell Gallery by running the command `Find-Module Pester | Update-Module`
