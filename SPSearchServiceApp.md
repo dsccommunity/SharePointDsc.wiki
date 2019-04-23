@@ -12,6 +12,7 @@
 | **DatabaseServer** | Write | string | The server that host the databases for this service application ||
 | **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app ||
 | **CloudIndex** | Write | boolean | Should this search service application be a cloud based service app ||
+| **AlertsEnabled** | Write | boolean | Should alerts be enabled for this search service application ||
 | **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
 | **WindowsServiceAccount** | Write | PSCredential | This setting is moved to SPSearchServiceSettings and deprecated here. ||
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||

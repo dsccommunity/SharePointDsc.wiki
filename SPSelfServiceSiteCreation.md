@@ -14,6 +14,9 @@
 | **PolicyOption** | Write | string | Specifies what site classification should be displayed |MustHavePolicy, CanHavePolicy, NotHavePolicy|
 | **RequireSecondaryContact** | Write | boolean | Specifies if users needs to provide one or more additional site administrators ||
 | **CustomFormUrl** | Write | string | Specifies a custom form URL to use for Self Service Site Creation. This is only used when CreateIndividualSite is true. Must be an absolute URL or empty to use built in form (_layouts/_layouts/15/scsignup.aspx) ||
+| **ManagedPath** | Write | string | Specifies the managed path in which site collections have to be created (SP2019 only) ||
+| **AlternateUrl** | Write | string | Specifies the URL of the web application in which site collections have to be created (SP2019 only) ||
+| **UserExperienceVersion** | Write | string | Specifies the if the site collection has to be created as modern or classic site (SP2019 only) |Modern, Classic, Latest|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
 ## Description
@@ -122,6 +125,33 @@ This example shows how to disable self-service site creation for a web applicati
                 WebAppUrl               = "http://example.contoso.local"
                 Enabled                 = $false
                 PsDscRunAsCredential    = $SetupAccount
+            }
+        }
+    }
+```
+
+### Example 4
+
+This example shows how to configure self-service site creation with a custom form for a web application
+
+```powershell
+    Configuration Example
+    {
+        param(
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost {
+            SPSelfServiceSiteCreation SSC
+            {
+                WebAppUrl             = "http://example.contoso.local"
+                Enabled               = $true
+                ManagedPath           = "sites"
+                UserExperienceVersion = "Modern"
+                PsDscRunAsCredential  = $SetupAccount
             }
         }
     }

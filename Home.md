@@ -145,6 +145,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSessionStateService](SPSessionStateService) ** Distributed **
 - [SPShellAdmins](SPShellAdmins) ** Distributed **
 - [SPSite](SPSite) ** Distributed **
+- [SPSitePropertyBag](SPSitePropertyBag) ** Distributed **
 - [SPSiteUrl](SPSiteUrl) ** Distributed **
 - [SPStateServiceApp](SPStateServiceApp) ** Distributed **
 - [SPSubscriptionSettingsServiceApp](SPSubscriptionSettingsServiceApp) ** Distributed **
