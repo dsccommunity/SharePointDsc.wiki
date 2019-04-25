@@ -10,7 +10,7 @@ We follow all of the standard contribution guidelines for DSC resources [outline
 ### SharePointDsc specific coding principles
 
 The Get-TargetResource function should not return $null as a result. It may, however, return a hashtable where some properties have a $null value. For example:
-```
+```PowerShell
 function Get-TargetResource
 {
 	$nullreturn = @{
@@ -100,12 +100,12 @@ This executes all tests on the code. This can take up to an hour, depending on t
 We are also checking for compliance to the [coding style guide and other generic tests](https://github.com/PowerShell/DscResource.Tests#dsc-resource-common-meta-tests). You can run these tests locally by executing the following steps:
 * First make sure your machine is setup for running [Gulp](https://github.com/PowerShell/SharePointDsc/wiki/Running%20Gulp%20based%20tests) - (Required only once)
 * Clone the DscResource.Tests repository to your local SharePointDsc copy (project is configured to ignore the DscResource.Tests folders) - (Required only once)
-  ```
+  ```PowerShell
   cd <module_path>\Modules\SharePointDsc
   git clone https://github.com/PowerShell/DscResource.Tests.git
   ```
 * Run the generic tests
-  ```
+  ```PowerShell
   cd <module_path>\Modules\SharePointDsc
   Invoke-Pester -Script "<module_path>\Modules\SharePointDsc\DscResource.Tests\Meta.Test.ps1"
   ```
@@ -113,30 +113,30 @@ We are also checking for compliance to the [coding style guide and other generic
 It is also possible to run the tests for just one resource:
 
 * To run an individual Pester test, browse to the unit test folder in the project (<module folder>\Tests\Unit) and run the ps1 file of the resource. That will run the tests for SP2013.
-  ```
+  ```PowerShell
   $resource = "SPSite"
   .\SharePointDsc.$resource.Tests.ps1
   ```
 
 * If you want to run the tests for SP2016, run the following commands (Replace the module_path tag with the correct value for your situation):
-  ```
+  ```PowerShell
   $resource = "SPSite"
   $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
   .\SharePointDsc.$resource.Tests.ps1 -SharePointCmdletModule $path16
   ```
 
 * If you want to check the code coverage and see which lines are not yet covered, run the following commands for SharePoint 2013:
-  ```
+  ```PowerShell
   $resource = "SPSite"
   Invoke-Pester .\SharePointDsc.$resource.Tests.ps1 -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
   ```
 
 * If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your situation):
-  ```
+  ```PowerShell
   $resource = "SPSite"
   $path15 = "<module_path>\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1"
   $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  Invoke-Pester -Script @(@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } },@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } }) -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
+  Invoke-Pester -Script @(@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path15 } },@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } }) -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
   ```
 
 **NOTE:** Make sure you have the latest version of Pester. Update the module from the PowerShell Gallery by running the command `Find-Module Pester | Update-Module`
@@ -158,7 +158,7 @@ When a Pull Request is submitted, a code review will have to take place to ensur
 The Microsoft Docs site has a good [article on troubleshooting DSC](https://docs.microsoft.com/en-us/powershell/dsc/troubleshooting) which has a list of tips and tricks on how to collect information while troubleshooting DSC.
 
 When troubleshooting an issue, you can use the [built-in debugging possibilities](https://docs.microsoft.com/en-us/powershell/dsc/debugresource) in PowerShell DSC. Running the command `Enable-DscDebug -BreakAll` on the target machine enables debugging. By running `Start-DscConfiguration` and specifying the configuration to deploy, a new deployment starts, stopping with the following information:
-  ```
+  ```PowerShell
 Enter-PSSession -ComputerName TEST-SRV -Credential <credentials>
 Enter-PSHostProcess -Id 9000 -AppDomainName DscPsPluginWkr_AppDomain
 Debug-Runspace -Id 9
