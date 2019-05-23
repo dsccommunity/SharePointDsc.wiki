@@ -15,6 +15,7 @@
 | **AllowEmbeddedSqlForDataConnections** | Write | Boolean | True sets the InfoPath Forms Service to allow embedded SQL sonnections in Forms ||
 | **AllowUdcAuthenticationForDataConnections** | Write | Boolean | True sets the InfoPath Forms Service to allow User Defined connections ||
 | **AllowUserFormCrossDomainDataConnections** | Write | Boolean | True sets the InfoPath Forms Service to allow Cross-Domain connections ||
+| **AllowEventPropagation** | Write | Boolean | True enables the original performance optimization ||
 | **MaxPostbacksPerSession** | Write | Uint16 | Maximum number of postback allowed per session ||
 | **MaxUserActionsPerPostback** | Write | Uint16 | Maximum number of actions that can be triggered per postback ||
 | **ActiveSessionsTimeout** | Write | Uint16 | Timeout in minutes for active sessions ||
