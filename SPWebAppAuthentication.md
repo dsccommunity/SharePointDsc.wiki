@@ -26,6 +26,8 @@ NOTE:
 This resource cannot be used to convert a Classic web application
 to Claims mode. You have to run Convert-SPWebApplication manually for that.
 
+For Classic web applications, you have to use AuthenticationMethod="Classic".
+
 NOTE 2:
 Updating the configuration can take a long time, up to five minutes.
 The Set-SPWebApplication cmdlet sometimes requires several minutes to
@@ -43,30 +45,33 @@ to "Federated" value.
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
 
             SPWebAppAuthentication ContosoAuthentication
             {
-                WebAppUrl   = "http://sharepoint.contoso.com"
-                Default = @(
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                Default              = @(
                     MSFT_SPWebAppAuthenticationMode {
                         AuthenticationMethod = "NTLM"
                     }
                 )
-                Extranet = @(
+                Extranet             = @(
                     MSFT_SPWebAppAuthenticationMode {
                         AuthenticationMethod = "FBA"
-                        MembershipProvider = "MemberPRovider"
-                        RoleProvider = "RoleProvider"
+                        MembershipProvider   = "MemberPRovider"
+                        RoleProvider         = "RoleProvider"
                     }
                 )
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -82,16 +87,16 @@ to "Federated" value.
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-
-
             SPTrustedIdentityTokenIssuer SampleSPTrust
             {
                 Name                         = "Contoso"
@@ -100,14 +105,14 @@ to "Federated" value.
                 SignInUrl                    = "https://adfs.contoso.com/adfs/ls/"
                 IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
                 ClaimsMappings               = @(
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Email"
+                    MSFT_SPClaimTypeMapping {
+                        Name              = "Email"
                         IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
                     }
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Role"
+                    MSFT_SPClaimTypeMapping {
+                        Name              = "Role"
                         IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
-                        LocalClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                        LocalClaimType    = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
                     }
                 )
                 SigningCertificateThumbPrint = "F3229E7CCA1DA812E29284B0ED75A9A019A83B08"
@@ -117,22 +122,55 @@ to "Federated" value.
                 PsDscRunAsCredential         = $SetupAccount
             }
 
-
             SPWebAppAuthentication ContosoAuthentication
             {
-                WebAppUrl   = "http://sharepoint.contoso.com"
-                Default = @(
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                Default              = @(
                     MSFT_SPWebAppAuthenticationMode {
                         AuthenticationMethod = "NTLM"
                     }
                 )
-                Internet = @(
+                Internet             = @(
                     MSFT_SPWebAppAuthenticationMode {
                         AuthenticationMethod = "Federated"
                         AuthenticationProvider = "Contoso"
                     }
                 )
-                DependsOn = "[SPTrustedIdentityTokenIssuer]SampleSPTrust"
+                PsDscRunAsCredential = $SetupAccount
+                DependsOn            = "[SPTrustedIdentityTokenIssuer]SampleSPTrust"
+            }
+        }
+    }
+```
+
+### Example 3
+
+This example shows how to configure the authentication of a web application in the
+local farm using Classic authentication.
+
+```powershell
+    Configuration Example
+    {
+        param
+        (
+            [Parameter(Mandatory = $true)]
+            [PSCredential]
+            $SetupAccount
+        )
+
+        Import-DscResource -ModuleName SharePointDsc
+
+        node localhost
+        {
+            SPWebAppAuthentication ContosoAuthentication
+            {
+                WebAppUrl            = "http://sharepoint.contoso.com"
+                Default              = @(
+                    MSFT_SPWebAppAuthenticationMode {
+                        AuthenticationMethod = "Classic"
+                    }
+                )
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
