@@ -153,6 +153,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPTrustedIdentityTokenIssuer](SPTrustedIdentityTokenIssuer) ** Distributed **
 - [SPTrustedIdentityTokenIssuerProviderRealms](SPTrustedIdentityTokenIssuerProviderRealms) ** Distributed **
 - [SPTrustedRootAuthority](SPTrustedRootAuthority) ** Distributed **
+- [SPTrustedSecurityTokenIssuer](SPTrustedSecurityTokenIssuer) ** Distributed **
 - [SPUsageApplication](SPUsageApplication) ** Distributed **
 - [SPUserProfileProperty](SPUserProfileProperty) ** Distributed **
 - [SPUserProfileSection](SPUserProfileSection) ** Distributed **
