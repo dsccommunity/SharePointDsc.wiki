@@ -2,14 +2,18 @@ In some circumstances you may find yourself needing to use a [Script resource](h
 
 An example of this in a script resources is shown below:
 
-    Script SPDscExample
-    {
-        GetScript = {
-            Invoke-SPDscCommand -ScriptBlock {
-                # Your code goes here
-            }
-        }
-        ...
-    }
+```PowerShell
+Script SPDscExample
+{
+  GetScript = {
+    Invoke-SPDscCommand -ScriptBlock {
+      # your code goes here
+      $params = $args[0]
+      Write-Verbose $params.Foo
+    } -Arguments @{ Foo = "Bar" } -Credentials (Get-Credentials)
+  }
+  ...
+}
+```
 
 If you need to pass a credential or additional arguments, you can use the -Credential and -Arguments parameters for these purposes also.
