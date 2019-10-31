@@ -12,10 +12,10 @@
 | **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm ||
 | **AdminContentDatabaseName** | Required | String | The name of the admin content database ||
 | **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? ||
-| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration (currently HTTPS only). For HTTP vanity host, use SPAlternateHost. ||
+| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration ||
 | **CentralAdministrationPort** | Write | Uint32 | What port will Central Admin be provisioned to - default is 9999 ||
 | **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application |NTLM, Kerberos|
-| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServer, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
+| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
 | **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) |Off, On, OnDemand|
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
 
@@ -57,11 +57,10 @@ CentralAdministrationAuth can be specified as "NTLM" or "KERBEROS". If not
 specified, it defaults to NTLM. If using Kerberos, make sure to have
 appropriate SPNs setup for Farm account and Central Administration URI.
 
-To provision Central Admin as an SSL web application, specify a value for
-the CentralAdministrationUrl property that begins with https:// followed
-by the vanity host name or server name you wish to use to access CA.
-(e.g. https://admin.sharepoint.contoso.com). This parameter does not
-currently support HTTP.
+To provision Central Admin on a vanity URL instead of the default
+http(s)://servername:port, use the CentralAdministrationUrl parameter.
+Central Admin will be provisioned as an SSL web application if this URL
+begins with HTTPS, and will default to port 443.
 
 DeveloperDashboard can be specified as "On", "Off" and (only when using
 SharePoint 2013) to "OnDemand".
