@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | A name of the remote farm, used to create token issuer and root authority ||
-| **RemoteWebAppUrl** | Required | string | The URL of a web app in the remote farm, must use HTTPS ||
-| **LocalWebAppUrl** | Required | string | The URL of a local web app to connect the remote farm to ||
-| **Ensure** | Write | string | Set to present to ensure the trust exists, or absent to ensure it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | A name of the remote farm, used to create token issuer and root authority | |
+| **RemoteWebAppUrl** | Required | String | The URL of a web app in the remote farm, must use HTTPS | |
+| **LocalWebAppUrl** | Required | String | The URL of a local web app to connect the remote farm to | |
+| **Ensure** | Write | String | Set to present to ensure the trust exists, or absent to ensure it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -27,11 +27,13 @@ parameter, the remote farm trust is created.
 
 ### Example 1
 
-This example creates a remote farm trust so that the local web app trusts calls 
-that will come from the remote web app. 
+
+This example creates a remote farm trust so that the local web app trusts calls
+that will come from the remote web app.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

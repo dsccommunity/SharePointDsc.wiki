@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the feature ||
-| **FeatureScope** | Required | string | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site |Farm, WebApplication, Site, Web|
-| **Url** | Key | string | The URL to change the feature at ||
-| **Ensure** | Write | string | Present if the feature is to be enabled, Absent if it is to be disabled |Present, Absent|
-| **Version** | Write | string | The version of the feature to check against ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the feature | |
+| **FeatureScope** | Required | String | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site | Farm, WebApplication, Site, Web |
+| **Url** | Key | String | The URL to change the feature at | |
+| **Ensure** | Write | String | Present if the feature is to be enabled, Absent if it is to be disabled | Present, Absent |
+| **Version** | Write | String | The version of the feature to check against | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -28,10 +28,12 @@ parameter, the feature is enabled.
 
 ### Example 1
 
-This example shows how to enable a site collection scoped feature 
+
+This example shows how to enable a site collection scoped feature
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -47,7 +49,7 @@ This example shows how to enable a site collection scoped feature
                 Url                  = "http://www.contoso.com"
                 FeatureScope         = "Site"
                 PsDscRunAsCredential = $SetupAccount
-                Version              = "1.0.0.0"     
+                Version              = "1.0.0.0"
             }
         }
     }
@@ -55,10 +57,12 @@ This example shows how to enable a site collection scoped feature
 
 ### Example 2
 
-This example shows how to disable a site collection scoped feature 
+
+This example shows how to disable a site collection scoped feature
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -75,7 +79,7 @@ This example shows how to disable a site collection scoped feature
                 FeatureScope         = "Site"
                 Ensure               = "Absent"
                 PsDscRunAsCredential = $SetupAccount
-                Version              = "1.0.0.0"     
+                Version              = "1.0.0.0"
             }
         }
     }

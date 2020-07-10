@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | String | URL of the web application ||
-| **ServiceAppProxyGroup** | Required | string | Name of the Service Application Proxy Group ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | URL of the web application | |
+| **ServiceAppProxyGroup** | Required | String | Name of the Service Application Proxy Group | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -27,10 +27,12 @@ proxies with it. Within your configuration, that resource should be a
 
 ### Example 1
 
-This example shows how to assign a specific proxy group to the specified web app 
+
+This example shows how to assign a specific proxy group to the specified web app
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Ensure** | Write | string | Should a Project Server license be enabled or disabled |Present, Absent|
-| **ProductKey** | Write | string | What is the product key for Project Server ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Ensure** | Write | String | Should a Project Server license be enabled or disabled | Present, Absent |
+| **ProductKey** | Write | String | What is the product key for Project Server | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -21,7 +21,9 @@ This resource is used to enable a Project Server license in to a SharePoint
 
 ### Example 1
 
+
 This example enables Project Server in the current environment
+
 
 ```powershell
 Configuration Example
@@ -46,7 +48,9 @@ Configuration Example
 
 ### Example 2
 
+
 This example disables Project Server in the current environment
+
 
 ```powershell
 Configuration Example

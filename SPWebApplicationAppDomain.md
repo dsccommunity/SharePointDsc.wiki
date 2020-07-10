@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application to set the app domain for ||
-| **Zone** | Key | string | The zone that this app domain applies to |Default, Internet, Intranet, Extranet, Custom|
-| **AppDomain** | Required | string | The domain for apps in this web app zone ||
-| **Port** | Write | string | The port to run apps on ||
-| **SSL** | Write | boolean | Should apps run under SSL ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application to set the app domain for | |
+| **Zone** | Key | String | The zone that this app domain applies to | Default, Internet, Intranet, Extranet, Custom |
+| **AppDomain** | Required | String | The domain for apps in this web app zone | |
+| **Port** | Write | String | The port to run apps on | |
+| **SSL** | Write | Boolean | Should apps run under SSL | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,7 +26,9 @@ resource before this is applied to customise a specific zone.
 
 ### Example 1
 
+
 This example shows how to set the app domain for a specified web application
+
 
 ```powershell
     Configuration Example

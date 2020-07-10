@@ -4,9 +4,20 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Friendly Name used to reference this collection of log level settings ||
-| **SPLogLevelSetting** | Required | String[] | Collection of SPLogLevelItems to set ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Friendly Name used to reference this collection of log level settings | |
+| **SPLogLevelSetting** | Required | MSFT_SPLogLevelItem[] | Collection of SPLogLevelItems to set | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPLogLevelItem
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Area** | Key | String | Log Item Area | |
+| **Name** | Key | String | Log Item Name | |
+| **TraceLevel** | Write | String | Minimum severity to capture in the trace logs  | None, Unexpected, Monitorable, High, Medium, Verbose, VerboseEx, Default |
+| **EventLevel** | Write | String | Minimum severity to capture in the event logs | None, ErrorCritical, Error, Warning, Information, Verbose, Default |
 
 ## Description
 
@@ -25,7 +36,9 @@ You must specify a unique name for each instance of this resource in a configura
 
 ### Example 1
 
+
 This example sets an Area / Category item to a custom value.
+
 
 ```powershell
 Configuration Example
@@ -57,7 +70,9 @@ Configuration Example
 
 ### Example 2
 
+
 This example sets an entire Area to the default values
+
 
 ```powershell
 Configuration Example
@@ -89,7 +104,9 @@ Configuration Example
 
 ### Example 3
 
+
 This example sets multiple items to custom values
+
 
 ```powershell
 Configuration Example

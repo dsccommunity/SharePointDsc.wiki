@@ -4,13 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **FileType** | Key | string | The name of the file type ||
-| **ServiceAppName** | Key | string | The name of the search service application ||
-| **Description** | Write | string | The description of the file type ||
-| **MimeType** | Write | string | The mime type of the file type ||
-| **Enabled** | Write | boolean | The state of the file type ||
-| **Ensure** | Write | string | Present if the file type should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **FileType** | Key | String | The name of the file type | |
+| **ServiceAppName** | Key | String | The name of the search service application | |
+| **Description** | Write | String | The description of the file type | |
+| **MimeType** | Write | String | The mime type of the file type | |
+| **Enabled** | Write | Boolean | The state of the file type | |
+| **Ensure** | Write | String | Present if the file type should exist, absent if it should not | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -28,10 +28,12 @@ parameter, the file type is added.
 
 ### Example 1
 
+
 This example shows how to apply settings to a specific file type in search, using the required parameters
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -56,10 +58,12 @@ This example shows how to apply settings to a specific file type in search, usin
 
 ### Example 2
 
+
 This example shows how to disable a specific file type in search
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

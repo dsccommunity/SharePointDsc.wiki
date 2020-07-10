@@ -4,22 +4,22 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the site collection ||
-| **OwnerAlias** | Required | string | The username of the site collection administrator ||
-| **CompatibilityLevel** | Write | uint32 | The compatibility level of the site ||
-| **ContentDatabase** | Write | string | The name of the content database to create the site in ||
-| **Description** | Write | string | The description to apply to the site collection ||
-| **HostHeaderWebApplication** | Write | string | The URL of the host header web application to create this site in ||
-| **Language** | Write | uint32 | The language code of the site ||
-| **Name** | Write | string | The display name of the site collection ||
-| **OwnerEmail** | Write | string | The email address of the site collection administrator ||
-| **QuotaTemplate** | Write | string | The quota template to apply to the site collection ||
-| **SecondaryEmail** | Write | string | The secondary site collection admin email address ||
-| **SecondaryOwnerAlias** | Write | string | The secondary site collection admin username ||
-| **Template** | Write | string | The template to apply to the site collection ||
-| **CreateDefaultGroups** | Write | boolean | Create the default site groups in the site collection ||
-| **AdministrationSiteType** | Write | string | Specifies the type of the site collection: Regular site or tenant administration site |TenantAdministration, None|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The URL of the site collection | |
+| **OwnerAlias** | Required | String | The username of the site collection administrator | |
+| **CompatibilityLevel** | Write | UInt32 | The compatibility level of the site | |
+| **ContentDatabase** | Write | String | The name of the content database to create the site in | |
+| **Description** | Write | String | The description to apply to the site collection | |
+| **HostHeaderWebApplication** | Write | String | The URL of the host header web application to create this site in | |
+| **Language** | Write | UInt32 | The language code of the site | |
+| **Name** | Write | String | The display name of the site collection | |
+| **OwnerEmail** | Write | String | The email address of the site collection administrator | |
+| **QuotaTemplate** | Write | String | The quota template to apply to the site collection | |
+| **SecondaryEmail** | Write | String | The secondary site collection admin email address | |
+| **SecondaryOwnerAlias** | Write | String | The secondary site collection admin username | |
+| **Template** | Write | String | The template to apply to the site collection | |
+| **CreateDefaultGroups** | Write | Boolean | Create the default site groups in the site collection | |
+| **AdministrationSiteType** | Write | String | Specifies the type of the site collection: Regular site or tenant administration site | TenantAdministration, None |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -55,10 +55,12 @@ before the administration site type has any effect.
 
 ### Example 1
 
+
 This example creates a site collection with the provided details
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -83,7 +85,9 @@ This example creates a site collection with the provided details
 
 ### Example 2
 
+
 This example creates a site collection with the provided details
+
 
 ```powershell
     Configuration Example
@@ -112,7 +116,9 @@ This example creates a site collection with the provided details
 
 ### Example 3
 
+
 This example creates a site collection with the provided details
+
 
 ```powershell
     Configuration Example

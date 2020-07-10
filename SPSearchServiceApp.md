@@ -4,18 +4,19 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the search service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The application pool that it should run in ||
-| **SearchCenterUrl** | Write | string | The URL of the enterprise search center site collection ||
-| **DatabaseName** | Write | string | The name of the database (noting that some search databases will use this as a prefix) ||
-| **DatabaseServer** | Write | string | The server that host the databases for this service application ||
-| **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app ||
-| **CloudIndex** | Write | boolean | Should this search service application be a cloud based service app ||
-| **AlertsEnabled** | Write | boolean | Should alerts be enabled for this search service application ||
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **WindowsServiceAccount** | Write | PSCredential | This setting is moved to SPSearchServiceSettings and deprecated here. ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the search service application | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | The application pool that it should run in | |
+| **SearchCenterUrl** | Write | String | The URL of the enterprise search center site collection | |
+| **DatabaseName** | Write | String | The name of the database (noting that some search databases will use this as a prefix) | |
+| **DatabaseServer** | Write | String | The server that host the databases for this service application | |
+| **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app | |
+| **CloudIndex** | Write | Boolean | Should this search service application be a cloud based service app | |
+| **AlertsEnabled** | Write | Boolean | Should alerts be enabled for this search service application | |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -41,10 +42,12 @@ SPSearchServiceSettings.
 
 ### Example 1
 
+
 This example creates a new search service app in the local farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -67,11 +70,13 @@ This example creates a new search service app in the local farm
 
 ### Example 2
 
+
 This example removes a search service app in the local farm. The ApplicationPool
 parameter is still required but is not actually used, so its value does not matter.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

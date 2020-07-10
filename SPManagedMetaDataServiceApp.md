@@ -4,19 +4,21 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the managed metadata service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The application pool that the service app will use ||
-| **DatabaseServer** | Write | string | The name of the database server which will host the application ||
-| **DatabaseName** | Write | string | The name of the database for the service application ||
-| **TermStoreAdministrators** | Write | string[] | A list of the users/groups who are administrators of the term store ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **ContentTypeHubUrl** | Write | string | The URL of the content type hub for this app (only set when the app is provisioned) ||
-| **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) ||
-| **Languages** | Write | UInt32[] | The LCIDs of the working languages (only set when the app is provisioned) ||
-| **ContentTypePushdownEnabled** | Write | boolean | Specifies that existing instances of changed content types in subsites and libraries will be updated. ||
-| **ContentTypeSyndicationEnabled** | Write | boolean | Specifies that this connection will provide access to the content types that are associated with the managed metadata service application. ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the managed metadata service application | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | The application pool that the service app will use | |
+| **DatabaseServer** | Write | String | The name of the database server which will host the application | |
+| **DatabaseName** | Write | String | The name of the database for the service application | |
+| **TermStoreAdministrators** | Write | StringArray[] | A list of the users/groups who are administrators of the term store | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **ContentTypeHubUrl** | Write | String | The URL of the content type hub for this app (only set when the app is provisioned) | |
+| **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) | |
+| **Languages** | Write | UInt32Array[] | The LCIDs of the working languages (only set when the app is provisioned) | |
+| **ContentTypePushdownEnabled** | Write | Boolean | Specifies that existing instances of changed content types in subsites and libraries will be updated. | |
+| **ContentTypeSyndicationEnabled** | Write | Boolean | Specifies that this connection will provide access to the content types that are associated with the managed metadata service application. | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -45,7 +47,9 @@ if they are part of the bound parameters.
 
 ### Example 1
 
+
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm.
+
 
 ```powershell
     Configuration Example
@@ -78,6 +82,7 @@ local SharePoint farm. Because Application pool parameter is required
 but is not acutally needed to remove the app, any text value can
 be supplied for these as it will be ignored.
 
+
 ```powershell
     Configuration Example
     {
@@ -102,8 +107,10 @@ be supplied for these as it will be ignored.
 
 ### Example 3
 
+
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
+
 
 ```powershell
     Configuration Example
@@ -134,8 +141,10 @@ and also include a specific list of users to be the term store administrators.
 
 ### Example 4
 
+
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
+
 
 ```powershell
     Configuration Example
@@ -168,8 +177,10 @@ and also include a specific list of users to be the term store administrators.
 
 ### Example 5
 
+
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
+
 
 ```powershell
 Configuration Example
@@ -197,8 +208,10 @@ Configuration Example
 
 ### Example 6
 
+
 This example shows how to deploy the Managed Metadata service app to the local SharePoint farm
 and also include a specific list of users to be the term store administrators.
+
 
 ```powershell
 Configuration Example

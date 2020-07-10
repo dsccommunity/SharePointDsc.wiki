@@ -4,11 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Key | string | The name of the database for the service ||
-| **DatabaseServer** | Key | string | The name of the database server for the database ||
-| **Ensure** | Write | string | Present is the state service should be enabled, absent if it should be disabled |Present, Absent|
-| **SessionTimeout** | Write | uint32 | What is the timeout on sessions ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **DatabaseName** | Key | String | The name of the database for the service | |
+| **DatabaseServer** | Key | String | The name of the database server for the database | |
+| **Ensure** | Write | String | Present is the state service should be enabled, absent if it should be disabled | Present, Absent |
+| **SessionTimeout** | Write | UInt32 | What is the timeout on sessions | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -26,10 +28,12 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example creates a new session state service on the local farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

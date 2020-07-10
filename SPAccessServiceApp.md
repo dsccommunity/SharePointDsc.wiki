@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service application ||
-| **ApplicationPool** | Required | string | The name of the application pool to run the service app in ||
-| **DatabaseServer** | Required | string | The name of the database server to host Access Services databases ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service application | |
+| **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
+| **DatabaseServer** | Required | String | The name of the database server to host Access Services databases | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,10 +26,12 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example shows how to deploy Access Services 2013 to the local SharePoint farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -42,7 +44,7 @@ This example shows how to deploy Access Services 2013 to the local SharePoint fa
             SPAccessServiceApp AccessServices
             {
                 Name                 = "Access Services Service Application"
-                ApplicationPool      = "SharePoint Service Applications" 
+                ApplicationPool      = "SharePoint Service Applications"
                 DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
                 PsDscRunAsCredential = $SetupAccount
             }
@@ -53,13 +55,14 @@ This example shows how to deploy Access Services 2013 to the local SharePoint fa
 ### Example 2
 
 
-This example shows how to remove a specific Access Services 2013 from the local 
+This example shows how to remove a specific Access Services 2013 from the local
 SharePoint farm. Because Application pool and database server are both required
-parameters, but are not acutally needed to remove the app, any text value can 
-be supplied for these as they will be ignored. 
+parameters, but are not acutally needed to remove the app, any text value can
+be supplied for these as they will be ignored.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -72,7 +75,7 @@ be supplied for these as they will be ignored.
             SPAccessServiceApp AccessServices
             {
                 Name                 = "Access Services Service Application"
-                ApplicationPool      = "n/a" 
+                ApplicationPool      = "n/a"
                 DatabaseServer       = "n/a"
                 Ensure               = "Absent"
                 PsDscRunAsCredential = $SetupAccount

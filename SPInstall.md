@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **BinaryDir** | Required | String | The directory that contains all of the SharePoint binaries ||
-| **ProductKey** | Required | String | The product key to use during the installation ||
-| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults ||
-| **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults ||
-| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **BinaryDir** | Required | String | The directory that contains all of the SharePoint binaries | |
+| **ProductKey** | Required | String | The product key to use during the installation | |
+| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
+| **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults | |
+| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | Present, Absent |
 
 ## Description
 
@@ -25,7 +25,7 @@ depends on the prerequisites already being installed, which can be done
 NOTE:
 This resource only supports SharePoint Server. SharePoint Foundation
 is not supported. For examples to install SharePoint Foundation using DSC, see:
-https://github.com/PowerShell/SharePointDsc/wiki/SPInstall (Example 3)
+https://github.com/dsccommunity/SharePointDsc/wiki/SPInstall (Example 3)
 
 NOTE 2:
 When files are downloaded from the Internet, a Zone.Identifier alternate data
@@ -44,9 +44,11 @@ product, only English ISOs are supported for installing SharePoint.
 
 ### Example 1
 
+
 This module will install SharePoint to the default locations. The binaries for
 SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
+
 
 ```powershell
     Configuration Example
@@ -71,8 +73,10 @@ C:\SPInstall\Setup.exe)
 
 ### Example 2
 
+
 This module will install SharePoint to the specific locations set for the
 InstallPath and DataPath directories.
+
 
 ```powershell
     Configuration Example
@@ -99,7 +103,9 @@ InstallPath and DataPath directories.
 
 ### Example 3
 
+
 This module will install SharePoint Foundation 2013 to the local server
+
 
 ```powershell
     Configuration Example

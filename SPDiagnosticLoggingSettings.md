@@ -4,26 +4,26 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **LogPath** | Required | string | The physical path on each server to store ULS logs ||
-| **LogSpaceInGB** | Required | uint32 | The space in GB that should be used to store ULS logs ||
-| **AppAnalyticsAutomaticUploadEnabled** | Write | boolean | Should app analytics automatically be uploaded ||
-| **CustomerExperienceImprovementProgramEnabled** | Write | boolean | Should the customer experience program be enabled in this farm ||
-| **DaysToKeepLogs** | Write | uint32 | How many days should ULS logs be kept for ||
-| **DownloadErrorReportingUpdatesEnabled** | Write | boolean | Should updates to error reporting tools be automatically downloaded ||
-| **ErrorReportingAutomaticUploadEnabled** | Write | boolean | Should error reports be automatically uploaded ||
-| **ErrorReportingEnabled** | Write | boolean | Should reporting of errors be enabled ||
-| **EventLogFloodProtectionEnabled** | Write | boolean | Protect event logs with Event Log Flood Protection ||
-| **EventLogFloodProtectionNotifyInterval** | Write | uint32 | What interval should the event logs report a flood event ||
-| **EventLogFloodProtectionQuietPeriod** | Write | uint32 | What quiet period should reset the event log flood protection thresholds ||
-| **EventLogFloodProtectionThreshold** | Write | uint32 | What is the event log flood protection threshold ||
-| **EventLogFloodProtectionTriggerPeriod** | Write | uint32 | What is the time period that will trigger event log flood protection ||
-| **LogCutInterval** | Write | uint32 | How many minutes of activity will a ULS log file leep in an individual file ||
-| **LogMaxDiskSpaceUsageEnabled** | Write | boolean | Will the maximum disk space setting be enabled ||
-| **ScriptErrorReportingDelay** | Write | uint32 | What delay will be set before script error reporting is triggered ||
-| **ScriptErrorReportingEnabled** | Write | boolean | Is script error reporting enabled in this farm ||
-| **ScriptErrorReportingRequireAuth** | Write | boolean | Require users to be authenticated to allow script errors to be reported ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **LogPath** | Required | String | The physical path on each server to store ULS logs | |
+| **LogSpaceInGB** | Required | UInt32 | The space in GB that should be used to store ULS logs | |
+| **AppAnalyticsAutomaticUploadEnabled** | Write | Boolean | Should app analytics automatically be uploaded | |
+| **CustomerExperienceImprovementProgramEnabled** | Write | Boolean | Should the customer experience program be enabled in this farm | |
+| **DaysToKeepLogs** | Write | UInt32 | How many days should ULS logs be kept for | |
+| **DownloadErrorReportingUpdatesEnabled** | Write | Boolean | Should updates to error reporting tools be automatically downloaded | |
+| **ErrorReportingAutomaticUploadEnabled** | Write | Boolean | Should error reports be automatically uploaded | |
+| **ErrorReportingEnabled** | Write | Boolean | Should reporting of errors be enabled | |
+| **EventLogFloodProtectionEnabled** | Write | Boolean | Protect event logs with Event Log Flood Protection | |
+| **EventLogFloodProtectionNotifyInterval** | Write | UInt32 | What interval should the event logs report a flood event | |
+| **EventLogFloodProtectionQuietPeriod** | Write | UInt32 | What quiet period should reset the event log flood protection thresholds | |
+| **EventLogFloodProtectionThreshold** | Write | UInt32 | What is the event log flood protection threshold | |
+| **EventLogFloodProtectionTriggerPeriod** | Write | UInt32 | What is the time period that will trigger event log flood protection | |
+| **LogCutInterval** | Write | UInt32 | How many minutes of activity will a ULS log file leep in an individual file | |
+| **LogMaxDiskSpaceUsageEnabled** | Write | Boolean | Will the maximum disk space setting be enabled | |
+| **ScriptErrorReportingDelay** | Write | UInt32 | What delay will be set before script error reporting is triggered | |
+| **ScriptErrorReportingEnabled** | Write | Boolean | Is script error reporting enabled in this farm | |
+| **ScriptErrorReportingRequireAuth** | Write | Boolean | Require users to be authenticated to allow script errors to be reported | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -39,9 +39,11 @@ server individually, the settings will be propagated throughout the farm when
 
 ### Example 1
 
+
 This example applies the specified diagnostic logging settings to the local
 SharPoint farm. Any setting not defined will be left as it default, or to
 whatever value has been manually configured outside of DSC.
+
 
 ```powershell
     Configuration Example

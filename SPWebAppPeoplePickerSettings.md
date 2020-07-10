@@ -4,13 +4,23 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **ActiveDirectoryCustomFilter** | Write | String | Sets a customized query filter to send to Active Directory ||
-| **ActiveDirectoryCustomQuery** | Write | String | Sets the custom query that is sent to Active Directory ||
-| **ActiveDirectorySearchTimeout** | Write | Uint16 | Sets the time-out in seconds when a query is issued to Active Directory ||
-| **OnlySearchWithinSiteCollection** | Write | Boolean | Specifies whether to search only the current site collection ||
-| **SearchActiveDirectoryDomains** | Write | String[] | List of all domains/forests that must be searched ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application | |
+| **ActiveDirectoryCustomFilter** | Write | String | Sets a customized query filter to send to Active Directory | |
+| **ActiveDirectoryCustomQuery** | Write | String | Sets the custom query that is sent to Active Directory | |
+| **ActiveDirectorySearchTimeout** | Write | UInt16 | Sets the time-out in seconds when a query is issued to Active Directory | |
+| **OnlySearchWithinSiteCollection** | Write | Boolean | Specifies whether to search only the current site collection | |
+| **SearchActiveDirectoryDomains** | Write | MSFT_SPWebAppPPSearchDomain[] | List of all domains/forests that must be searched | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPWebAppPPSearchDomain
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FQDN** | Required | String | FQDN of the domain or forest | |
+| **IsForest** | Required | Boolean | Is the FQDN a forest? | |
+| **AccessAccount** | Write | PSCredential | Specifies the credentials to use to connect to the specified domain or forest | |
 
 ## Description
 
@@ -34,7 +44,9 @@ https://technet.microsoft.com/en-us/library/gg602075(v=office.15).aspx#section3
 
 ### Example 1
 
+
 This example shows how to configure the people picker settings on the specified web application
+
 
 ```powershell
     Configuration Example

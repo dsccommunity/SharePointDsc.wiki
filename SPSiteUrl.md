@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the site collection ||
-| **Intranet** | Write | string | The URL of the Intranet zone ||
-| **Internet** | Write | string | The URL of the Internet zone ||
-| **Extranet** | Write | string | The URL of the Extranet zone ||
-| **Custom** | Write | string | The URL of the Custom zone ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The URL of the site collection | |
+| **Intranet** | Write | String | The URL of the Intranet zone | |
+| **Internet** | Write | String | The URL of the Internet zone | |
+| **Extranet** | Write | String | The URL of the Extranet zone | |
+| **Custom** | Write | String | The URL of the Custom zone | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -32,8 +32,10 @@ $site.Rename($new)
 
 ### Example 1
 
+
 This example configures the site collection urls for the specified
 Host Named Site Collection
+
 
 ```powershell
     Configuration Example

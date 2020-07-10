@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **AppDomain** | Key | string | The domain name for apps to use in this farm ||
-| **Prefix** | Required | string | The prefix to go on to app URLs ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **AppDomain** | Key | String | The domain name for apps to use in this farm | |
+| **Prefix** | Required | String | The prefix to go on to app URLs | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -20,10 +20,12 @@ You can set the domain name and the prefix that is to be used for app URLs.
 
 ### Example 1
 
-This example shows how to apply app URLs to the current farm. 
+
+This example shows how to apply app URLs to the current farm.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

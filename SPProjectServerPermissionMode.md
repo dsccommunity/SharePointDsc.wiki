@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The default zone URL of the Project site to set permissions for ||
-| **PermissionMode** | Required | string | What permission mode should PWA use |SharePoint, ProjectServer|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The default zone URL of the Project site to set permissions for | |
+| **PermissionMode** | Required | String | What permission mode should PWA use | SharePoint, ProjectServer |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -20,7 +20,9 @@ ProjectServer) for a specific project server site.
 
 ### Example 1
 
+
 This example shows how to a specific PWA site to use SharePoint permission mode.
+
 
 ```powershell
 Configuration Example
@@ -45,8 +47,10 @@ Configuration Example
 
 ### Example 2
 
+
 This example shows how to a specific PWA site to use Project server
 permission mode.
+
 
 ```powershell
 Configuration Example

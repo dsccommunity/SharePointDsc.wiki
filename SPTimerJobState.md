@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **TypeName** | Key | String | The type name of the timer job (not the display name) ||
-| **WebAppUrl** | Key | String | The URL of the web application that the timer job belongs to. Use the value 'N/A' if no web application is applicable ||
-| **Enabled** | Write | Boolean | Should the timer job be enabled or not ||
-| **Schedule** | Write | String | The schedule for the timer job to execute on ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **TypeName** | Key | String | The type name of the timer job (not the display name) | |
+| **WebAppUrl** | Key | String | The URL of the web application that the timer job belongs to. Use the value 'N/A' if no web application is applicable | |
+| **Enabled** | Write | Boolean | Should the timer job be enabled or not | |
+| **Schedule** | Write | String | The schedule for the timer job to execute on | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -43,10 +43,12 @@ these are configured to specific times by default.
 
 ### Example 1
 
+
 This example show how to disable the dead site delete job in the local farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

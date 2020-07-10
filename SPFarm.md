@@ -4,20 +4,23 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported |Present, Absent|
-| **FarmConfigDatabaseName** | Required | String | Name of the configuration database ||
-| **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases ||
-| **FarmAccount** | Required | PSCredential | The account to use as the main farm account ||
-| **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm ||
-| **AdminContentDatabaseName** | Required | String | The name of the admin content database ||
-| **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? ||
-| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration ||
-| **CentralAdministrationPort** | Write | Uint32 | What port will Central Admin be provisioned to - default is 9999 ||
-| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application |NTLM, Kerberos|
-| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as |Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache|
-| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) |Off, On, OnDemand|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | Present, Absent |
+| **FarmConfigDatabaseName** | Required | String | Name of the configuration database | |
+| **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases | |
+| **FarmAccount** | Required | PSCredential | The account to use as the main farm account | |
+| **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm | |
+| **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
+| **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? | |
+| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration | |
+| **CentralAdministrationPort** | Write | UInt32 | What port will Central Admin be provisioned to - default is 9999 | |
+| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | NTLM, Kerberos |
+| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache |
+| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | Off, On, OnDemand |
+| **ApplicationCredentialKey** | Write | PSCredential | Specifies the application credential key on the local server. Only supported for SP2019. | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
 
 ## Description
 
@@ -65,6 +68,12 @@ begins with HTTPS, and will default to port 443.
 DeveloperDashboard can be specified as "On", "Off" and (only when using
 SharePoint 2013) to "OnDemand".
 
+ApplicationCredentialKey is used to set the application credential key on the
+local server, which is used by certain features to encrypt and decrypt passwords.
+The application credential key will only be set during initial farm creation and
+when joining the farm. The ApplicationCredentialKey needs to be the same on each
+server in the farm. ApplicationCredentialKey is only supported for SharePoint 2019.
+
 NOTE:
 When using SharePoint 2016 and later and enabling the Developer Dashboard,
 please make sure you also provision the Usage and Health service application
@@ -74,10 +83,12 @@ to make sure the Developer Dashboard works properly.
 
 ### Example 1
 
+
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
 all passed in to the configuration to be applied. By default the central admin site in this
 example is provisioned to port 9999 using NTLM authentication.
+
 
 ```powershell
     Configuration Example
@@ -115,10 +126,12 @@ example is provisioned to port 9999 using NTLM authentication.
 
 ### Example 2
 
+
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
 all passed in to the configuration to be applied. Here the port for the central admin site to
 run on, as well as the authentication mode for the site are also specified.
+
 
 ```powershell
     Configuration Example
@@ -158,6 +171,7 @@ run on, as well as the authentication mode for the site are also specified.
 
 ### Example 3
 
+
 This example shows how a basic SharePoint farm can be created. The database server and names
 are specified, and the accounts to run the setup as, the farm account and the passphrase are
 all passed in to the configuration to be applied. By default the central admin site in this
@@ -165,6 +179,7 @@ example is provisioned to port 9999 using NTLM authentication. In this example w
 the server role defined as "Application" which tells SharePoint 2016/2019 the role to apply to
 this server as soon as the farm is created. This property is not supported for SharePoint 2013
 and so this specific example would fail if used against that verison.
+
 
 ```powershell
     Configuration Example
@@ -199,5 +214,59 @@ and so this specific example would fail if used against that verison.
             }
         }
     }
+```
+
+### Example 4
+
+
+This example shows how a basic SharePoint farm can be created. The database server and names
+are specified, and the accounts to run the setup as, the farm account and the passphrase are
+all passed in to the configuration to be applied. The application credential key is also
+specified. This configuration is only supported with SharePoint 2019. By default the central
+admin site in this example is provisioned to port 9999 using NTLM authentication.
+
+
+```powershell
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $FarmAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $Passphrase,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $ApplicationCredentialKey
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPFarm SharePointFarm
+        {
+            IsSingleInstance          = "Yes"
+            DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
+            FarmConfigDatabaseName    = "SP_Config"
+            AdminContentDatabaseName  = "SP_AdminContent"
+            Passphrase                = $Passphrase
+            FarmAccount               = $FarmAccount
+            ApplicationCredentialKey  = $ApplicationCredentialKey
+            RunCentralAdmin           = $true
+            PsDscRunAsCredential      = $SetupAccount
+        }
+    }
+}
+
+<#
+.EXAMPLE
+#>
+
 ```
 

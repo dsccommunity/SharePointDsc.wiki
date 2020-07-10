@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service application ||
-| **ApplicationPool** | Required | string | The name of the application pool to run the service app in ||
-| **ProxyName** | Write | string | The name of the Project Server Service Application Proxy ||
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service application | |
+| **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
+| **ProxyName** | Write | String | The name of the Project Server Service Application Proxy | |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -44,8 +44,10 @@ be used to create the site and enable the feature.
 
 ### Example 1
 
+
 This example shows how to create a new project server services service app
 in the local farm
+
 
 ```powershell
     Configuration Example
@@ -70,9 +72,11 @@ in the local farm
 
 ### Example 2
 
+
 This example shows how to remove a project server service app in the local farm.
 The ApplicationPool property is still required but is not used when removing, so
 the value used here doesn't matter.
+
 
 ```powershell
     Configuration Example

@@ -4,13 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Specifies the name of the service application. ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **DatabaseName** | Required | String | Specifies the name of the database for the service application. ||
-| **DatabaseServer** | Required | String | Specifies the name of the database server for the service application. ||
-| **ApplicationPool** | Required | String | Specifies the application pool to use with the service application. ||
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Specifies the name of the service application. | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **DatabaseName** | Required | String | Specifies the name of the database for the service application. | |
+| **DatabaseServer** | Required | String | Specifies the name of the database server for the service application. | |
+| **ApplicationPool** | Required | String | Specifies the application pool to use with the service application. | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -30,10 +32,12 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example shows how to deploy the SP Machine Translation Service App to the local SharePoint farm.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -58,10 +62,12 @@ Configuration Example
 
 ### Example 2
 
+
 This example shows how to remove the SP Machine Translation Service App to the local SharePoint farm.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -79,7 +85,7 @@ Configuration Example
             DatabaseName           = "Translation"
             Ensure                 = "Absent"
             PsDscRunAsCredential   = $SetupAccount
-                
+
         }
     }
 }

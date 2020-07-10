@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ProxyName** | Key | string | The name of the proxy that is attached to the user profile service you wish to set permissions for ||
-| **CreatePersonalSite** | Write | string[] | A list of user principals that will have the Create personal site permission ||
-| **FollowAndEditProfile** | Write | string[] | A list of user principals that will have the Follow users and edit profile permission ||
-| **UseTagsAndNotes** | Write | string[] | A list of user principals that will have the Use tags and notes permission ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **ProxyName** | Key | String | The name of the proxy that is attached to the user profile service you wish to set permissions for | |
+| **CreatePersonalSite** | Write | StringArray[] | A list of user principals that will have the Create personal site permission | |
+| **FollowAndEditProfile** | Write | StringArray[] | A list of user principals that will have the Follow users and edit profile permission | |
+| **UseTagsAndNotes** | Write | StringArray[] | A list of user principals that will have the Use tags and notes permission | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -25,11 +25,13 @@ specify that there should be no permissions on a type, use "none"
 
 ### Example 1
 
+
 This example applies permissions for the user profile service application to limit
 access to specific features.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

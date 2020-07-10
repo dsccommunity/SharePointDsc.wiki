@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Key** | Key | string | The key of the SPFarm property bag ||
-| **Value** | Write | String | Value of the SPfarm property bag ||
-| **Ensure** | Write | string | Set to present to ensure the SPfarm property exists, or absent to ensure it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Key** | Key | String | The key of the SPFarm property bag | |
+| **Value** | Write | String | Value of the SPfarm property bag | |
+| **Ensure** | Write | String | Set to present to ensure the SPfarm property exists, or absent to ensure it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -24,10 +24,12 @@ parameter, the property bag is configured.
 
 ### Example 1
 
+
 This example shows how add property bag in the current farm.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param
     (
@@ -38,7 +40,7 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost 
+    node localhost
     {
         SPFarmPropertyBag APPLICATION_APPCodeProperty
         {
@@ -53,10 +55,12 @@ Configuration Example
 
 ### Example 2
 
+
 This example shows how remove property bag in the current farm.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param
     (
@@ -67,7 +71,7 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost 
+    node localhost
     {
         SPFarmPropertyBag APPLICATION_APPCodeProperty
         {

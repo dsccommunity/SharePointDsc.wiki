@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DatabaseName** | Key | string | The name of the database to put in the AlwaysOn group ||
-| **AGName** | Required | string | Name of the AlwaysOn group on the SQL server - this must already exist ||
-| **FileShare** | Write | string | The fileshare to use for the SQL backup when adding to the group ||
-| **Ensure** | Write | string | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **DatabaseName** | Key | String | The name of the database to put in the AlwaysOn group | |
+| **AGName** | Required | String | Name of the AlwaysOn group on the SQL server - this must already exist | |
+| **FileShare** | Write | String | The fileshare to use for the SQL backup when adding to the group | |
+| **Ensure** | Write | String | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -41,11 +41,13 @@ listener), you should NOT use this resource.
 
 ### Example 1
 
+
 This example takes an existing SharePoint database and puts it in to the specified
 AlwaysOn Availability Group (AAG).
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -68,11 +70,13 @@ AlwaysOn Availability Group (AAG).
 
 ### Example 2
 
+
 This example takes existing SharePoint databases, based on the database name pattern, and puts
 them in to the specified AlwaysOn Availability Group (AAG).
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -95,10 +99,12 @@ them in to the specified AlwaysOn Availability Group (AAG).
 
 ### Example 3
 
+
 This example removes a database from the specified AlwaysOn Availability Group (AAG)
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

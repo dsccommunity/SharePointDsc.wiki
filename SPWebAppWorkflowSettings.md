@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **ExternalWorkflowParticipantsEnabled** | Write | boolean | Are external workflow participants enabled in the web app ||
-| **UserDefinedWorkflowsEnabled** | Write | boolean | Are user defined workflows enabled in this web app ||
-| **EmailToNoPermissionWorkflowParticipantsEnable** | Write | boolean | Are documents sent via email to external participants of workflow ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application | |
+| **ExternalWorkflowParticipantsEnabled** | Write | Boolean | Are external workflow participants enabled in the web app | |
+| **UserDefinedWorkflowsEnabled** | Write | Boolean | Are user defined workflows enabled in this web app | |
+| **EmailToNoPermissionWorkflowParticipantsEnable** | Write | Boolean | Are documents sent via email to external participants of workflow | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -25,7 +25,9 @@ settings can be applied. Any settings not included will be left as the default
 
 ### Example 1
 
+
 This example shows how to apply workflow settings to the specific web application
+
 
 ```powershell
     Configuration Example

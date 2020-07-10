@@ -4,16 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the SPTrustedSecurityTokenIssuer ||
-| **Description** | Write | String | Description of the SPTrustedSecurityTokenIssuer ||
-| **RegisteredIssuerNameIdentifier** | Write | String | The security principal identifier of the security token issuer ||
-| **RegisteredIssuerNameRealm** | Write | String | The realm of the security token issuer ||
-| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\\My ||
-| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already ||
-| **MetadataEndPoint** | Write | String | URL that SharePoint will reach to download the JSON metadata file of the issuer ||
-| **IsTrustBroker** | Write | Boolean | Specifies whether the trust is established with a self-issuer partner app ||
-| **Ensure** | Write | String | Present if the SPTrustedSecurityTokenIssuer should be created, or Absent if it should be removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Name of the SPTrustedSecurityTokenIssuer | |
+| **Description** | Write | String | Description of the SPTrustedSecurityTokenIssuer | |
+| **RegisteredIssuerNameIdentifier** | Write | String | The security principal identifier of the security token issuer | |
+| **RegisteredIssuerNameRealm** | Write | String | The realm of the security token issuer | |
+| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
+| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
+| **MetadataEndPoint** | Write | String | URL that SharePoint will reach to download the JSON metadata file of the issuer | |
+| **IsTrustBroker** | Write | Boolean | Specifies whether the trust is established with a self-issuer partner app | |
+| **Ensure** | Write | String | Present if the SPTrustedSecurityTokenIssuer should be created, or Absent if it should be removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,10 +26,16 @@ a SharePoint farm.
 It requires to specify either a MetadataEndPoint or a certificate.
 
 The certificate can be specified by setting either parameter
-SigningCertificateThumbPrint or SigningCertificateFilePath, but not both.
+SigningCertificateThumbPrint or SigningCertificateFilePath. If specifying
+both SigningCertificateThumbPrint and SigningCertificateFilePath, the
+certificate thumbprint from the file will be verified with the specified
+SigningCertificateThumbPrint. If the thumbprints doesn't match an exception
+will be thrown when configuring the resource.
 
 The SigningCertificateThumbPrint must be the thumbprint of the signing
-certificate stored in the certificate store LocalMachine\My of the server
+certificate stored in the certificate store LocalMachine\My of the server.
+If SigningCertificateFilePath is also specified it must be the same
+thumbrint as the certificate file.
 
 The SigningCertificateFilePath must be the file path to the public key of
 the signing certificate.
@@ -45,7 +51,11 @@ parameter, the token issuer is created.
 
 ### Example 1
 
-This example creates a trusted security token issuer using a signing certificate in a file path, and the SPAuthenticationRealm of the SharePoint farm.
+
+This example creates a trusted security token issuer using a
+signing certificate in a file path, and the SPAuthenticationRealm
+of the SharePoint farm.
+
 
 ```powershell
 Configuration Example
@@ -74,7 +84,11 @@ Configuration Example
 
 ### Example 2
 
-This example creates a trusted security token issuer using a signing certificate retrieved from its thumbprint, and the SPAuthenticationRealm of the SharePoint farm.
+
+This example creates a trusted security token issuer using a signing
+certificate retrieved from its thumbprint, and the SPAuthenticationRealm
+of the SharePoint farm.
+
 
 ```powershell
 Configuration Example
@@ -103,7 +117,10 @@ Configuration Example
 
 ### Example 3
 
-This example creates a trusted security token issuer that will be configured using the metadata file of the ACS tenant.
+
+This example creates a trusted security token issuer that will be
+configured using the metadata file of the ACS tenant.
+
 
 ```powershell
 Configuration Example

@@ -4,13 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the BCS service app ||
-| **ProxyName** | Write | string | The name of the BCS service application proxy ||
-| **ApplicationPool** | Required | String | The application pool it should run in ||
-| **DatabaseName** | Write | string | Name of the database to create for the service app ||
-| **DatabaseServer** | Write | String | Name of the database server to host the database on ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the BCS service app | |
+| **ProxyName** | Write | String | The name of the BCS service application proxy | |
+| **ApplicationPool** | Required | String | The application pool it should run in | |
+| **DatabaseName** | Write | String | Name of the database to create for the service app | |
+| **DatabaseServer** | Write | String | Name of the database server to host the database on | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -33,8 +35,10 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example shows how to deploy a Business Connectivity Services application to the
 local SharePoint farm.
+
 
 ```powershell
     Configuration Example
@@ -61,12 +65,14 @@ local SharePoint farm.
 
 ### Example 2
 
+
 This example shows how to deploy a Business Connectivity Services application to the
-local SharePoint farm. The application pool account is mandatory but the value is 
-ignored when removing a service app, so the value entered here does not matter. 
+local SharePoint farm. The application pool account is mandatory but the value is
+ignored when removing a service app, so the value entered here does not matter.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

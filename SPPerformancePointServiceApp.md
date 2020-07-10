@@ -4,13 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The name of the application pool to run the service app in ||
-| **DatabaseName** | Write | string | The name of the database for the service app ||
-| **DatabaseServer** | Write | string | The name of the database server to host the database ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service application | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
+| **DatabaseName** | Write | String | The name of the database for the service app | |
+| **DatabaseServer** | Write | String | The name of the database server to host the database | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -28,7 +30,9 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example creates a new performance point service app in the local farm.
+
 
 ```powershell
     Configuration Example
@@ -53,9 +57,11 @@ This example creates a new performance point service app in the local farm.
 
 ### Example 2
 
+
 This example removes the specific performance point service app from the local
 farm. The ApplicationPool parameter is still mandatory but it is not used, so
 the value can be anything.
+
 
 ```powershell
     Configuration Example

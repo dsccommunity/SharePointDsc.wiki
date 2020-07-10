@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service instance to manage ||
-| **ManagedAccount** | Required | string | The user name of a managed account, LocalService, LocalSystem or NetworkService that will be used to run the service ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service instance to manage | |
+| **ManagedAccount** | Required | String | The user name of a managed account, LocalService, LocalSystem or NetworkService that will be used to run the service | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -23,11 +23,13 @@ update method will apply the settings to all instances of the service.
 
 ### Example 1
 
-This example shows how to set the SandBox Code Service to run under a specifed service account. 
+
+This example shows how to set the SandBox Code Service to run under a specifed service account.
 The account must already be registered as a managed account.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -38,7 +40,7 @@ Configuration Example
  Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
- 
+
             SPServiceIdentity SandBoxUserAccount
             {
                 Name           = "Microsoft SharePoint Foundation Sandboxed Code Service"

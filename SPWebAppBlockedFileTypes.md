@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application to set blocked file types for ||
-| **Blocked** | write | string[] | This is a fixed list to use for blocked file types in this web app ||
-| **EnsureBlocked** | write | string[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list ||
-| **EnsureAllowed** | write | string[] | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application to set blocked file types for | |
+| **Blocked** | Write | StringArray[] | This is a fixed list to use for blocked file types in this web app | |
+| **EnsureBlocked** | Write | StringArray[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list | |
+| **EnsureAllowed** | Write | StringArray[] | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -31,9 +31,11 @@ leave the full list as it is otherwise, whereas the blocked property resets
 
 ### Example 1
 
+
 This example shows how to ensure that specific file types are always blocked while
 others will always be allowed. Any file types not mentioned in this config will be
 able to be managed manually.
+
 
 ```powershell
     Configuration Example
@@ -59,8 +61,10 @@ able to be managed manually.
 
 ### Example 2
 
+
 This example shows how to ensure that the blocked file type list always
 specifically matches this list.
+
 
 ```powershell
     Configuration Example

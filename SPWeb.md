@@ -4,18 +4,18 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The URL of the web ||
-| **Ensure** | Write | string | Present if the web should exist or Absent if it should be removed |Present, Absent|
-| **Description** | Write | string | The description to apply to the web ||
-| **Name** | Write | string | The Name of the web ||
-| **Language** | Write | uint32 | The Lanhuage (LCID) of the web ||
-| **Template** | Write | string | The WebTemplate to use to create the web ||
-| **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. ||
-| **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. ||
-| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. ||
-| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. ||
-| **RequestAccessEmail** | Write | string | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The URL of the web | |
+| **Ensure** | Write | String | Present if the web should exist or Absent if it should be removed | Present, Absent |
+| **Description** | Write | String | The description to apply to the web | |
+| **Name** | Write | String | The Name of the web | |
+| **Language** | Write | UInt32 | The Lanhuage (LCID) of the web | |
+| **Template** | Write | String | The WebTemplate to use to create the web | |
+| **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. | |
+| **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. | |
+| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
+| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
+| **RequestAccessEmail** | Write | String | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -32,10 +32,12 @@ parameter, the web is created.
 
 ### Example 1
 
+
 This example deploys a subsite in a specific location
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -62,11 +64,13 @@ This example deploys a subsite in a specific location
 
 ### Example 2
 
+
 This example deploys a subsite in a specific location and enables
 access requests for this web
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -95,11 +99,13 @@ access requests for this web
 
 ### Example 3
 
+
 This example deploys a subsite in a specific location and disables
 access requests for this web
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

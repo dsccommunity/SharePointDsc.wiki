@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Ensure** | Write | String | Enable or Disable IRM on this farm |Present, Absent|
-| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory ||
-| **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Ensure** | Write | String | Enable or Disable IRM on this farm | Present, Absent |
+| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
+| **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -25,8 +25,10 @@ parameter, IRM is configured.
 
 ### Example 1
 
+
 This example shows how to apply the RMS settings to a local farm, pointing to
 a specific RMS server
+
 
 ```powershell
     Configuration Example

@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **State** | Required | string | Should the state be set to compliant |Compliant,  NonCompliant|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **State** | Required | String | Should the state be set to compliant | Compliant, NonCompliant |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -23,7 +23,9 @@ necesssary modifications to make the farm compliant again.
 
 ### Example 1
 
+
 This example shows how to ensure the farm is always compliant with MinRole settings
+
 
 ```powershell
     Configuration Example

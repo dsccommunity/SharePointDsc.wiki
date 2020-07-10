@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | Search Service Application Name ||
-| **Url** | Key | String | Source URI for the crawl mapping ||
-| **Target** | Required | String | Target URI for the crawl mapping ||
-| **Ensure** | Write | String | Ensure the crawl mapping is Present or Absent |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **ServiceAppName** | Key | String | Search Service Application Name | |
+| **Url** | Key | String | Source URI for the crawl mapping | |
+| **Target** | Required | String | Target URI for the crawl mapping | |
+| **Ensure** | Write | String | Ensure the crawl mapping is Present or Absent | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,12 +26,15 @@ parameter the crawl rule is created.
 
 ### Example 1
 
+
 This example shows how to apply a Search Crawl Mapping rule to a search application.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
@@ -39,8 +42,7 @@ This example shows how to apply a Search Crawl Mapping rule to a search applicat
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            
-            SPSearchCrawlMapping IntranetCrawlMapping 
+            SPSearchCrawlMapping IntranetCrawlMapping
             {
                 ServiceAppName = "Search Service Application"
                 Url = "http://crawl.sharepoint.com"
@@ -48,7 +50,6 @@ This example shows how to apply a Search Crawl Mapping rule to a search applicat
                 Ensure = "Present"
                 PsDScRunAsCredential = $SetupAccount
             }
-           
         }
     }
 

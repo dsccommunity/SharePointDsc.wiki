@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application to apply the managed path to - this is ignored for host header web applications ||
-| **RelativeUrl** | Key | string | The relative URL of the managed path ||
-| **Explicit** | Required | boolean | Should the host header be explicit? If false then it is a wildcard ||
-| **HostHeader** | Required | boolean | Is this a host header web application? ||
-| **Ensure** | Write | string | Present ensures managed path exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application to apply the managed path to - this is ignored for host header web applications | |
+| **RelativeUrl** | Key | String | The relative URL of the managed path | |
+| **Explicit** | Required | Boolean | Should the host header be explicit? If false then it is a wildcard | |
+| **HostHeader** | Required | Boolean | Is this a host header web application? | |
+| **Ensure** | Write | String | Present ensures managed path exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -31,7 +31,9 @@ parameter, the managed path is created.
 
 ### Example 1
 
+
 This example shows how to deploy an explicit managed path to a specifici web application
+
 
 ```powershell
     Configuration Example
@@ -58,7 +60,9 @@ This example shows how to deploy an explicit managed path to a specifici web app
 
 ### Example 2
 
+
 This example shows how to add a wildcard managed path to a specific web application
+
 
 ```powershell
     Configuration Example
@@ -85,7 +89,9 @@ This example shows how to add a wildcard managed path to a specific web applicat
 
 ### Example 3
 
+
 This example shows how to remove a wildcard managed path from a specific web application
+
 
 ```powershell
     Configuration Example

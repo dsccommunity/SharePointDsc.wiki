@@ -4,14 +4,25 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Members** | Write | String[] | Exact list of accounts that will have to get Shell Admin permissions ||
-| **MembersToInclude** | Write | String[] | List of all accounts that must be in the Shell Admins group ||
-| **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have Shell Admin permissions ||
-| **Databases** | Write | String[] | Shell Admin configuration of Databases ||
-| **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config ||
-| **ExcludeDatabases** | Write | String[] | Specify all databases that must be excluded from AllDatabases ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
+| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
+| **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
+| **Databases** | Write | MSFT_SPDatabasePermissions[] | Shell Admin configuration of Databases | |
+| **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config | |
+| **ExcludeDatabases** | Write | StringArray[] | Specify all databases that must be excluded from AllDatabases | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPDatabasePermissions
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | Name of the Database | |
+| **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
+| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
+| **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
 
 ## Description
 
@@ -59,8 +70,10 @@ and the resource will throw an error. Workaround: Change database owner in SQL
 
 ### Example 1
 
+
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
+
 
 ```powershell
     Configuration Example
@@ -85,8 +98,10 @@ all content databases in the local farm.
 
 ### Example 2
 
+
 This example gives admin access to the specified users for the local farm as well as
 all content databases in the local farm.
+
 
 ```powershell
     Configuration Example
@@ -120,9 +135,11 @@ all content databases in the local farm.
 
 ### Example 3
 
+
 This example gives admin access to the specified users for the local farm as
 well as all content databases in the local farm, with the exception of database
 WSS_Content_Portal.
+
 
 ```powershell
     Configuration Example

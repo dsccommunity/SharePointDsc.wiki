@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Name** | Required | string | The name of the security token service ||
-| **NameIdentifier** | Write | string | The identifier for the security token service ||
-| **UseSessionCookies** | Write | Boolean | True set the security token service to use cookies ||
-| **AllowOAuthOverHttp** | Write | Boolean | True set the security token service to allow OAuth over HTTP ||
-| **AllowMetadataOverHttp** | Write | Boolean | True set the security token service to allow metadata exchange over HTTP ||
-| **Ensure** | Write | string | Present ensures the configurations are applied |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Name** | Required | String | The name of the security token service | |
+| **NameIdentifier** | Write | String | The identifier for the security token service | |
+| **UseSessionCookies** | Write | Boolean | True set the security token service to use cookies | |
+| **AllowOAuthOverHttp** | Write | Boolean | True set the security token service to allow OAuth over HTTP | |
+| **AllowMetadataOverHttp** | Write | Boolean | True set the security token service to allow metadata exchange over HTTP | |
+| **Ensure** | Write | String | Present ensures the configurations are applied | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,7 +26,9 @@ This resource can only apply configuration, not ensure they don't exist.
 
 ### Example 1
 
+
 This example configures the Security Token Service
+
 
 ```powershell
     Configuration Example

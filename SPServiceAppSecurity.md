@@ -4,12 +4,21 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to ||
-| **SecurityType** | Key | string | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin |Administrators, SharingPermissions|
-| **Members** | Write | String[] | A list of members to set the group to. Those not in this list will be removed ||
-| **MembersToInclude** | Write | String[] | A list of members to add. Members not in this list will be left in the group ||
-| **MembersToExclude** | Write | String[] | A list of members to remove. Members not in this list will be left in the group ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to | |
+| **SecurityType** | Key | String | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin | Administrators, SharingPermissions |
+| **Members** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to set the group to. Those not in this list will be removed | |
+| **MembersToInclude** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to add. Members not in this list will be left in the group | |
+| **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPServiceAppSecurityEntry
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Username** | Required | String | The username for the entry | |
+| **AccessLevels** | Required | StringArray[] | The access levels for the entry | |
 
 ## Description
 
@@ -97,10 +106,12 @@ $perms.NamedAccessRights.Name
 
 ### Example 1
 
+
 This example shows how full control permission can be given to the farm
 account and service app pool account to the user profile service app's
 sharing permission.
 It also shows granting access to specific areas to a user.
+
 
 ```powershell
     Configuration Example
@@ -140,9 +151,11 @@ It also shows granting access to specific areas to a user.
 
 ### Example 2
 
+
 This example shows how to use the local farm token to grant
 full control permission to the local farm to the
 user profile service app's sharing permission.
+
 
 ```powershell
     Configuration Example

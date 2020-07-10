@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the service instance to manage ||
-| **Ensure** | Write | string | Present to ensure it runs on this server, or absent to ensure it is stopped |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service instance to manage | |
+| **Ensure** | Write | String | Present to ensure it runs on this server, or absent to ensure it is stopped | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -24,8 +24,10 @@ parameter, the service instance is started.
 
 ### Example 1
 
+
 This example shows how to ensure that the managed metadata service is running
 on the local server.
+
 
 ```powershell
     Configuration Example
@@ -50,8 +52,10 @@ on the local server.
 
 ### Example 2
 
+
 This example shows how to ensure that the Business Data Connectivity Service
 is not running on the local server.
+
 
 ```powershell
     Configuration Example

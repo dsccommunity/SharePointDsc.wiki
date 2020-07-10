@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the rule exactly as it appears in central admin ||
-| **Enabled** | Required | Boolean | Should the rule be enabled? ||
-| **RuleScope** | Write | String | What is the scope of this rule |All Servers, Any Server|
-| **Schedule** | Write | String | How often should the rule check |Hourly, Daily, Weekly, Monthly, OnDemandOnly|
-| **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the rule exactly as it appears in central admin | |
+| **Enabled** | Required | Boolean | Should the rule be enabled? | |
+| **RuleScope** | Write | String | What is the scope of this rule | All Servers, Any Server |
+| **Schedule** | Write | String | How often should the rule check | Hourly, Daily, Weekly, Monthly, OnDemandOnly |
+| **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -23,10 +23,12 @@ The resource is able to enable/disable and configure the specified rule.
 
 ### Example 1
 
-This example shows how to disable a health analyzer rule 
+
+This example shows how to disable a health analyzer rule
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

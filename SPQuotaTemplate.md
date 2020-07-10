@@ -4,13 +4,13 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the quota template ||
-| **StorageMaxInMB** | Write | uint32 | The maximum storage for sites of this template in MB ||
-| **StorageWarningInMB** | Write | uint32 | The amount of storage for sites of this template that triggers a warning ||
-| **MaximumUsagePointsSolutions** | Write | uint32 | The maximum number of performance points for sandbox solutions for this template ||
-| **WarningUsagePointsSolutions** | Write | uint32 | The warning number of performance points for sandbox solutions for this template ||
-| **Ensure** | Write | string | Present to create this template, absent to ensure it does not exist |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the quota template | |
+| **StorageMaxInMB** | Write | UInt32 | The maximum storage for sites of this template in MB | |
+| **StorageWarningInMB** | Write | UInt32 | The amount of storage for sites of this template that triggers a warning | |
+| **MaximumUsagePointsSolutions** | Write | UInt32 | The maximum number of performance points for sandbox solutions for this template | |
+| **WarningUsagePointsSolutions** | Write | UInt32 | The warning number of performance points for sandbox solutions for this template | |
+| **Ensure** | Write | String | Present to create this template, absent to ensure it does not exist | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -28,10 +28,12 @@ parameter, the quota template is created.
 
 ### Example 1
 
+
 This example creates a specific quota template in the local farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

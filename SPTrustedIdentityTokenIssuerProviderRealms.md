@@ -4,12 +4,21 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IssuerName** | Key | String | Name of the SPTrustedIdentityTokenIssuer ||
-| **ProviderRealms** | Write | String[] | Realms to set. Those not in this list will be removed ||
-| **ProviderRealmsToInclude** | Write | String[] | Realms to add. Realms not in this list will be left ||
-| **ProviderRealmsToExclude** | Write | String[] | Realms to remove. Realms not in this list will be left ||
-| **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IssuerName** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
+| **ProviderRealms** | Write | MSFT_SPProviderRealm[] | Realms to set. Those not in this list will be removed | |
+| **ProviderRealmsToInclude** | Write | MSFT_SPProviderRealm[] | Realms to add. Realms not in this list will be left | |
+| **ProviderRealmsToExclude** | Write | MSFT_SPProviderRealm[] | Realms to remove. Realms not in this list will be left | |
+| **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPProviderRealm
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **RealmUrl** | Key | String | Realm Url | |
+| **RealmUrn** | Required | String | RealmUrn | |
 
 ## Description
 
@@ -31,11 +40,13 @@ unique, otherwise existing RealmUrn value will be updated/replaced.
 
 ### Example 1
 
+
 This example adds provider realms to existing trusted token issuer.
 Existing will be removed.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -69,11 +80,13 @@ Configuration Example
 
 ### Example 2
 
+
 This example adds provider realms to existing trusted token issuer.
 Existing are left and not removed.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -108,12 +121,14 @@ Configuration Example
 
 ### Example 3
 
-This example excludes provider realms from 
+
+This example excludes provider realms from
 existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -147,12 +162,14 @@ Configuration Example
 
 ### Example 4
 
-This example includes and excludes provider realms 
+
+This example includes and excludes provider realms
 from existing trusted token issuer.
 Existing and not excluded are left and not removed.
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]

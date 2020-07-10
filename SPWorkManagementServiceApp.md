@@ -4,17 +4,17 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the work management service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **Ensure** | Write | string | Present to ensure the app exists, Absent to ensure it is removed |Present, Absent|
-| **ApplicationPool** | Write | String | The name of the application pool this will run in ||
-| **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | uint32 | The minimum amount of time bween EWS sync subscription searches ||
-| **MinimumTimeBetweenProviderRefreshes** | Write | uint32 | The minimum time between provider refreshes ||
-| **MinimumTimeBetweenSearchQueries** | Write | uint32 | The minimum time between search queries ||
-| **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | uint32 | The number of subscription syncronisations per EWS sync run ||
-| **NumberOfUsersEwsSyncWillProcessAtOnce** | Write | uint32 | How many users will EWS calls include at once ||
-| **NumberOfUsersPerEwsSyncBatch** | Write | uint32 | How many users are included in a batch for EWS ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the work management service application | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **Ensure** | Write | String | Present to ensure the app exists, Absent to ensure it is removed | Present, Absent |
+| **ApplicationPool** | Write | String | The name of the application pool this will run in | |
+| **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | UInt32 | The minimum amount of time bween EWS sync subscription searches | |
+| **MinimumTimeBetweenProviderRefreshes** | Write | UInt32 | The minimum time between provider refreshes | |
+| **MinimumTimeBetweenSearchQueries** | Write | UInt32 | The minimum time between search queries | |
+| **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | UInt32 | The number of subscription syncronisations per EWS sync run | |
+| **NumberOfUsersEwsSyncWillProcessAtOnce** | Write | UInt32 | How many users will EWS calls include at once | |
+| **NumberOfUsersPerEwsSyncBatch** | Write | UInt32 | How many users are included in a batch for EWS | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -47,10 +47,12 @@ https://technet.microsoft.com/en-us/library/mt346112(v=office.16).aspx
 
 ### Example 1
 
+
 This example creates a new work management service app in the local farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

@@ -4,29 +4,29 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **InstallerPath** | Required | String | The full path to prerequisiteinstaller.exe ||
-| **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not ||
-| **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update ||
-| **SQLNCli** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **PowerShell** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
-| **NETFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
-| **IDFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
-| **Sync** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **AppFabric** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **IDFX11** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **MSIPCClient** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **WCFDataServices** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
-| **KB2671763** | Write | String | The path to the installer for this prerequisite (SP2013 only) ||
-| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite (SP2013 and SP2016) ||
-| **MSVCRT11** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
-| **MSVCRT14** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
-| **KB3092423** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
-| **ODBC** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
-| **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) ||
-| **DotNet472** | Write | String | The path to the installer for this prerequisite (SP2019 only) ||
-| **MSVCRT141** | Write | String | The path to the installer for this prerequisite (SP2019 only) ||
-| **Ensure** | Write | string | Present to install the prerequisites. Absent is currently not supported |Present, Absent|
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **InstallerPath** | Required | String | The full path to prerequisiteinstaller.exe | |
+| **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not | |
+| **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update | |
+| **SQLNCli** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **PowerShell** | Write | String | The path to the installer for this prerequisite (SP2013 only) | |
+| **NETFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) | |
+| **IDFX** | Write | String | The path to the installer for this prerequisite (SP2013 only) | |
+| **Sync** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **AppFabric** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **IDFX11** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **MSIPCClient** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **WCFDataServices** | Write | String | The path to the installer for this prerequisite (SP2013 only) | |
+| **KB2671763** | Write | String | The path to the installer for this prerequisite (SP2013 only) | |
+| **WCFDataServices56** | Write | String | The path to the installer for this prerequisite (SP2013, SP2016 and SP2019) | |
+| **MSVCRT11** | Write | String | The path to the installer for this prerequisite (SP2016 and SP2019) | |
+| **MSVCRT14** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
+| **KB3092423** | Write | String | The path to the installer for this prerequisite (SP2016 and SP2019) | |
+| **ODBC** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
+| **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
+| **DotNet472** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
+| **MSVCRT141** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
+| **Ensure** | Write | String | Present to install the prerequisites. Absent is currently not supported | Present, Absent |
 
 ## Description
 
@@ -84,8 +84,10 @@ https://docs.microsoft.com/en-us/sharepoint/install/hardware-and-software-requir
 
 ### Example 1
 
+
 This module will install the prerequisites for SharePoint. This resource will run in
 online mode, looking to download all prerequisites from the internet.
+
 
 ```powershell
     Configuration Example
@@ -110,8 +112,10 @@ online mode, looking to download all prerequisites from the internet.
 
 ### Example 2
 
+
 This module will install the prerequisites for SharePoint 2013. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
+
 
 ```powershell
     Configuration Example
@@ -148,8 +152,10 @@ offline mode, running all prerequisite installations from the specified paths.
 
 ### Example 3
 
+
 This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
+
 
 ```powershell
     Configuration Example

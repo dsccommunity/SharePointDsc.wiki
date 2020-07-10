@@ -4,15 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the result source ||
-| **ScopeName** | Key | String | The scope at which the Result Source will be created. Options are SSA, SPSite or SPWeb |SSA, SPSite, SPWeb|
-| **ScopeUrl** | Key | String | The URI of the site where to create the result source. Leave empty to have it created globally ||
-| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with ||
-| **Query** | Required | String | The query to pass to the provider source ||
-| **ProviderType** | Required | String | The provider type to use for the result source ||
-| **ConnectionUrl** | Write | String | The URI to connect to the remote location ||
-| **Ensure** | Write | string | Present if the result source should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the result source | |
+| **ScopeName** | Key | String | The scope at which the Result Source will be created. Options are SSA, SPSite or SPWeb | SSA, SPSite, SPWeb |
+| **ScopeUrl** | Key | String | The URI of the site where to create the result source. Leave empty to have it created globally | |
+| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with | |
+| **Query** | Required | String | The query to pass to the provider source | |
+| **ProviderType** | Required | String | The provider type to use for the result source | |
+| **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
+| **Ensure** | Write | String | Present if the result source should exist, absent if it should not | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -55,7 +55,9 @@ $providers.Keys
 
 ### Example 1
 
+
 This example shows how to create a remote sharepoint search result source
+
 
 ```powershell
     Configuration Example

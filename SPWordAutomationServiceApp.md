@@ -4,25 +4,27 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | THe name of the service application ||
-| **Ensure** | Write | string | Present to ensure the app exists, absent to ensure that it does not |Present, Absent|
-| **ApplicationPool** | Write | string | The name of the application pool to run the service app in ||
-| **DatabaseName** | Write | string | The name of the database for the service app ||
-| **DatabaseServer** | Write | string | The name of the server that will host the database ||
-| **SupportedFileFormats** | Write | string[] | The list of supported file types |docx, doc, mht, rtf, xml|
-| **DisableEmbeddedFonts** | Write | boolean | Should embedded fonts be disabled ||
-| **MaximumMemoryUsage** | Write | uint32 | What is the maximum amount of memory the service app should use (in MB) ||
-| **RecycleThreshold** | Write | uint32 | What is the recycle threshold for this service app ||
-| **DisableBinaryFileScan** | Write | boolean | Should binary file scans be disabled ||
-| **ConversionProcesses** | Write | uint32 | How many conversion processes can be run at once ||
-| **JobConversionFrequency** | Write | uint32 | How frequently should new jobs be started from the queue (in minutes) ||
-| **NumberOfConversionsPerProcess** | Write | uint32 | How many document conversions should be included in a single process ||
-| **TimeBeforeConversionIsMonitored** | Write | uint32 | How long can a conversion be run before it becomes monitored ||
-| **MaximumConversionAttempts** | Write | uint32 | What is the maximum number of attempts to convert a document ||
-| **MaximumSyncConversionRequests** | Write | uint32 | What is the maximum number of sync conversion requests for the service app ||
-| **KeepAliveTimeout** | Write | uint32 | How long is the keep alive timeout set to for the service app ||
-| **MaximumConversionTime** | Write | uint32 | What is the maximum time in seconds for a document conversion to be allowed to run ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | THe name of the service application | |
+| **Ensure** | Write | String | Present to ensure the app exists, absent to ensure that it does not | Present, Absent |
+| **ApplicationPool** | Write | String | The name of the application pool to run the service app in | |
+| **DatabaseName** | Write | String | The name of the database for the service app | |
+| **DatabaseServer** | Write | String | The name of the server that will host the database | |
+| **SupportedFileFormats** | Write | StringArray[] | The list of supported file types | docx, doc, mht, rtf, xml |
+| **DisableEmbeddedFonts** | Write | Boolean | Should embedded fonts be disabled | |
+| **MaximumMemoryUsage** | Write | UInt32 | What is the maximum amount of memory the service app should use (in MB) | |
+| **RecycleThreshold** | Write | UInt32 | What is the recycle threshold for this service app | |
+| **DisableBinaryFileScan** | Write | Boolean | Should binary file scans be disabled | |
+| **ConversionProcesses** | Write | UInt32 | How many conversion processes can be run at once | |
+| **JobConversionFrequency** | Write | UInt32 | How frequently should new jobs be started from the queue (in minutes) | |
+| **NumberOfConversionsPerProcess** | Write | UInt32 | How many document conversions should be included in a single process | |
+| **TimeBeforeConversionIsMonitored** | Write | UInt32 | How long can a conversion be run before it becomes monitored | |
+| **MaximumConversionAttempts** | Write | UInt32 | What is the maximum number of attempts to convert a document | |
+| **MaximumSyncConversionRequests** | Write | UInt32 | What is the maximum number of sync conversion requests for the service app | |
+| **KeepAliveTimeout** | Write | UInt32 | How long is the keep alive timeout set to for the service app | |
+| **MaximumConversionTime** | Write | UInt32 | What is the maximum time in seconds for a document conversion to be allowed to run | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -46,10 +48,12 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example makes sure the service application exists and has a specific configuration
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -59,9 +63,9 @@ This example makes sure the service application exists and has a specific config
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPWordAutomationServiceApp WordAutomation 
+            SPWordAutomationServiceApp WordAutomation
             {
-                Name = "Word Automation Service Application" 
+                Name = "Word Automation Service Application"
                 Ensure = "Present"
                 ApplicationPool = "SharePoint Web Services"
                 DatabaseName = "WordAutomation_DB"
@@ -76,21 +80,23 @@ This example makes sure the service application exists and has a specific config
                 NumberOfConversionsPerProcess = 12
                 TimeBeforeConversionIsMonitored = 5
                 MaximumConversionAttempts = 2
-                MaximumSyncConversionRequests = 25 
+                MaximumSyncConversionRequests = 25
                 KeepAliveTimeout = 30
                 MaximumConversionTime = 300
-                PsDscRunAsCredential = $SetupAccount 
-            } 
+                PsDscRunAsCredential = $SetupAccount
+            }
         }
     }
 ```
 
 ### Example 2
 
+
 This example removes a word automation service app
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -100,11 +106,11 @@ This example removes a word automation service app
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPWordAutomationServiceApp WordAutomation 
+            SPWordAutomationServiceApp WordAutomation
             {
-                Name = "Word Automation Service Application" 
+                Name = "Word Automation Service Application"
                 Ensure = "Absent"
-                PsDscRunAsCredential = $SetupAccount 
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

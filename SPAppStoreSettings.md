@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **AllowAppPurchases** | Write | Boolean | Specifies if App Purchases from the SharePoint Store are allowed ||
-| **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application | |
+| **AllowAppPurchases** | Write | Boolean | Specifies if App Purchases from the SharePoint Store are allowed | |
+| **AllowAppsForOffice** | Write | Boolean | Specifies if App Purchases for Office applications are allowed | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -21,10 +21,12 @@ and Office apps.
 
 ### Example 1
 
+
 This example shows how to configure the AppCatalog in the farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -46,10 +48,12 @@ This example shows how to configure the AppCatalog in the farm
 
 ### Example 2
 
+
 This example shows how to configure the AppCatalog in the farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -72,10 +76,12 @@ This example shows how to configure the AppCatalog in the farm
 
 ### Example 3
 
+
 This example shows how to configure the AppCatalog in the farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

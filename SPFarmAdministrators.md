@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Members** | Write | String[] | A list of members to set the group to. Those not in this list will be removed ||
-| **MembersToInclude** | Write | String[] | A list of members to add. Members not in this list will be left in the group ||
-| **MembersToExclude** | Write | String[] | A list of members to remove. Members not in this list will be left in the group ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Members** | Write | StringArray[] | A list of members to set the group to. Those not in this list will be removed | |
+| **MembersToInclude** | Write | StringArray[] | A list of members to add. Members not in this list will be left in the group | |
+| **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -29,8 +29,10 @@ management outside of this configuration resource.
 
 ### Example 1
 
+
 This example shows how to set a specific list of members for the farm admins group.
 Any members not in this list will be removed.
+
 
 ```powershell
     Configuration Example
@@ -55,10 +57,12 @@ Any members not in this list will be removed.
 
 ### Example 2
 
+
 This example shows how certain changes are made to the farm admins groups. Here any
 members in the MembersToInclude property are added, and members in the MembersToExclude
 property are removed. Any members that exist in the farm admins group that aren't listed
 in either of these properties are left alone.
+
 
 ```powershell
     Configuration Example

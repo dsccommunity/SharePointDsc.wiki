@@ -4,22 +4,25 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the user profile service ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | string | The name of the application pool to run the service app in ||
-| **MySiteHostLocation** | Write | string | The URL of the my site host collection ||
-| **MySiteManagedPath** | Write | string | The Managed Path of the my site sites ||
-| **ProfileDBName** | Write | string | The name of the profile database ||
-| **ProfileDBServer** | Write | string | The name of the server to host the profile database ||
-| **SocialDBName** | Write | string | The name of the social database ||
-| **SocialDBServer** | Write | string | The name of the database server to host the social database ||
-| **SyncDBName** | Write | string | The name of the sync database ||
-| **SyncDBServer** | Write | string | The name of the database server to host the sync database ||
-| **EnableNetBIOS** | Write | boolean | Whether Farm should resolve NetBIOS domain names ||
-| **NoILMUsed** | Write | boolean | Specifies if the service application should be configured to use AD Import ||
-| **SiteNamingConflictResolution** | Write | string | Specifies which SiteNamingConflictResolution should be used |Username_CollisionError, Username_CollisionDomain, Domain_Username|
-| **Ensure** | Write | string | Present if the service app should exist, absent if it should not |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the user profile service | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
+| **MySiteHostLocation** | Required | String | The URL of the my site host collection | |
+| **MySiteManagedPath** | Write | String | The Managed Path of the my site sites | |
+| **ProfileDBName** | Write | String | The name of the profile database | |
+| **ProfileDBServer** | Write | String | The name of the server to host the profile database | |
+| **SocialDBName** | Write | String | The name of the social database | |
+| **SocialDBServer** | Write | String | The name of the database server to host the social database | |
+| **SyncDBName** | Write | String | The name of the sync database | |
+| **SyncDBServer** | Write | String | The name of the database server to host the sync database | |
+| **EnableNetBIOS** | Write | Boolean | Whether Farm should resolve NetBIOS domain names | |
+| **NoILMUsed** | Write | Boolean | Specifies if the service application should be configured to use AD Import | |
+| **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | Username_CollisionError, Username_CollisionDomain, Domain_Username |
+| **UpdateProxyGroup** | Write | Boolean | Specifies if an issue with Service App Proxy Groups should be automatically corrected (see wiki for more info). Default value is true. | |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -59,11 +62,25 @@ NOTE2:
 You should always specify the MySiteHostLocation parameter. Currently this is not
 a required parameter, but will be as of SharePointDsc v4.0.
 
+NOTE3:
+The UpdateProxyGroup parameter fixes the following issue:
+The User Profile service is looking up the proxy groups to find the correct MMS.
+Unfortunately it doesn't follow what you configured in Central Administration.
+Instead it verifies an obsolete ServiceApplicationProxyGroup property of the UPA,
+which is always pointing to the default proxy group.
+
+It seems that property doesn't get updated for any Service Application when you
+modify the associations in Central Administration and it can store only one
+association (while in central administration a Service Application can be added
+to multiple proxy groups).
+
 ## Examples
 
 ### Example 1
 
+
 This example adds a new user profile service application to the local farm
+
 
 ```powershell
     Configuration Example
@@ -97,7 +114,9 @@ This example adds a new user profile service application to the local farm
 
 ### Example 2
 
+
 This example adds a new user profile service application to the local farm
+
 
 ```powershell
     Configuration Example
@@ -105,11 +124,7 @@ This example adds a new user profile service application to the local farm
         param(
             [Parameter(Mandatory = $true)]
             [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount
+            $SetupAccount
         )
         Import-DscResource -ModuleName SharePointDsc
 
@@ -136,7 +151,9 @@ This example adds a new user profile service application to the local farm
 
 ### Example 3
 
+
 This example adds a new user profile service application to the local farm
+
 
 ```powershell
     Configuration Example
@@ -144,11 +161,7 @@ This example adds a new user profile service application to the local farm
         param(
             [Parameter(Mandatory = $true)]
             [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount
+            $SetupAccount
         )
         Import-DscResource -ModuleName SharePointDsc
 

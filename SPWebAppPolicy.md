@@ -4,12 +4,23 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **Members** | Write | String[] | Exact list of accounts that will have to get Web Policy permissions ||
-| **MembersToInclude** | Write | String[] | List of all accounts that must be in the Web Policy group ||
-| **MembersToExclude** | Write | String[] | List of all accounts that are not allowed to have any Web Policy permissions ||
-| **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application | |
+| **Members** | Write | MSFT_SPWebPolicyPermissions[] | Exact list of accounts that will have to get Web Policy permissions | |
+| **MembersToInclude** | Write | MSFT_SPWebPolicyPermissions[] | List of all accounts that must be in the Web Policy group | |
+| **MembersToExclude** | Write | MSFT_SPWebPolicyPermissions[] | List of all accounts that are not allowed to have any Web Policy permissions | |
+| **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPWebPolicyPermissions
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Username** | Required | String | Name of the account | |
+| **PermissionLevel** | Write | StringArray[] | Permission level of the account | Deny All, Deny Write, Full Read, Full Control |
+| **IdentityType** | Write | String | Identity type for this entry, either claims or native. If not specified it will default to whatever mode the web application is in. | Claims, Native |
+| **ActAsSystemAccount** | Write | Boolean | Specifies if the account is allowed to act as a system account | |
 
 ## Description
 
@@ -37,11 +48,13 @@ ActAsSystemAccount property to $true without setting the permission level to
 
 ### Example 1
 
+
 This example sets the specific web app policy for the specified web app to
 match the provided list below.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -74,11 +87,13 @@ match the provided list below.
 
 ### Example 2
 
+
 This example shows how to include specific members while excluding other members
-from the policy of the web app. 
+from the policy of the web app.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -106,7 +121,7 @@ from the policy of the web app.
                         Username = "contoso\user3"
                     })
                 )
-                SetCacheAccountsPolicy = $true 
+                SetCacheAccountsPolicy = $true
                 PsDscRunAsCredential   = $SetupAccount
             }
         }

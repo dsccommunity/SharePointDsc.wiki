@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The default zone URL of the Project site to manage the group at ||
-| **EntityName** | Key | string | The name of the user or group ||
-| **EntityType** | Key | string | What type of entity are you setting permissions for? |User, Group|
-| **AllowPermissions** | Write | string[] | What permissions should be allowed for this entity? ||
-| **DenyPermissions** | Write | string[] | What permissions should be denied for this entity? ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The default zone URL of the Project site to manage the group at | |
+| **EntityName** | Key | String | The name of the user or group | |
+| **EntityType** | Key | String | What type of entity are you setting permissions for? | User, Group |
+| **AllowPermissions** | Write | StringArray[] | What permissions should be allowed for this entity? | |
+| **DenyPermissions** | Write | StringArray[] | What permissions should be denied for this entity? | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -23,10 +23,12 @@ specific project server group or an individual resource.
 
 ### Example 1
 
+
 This example shows how to set permissions for a specific resource in a PWA site
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -35,7 +37,7 @@ Configuration Example
     )
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost 
+    node localhost
     {
         SPProjectServerGlobalPermissions Permissions
         {
@@ -84,10 +86,12 @@ Configuration Example
 
 ### Example 2
 
+
 This example shows how to set permissions for a specific group that exists in a PWA site
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -96,7 +100,7 @@ Configuration Example
     )
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost 
+    node localhost
     {
         SPProjectServerGlobalPermissions Permissions
         {

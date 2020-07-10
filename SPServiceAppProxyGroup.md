@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the Proxy Group to create ||
-| **Ensure** | Write | string | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists |Present, Absent|
-| **ServiceAppProxies** | Write | String[] | List of service application proxies that belong in this proxy group, all others will be removed ||
-| **ServiceAppProxiesToInclude** | Write | String[] | List of service application proxies to add to this proxy group, existing proxies will remain ||
-| **ServiceAppProxiesToExclude** | Write | String[] | List of service application proxies to remove from this proxy grop, all others will remain ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Name of the Proxy Group to create | |
+| **Ensure** | Write | String | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists | Present, Absent |
+| **ServiceAppProxies** | Write | StringArray[] | List of service application proxies that belong in this proxy group, all others will be removed | |
+| **ServiceAppProxiesToInclude** | Write | StringArray[] | List of service application proxies to add to this proxy group, existing proxies will remain | |
+| **ServiceAppProxiesToExclude** | Write | StringArray[] | List of service application proxies to remove from this proxy grop, all others will remain | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -40,11 +40,13 @@ parameter, the proxy group is created.
 
 ### Example 1
 
-This example creates two seperate proxy groups of service apps that can be 
+
+This example creates two seperate proxy groups of service apps that can be
 assigned to web apps in the farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

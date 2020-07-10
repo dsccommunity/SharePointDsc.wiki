@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **MailAddress** | Required | string | The email address to send notifications of password changes to ||
-| **DaysBeforeExpiry** | Write | Uint32 | The number of days before password expiry to send send emails ||
-| **PasswordChangeWaitTimeSeconds** | Write | Uint32 | The duration that a password reset will wait for before it times out ||
-| **NumberOfRetries** | Write | Uint32 | How many retries if the password change fails ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **MailAddress** | Required | String | The email address to send notifications of password changes to | |
+| **DaysBeforeExpiry** | Write | UInt32 | The number of days before password expiry to send send emails | |
+| **PasswordChangeWaitTimeSeconds** | Write | UInt32 | The duration that a password reset will wait for before it times out | |
+| **NumberOfRetries** | Write | UInt32 | How many retries if the password change fails | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -26,7 +26,9 @@ notifications of when passwords are reset, as well as behavior when a reset
 
 ### Example 1
 
+
 This example sets the password change settings for managed accounts in the local farm
+
 
 ```powershell
     Configuration Example

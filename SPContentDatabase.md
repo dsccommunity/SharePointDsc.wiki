@@ -4,14 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Specifies the name of the content database ||
-| **DatabaseServer** | Write | string | The name of the database server to host the content DB ||
-| **WebAppUrl** | Required | string | The URL of the web application ||
-| **Enabled** | Write | Boolean | Should the database be enabled ||
-| **WarningSiteCount** | Write | Uint16 | Specify the site collection warning limit for the content database ||
-| **MaximumSiteCount** | Write | Uint16 | Specify the site collection maximum limit for the content database ||
-| **Ensure** | Write | string | Present to create this database, absent to ensure it does not exist |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Specifies the name of the content database | |
+| **DatabaseServer** | Write | String | The name of the database server to host the content DB | |
+| **WebAppUrl** | Required | String | The URL of the web application | |
+| **Enabled** | Write | Boolean | Should the database be enabled | |
+| **WarningSiteCount** | Write | UInt16 | Specify the site collection warning limit for the content database | |
+| **MaximumSiteCount** | Write | UInt16 | Specify the site collection maximum limit for the content database | |
+| **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -22,9 +24,10 @@ This resource is used to add and remove Content Databases to web applications
 and configure these databases.
 
 NOTE:
-The resource cannot be used to move the database to a different SQL instance.
-It will throw an error when it detects that the specified SQL instance is a
-different instance that is currently in use.
+The DatabaseServer parameter can be null.  If provided for an existing content
+database, it will throw an error when it detects that the specified SQL instance
+is a different instance that is currently in use.  The resource cannot be used
+to move the database to a different SQL instance.
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the content database is provisioned.
@@ -33,10 +36,12 @@ parameter, the content database is provisioned.
 
 ### Example 1
 
+
 This example creates a new content database for the specified web application.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -46,7 +51,7 @@ This example creates a new content database for the specified web application.
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPContentDatabase ContentDB 
+            SPContentDatabase ContentDB
             {
                 Name                 = "SharePoint_Content_01"
                 DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
@@ -62,12 +67,14 @@ This example creates a new content database for the specified web application.
 
 ### Example 2
 
-This example dismounts a content database from the specified web application. This 
-will not remove the database from SQL server however, only taking it out of the 
+
+This example dismounts a content database from the specified web application. This
+will not remove the database from SQL server however, only taking it out of the
 web applications configuration.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -77,7 +84,7 @@ web applications configuration.
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPContentDatabase ContentDB 
+            SPContentDatabase ContentDB
             {
                 Name                 = "SharePoint_Content_01"
                 DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"

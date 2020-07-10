@@ -4,17 +4,17 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **Ensure** | Required | String | Present ensures Incoming Email is enabled. Absent disables incoming email |Present, Absent|
-| **UseAutomaticSettings** | Write | Boolean | Automatic Settings enables a local SMTP service on the SharePoint server. Set to False to use an external drop folder ||
-| **UseDirectoryManagementService** | Write | string | Set to Yes, the service supports the creation and management of e-mail distribution groups from SharePoint Sites, and creates mail contacts mail enabled SharePoint lists. Set to Remote to use a remote SharePoint Directory Management Web Service |Yes, No, Remote|
-| **RemoteDirectoryManagementURL** | Write | String | URL to the remote SharePoint Directory Management Web Service ||
-| **ServerAddress** | Write | String | SMTP Server Address when Directory Managment Service mode is used ||
-| **DLsRequireAuthenticatedSenders** | Write | Boolean | SharePoint Distribution lists accept from authenticated senders only ||
-| **DistributionGroupsEnabled** | Write | Boolean | Allow creation of distribution groups from within SharePoint ||
-| **ServerDisplayAddress** | Write | String | Email server display address 'mylist@example.com' ||
-| **DropFolder** | Write | String | Path to email drop folder if not using Automatic Settings ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **Ensure** | Required | String | Present ensures Incoming Email is enabled. Absent disables incoming email | Present, Absent |
+| **UseAutomaticSettings** | Write | Boolean | Automatic Settings enables a local SMTP service on the SharePoint server. Set to False to use an external drop folder | |
+| **UseDirectoryManagementService** | Write | String | Set to Yes, the service supports the creation and management of e-mail distribution groups from SharePoint Sites, and creates mail contacts mail enabled SharePoint lists. Set to Remote to use a remote SharePoint Directory Management Web Service | Yes, No, Remote |
+| **RemoteDirectoryManagementURL** | Write | String | URL to the remote SharePoint Directory Management Web Service | |
+| **ServerAddress** | Write | String | SMTP Server Address when Directory Managment Service mode is used | |
+| **DLsRequireAuthenticatedSenders** | Write | Boolean | SharePoint Distribution lists accept from authenticated senders only | |
+| **DistributionGroupsEnabled** | Write | Boolean | Allow creation of distribution groups from within SharePoint | |
+| **ServerDisplayAddress** | Write | String | Email server display address 'mylist@example.com' | |
+| **DropFolder** | Write | String | Path to email drop folder if not using Automatic Settings | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -34,7 +34,9 @@ where SharePoint can create mail contacts and distribution groups.
 
 ### Example 1
 
+
 This example shows how to configure SharePoint Incoming Email in Automatic Mode
+
 
 ```powershell
 Configuration Example
@@ -62,7 +64,9 @@ Configuration Example
 
 ### Example 2
 
+
 This example shows how to configure SharePoint Incoming Email in Advanced Mode
+
 
 ```powershell
 Configuration Example

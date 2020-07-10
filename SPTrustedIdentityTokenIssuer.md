@@ -4,19 +4,29 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer ||
-| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer ||
-| **Realm** | Required | String | Default Realm that is passed to identity provider ||
-| **SignInUrl** | Required | String | URL of the identity provider where user is redirected to for authentication ||
-| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user ||
-| **ClaimsMappings** | Required | String[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping ||
-| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\\My ||
-| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already ||
-| **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer ||
-| **ProviderSignOutUri** | Write | String | Sign-out URL ||
-| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication ||
-| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
+| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
+| **Realm** | Required | String | Default Realm that is passed to identity provider | |
+| **SignInUrl** | Required | String | URL of the identity provider where user is redirected to for authentication | |
+| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
+| **ClaimsMappings** | Required | MSFT_SPClaimTypeMapping[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping | |
+| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
+| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
+| **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer | |
+| **ProviderSignOutUri** | Write | String | Sign-out URL | |
+| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
+| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+
+### MSFT_SPClaimTypeMapping
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | Display name of the incoming claim type | |
+| **IncomingClaimType** | Required | String | URI of the incoming claim type | |
+| **LocalClaimType** | Write | String | URI of the local claim type, not required if same as IncomingClaimType | |
 
 ## Description
 
@@ -27,7 +37,10 @@ This resource is used to create or remove SPTrustedIdentityTokenIssuer in a
 SharePoint farm.
 
 Either parameter SigningCertificateThumbPrint or SigningCertificateFilePath
-must be set, but not both.
+must be set. If specifying both SigningCertificateThumbPrint and
+SigningCertificateFilePath, the certificate thumbprint will be verified
+with the specified SigningCertificateThumbPrint. If the thumbprints doesn't
+match an exception will be thrown.
 
 The SigningCertificateThumbPrint must be the thumbprint of the signing
 certificate stored in the certificate store LocalMachine\My of the server
@@ -56,10 +69,13 @@ parameter, the token issuer is created.
 
 ### Example 1
 
-This example deploys a trusted token issuer to the local farm.
+
+This example deploys a trusted token issuer to the local farm, using
+a certificate in the local certificate store.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -99,10 +115,13 @@ This example deploys a trusted token issuer to the local farm.
 
 ### Example 2
 
-This example deploys a trusted token issuer to the local farm.
+
+This example deploys a trusted token issuer to the local farm, using
+a certificate in a file path.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

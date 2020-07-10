@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application to set the accounts for ||
-| **SuperUserAlias** | Required | string | The account name for the super user ||
-| **SuperReaderAlias** | Required | string | The account name for the super reader ||
-| **SetWebAppPolicy** | Write | boolean | Should the web app policy be set for these accounts? ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application to set the accounts for | |
+| **SuperUserAlias** | Required | String | The account name for the super user | |
+| **SuperReaderAlias** | Required | String | The account name for the super reader | |
+| **SetWebAppPolicy** | Write | Boolean | Should the web app policy be set for these accounts? | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -23,11 +23,13 @@ for the specified web application object (as described in the TechNet article
 
 ### Example 1
 
+
 This example sets the super use and reader accounts for the specified web app. It will
 also set the appropriate web app policies by default for these accounts.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -50,12 +52,14 @@ also set the appropriate web app policies by default for these accounts.
 
 ### Example 2
 
+
 This example sets the super use and reader accounts for the specified web app. It will
 not set the web app policies for these accounts though, allowing them to be controlled
 elsewhere (either manually or with SPWebAppPolicy)
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

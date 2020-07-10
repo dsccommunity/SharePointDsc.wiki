@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded ||
-| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload ||
-| **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded ||
-| **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning ||
-| **TimeoutDuration** | Write | Uint16 | What is the timeout for an AV scan in seconds ||
-| **NumberOfThreads** | Write | Uint16 | How many concurrent threads should the AV engine be able to run on a server ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded | |
+| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload | |
+| **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded | |
+| **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning | |
+| **TimeoutDuration** | Write | UInt16 | What is the timeout for an AV scan in seconds | |
+| **NumberOfThreads** | Write | UInt16 | How many concurrent threads should the AV engine be able to run on a server | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -28,16 +28,20 @@ installed on the servers that integrates with SharePoint.
 
 ### Example 1
 
+
 This example shows how to apply specific anti-virus configuration to the farm
+
 
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
@@ -48,6 +52,7 @@ This example shows how to apply specific anti-virus configuration to the farm
                 ScanOnUpload          = $true
                 AllowDownloadInfected = $false
                 AttemptToClean        = $false
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

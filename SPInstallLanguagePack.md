@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries ||
-| **BinaryInstallDays** | Write | String[] | Specify on which dates the installation is allowed |mon, tue, wed, thu, fri, sat, sun|
-| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed ||
-| **Ensure** | Write | string | Present to install SharePoint. Absent is currently not supported |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries | |
+| **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | mon, tue, wed, thu, fri, sat, sun |
+| **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
+| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -36,12 +36,14 @@ SPInstallLanguagePack will throw an error when it detects the file is blocked.
 
 ### Example 1
 
+
 This module will install the SharePoint Language Pack. The binaries for
 SharePoint in this scenario are stored at C:\SPInstall (so it will look to run
 C:\SPInstall\Setup.exe)
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -62,12 +64,14 @@ C:\SPInstall\Setup.exe)
 
 ### Example 2
 
+
 This module will install the SharePoint Language Pack in the specified timeframe.
 The binaries for SharePoint in this scenario are stored at C:\SPInstall (so it
 will look to run C:\SPInstall\Setup.exe)
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

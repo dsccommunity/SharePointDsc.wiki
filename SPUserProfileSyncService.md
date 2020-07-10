@@ -4,11 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **UserProfileServiceAppName** | Key | string | The name of the user profile service for this sync instance ||
-| **Ensure** | Write | string | Present to ensure the service is running, absent to ensure it is not |Present, Absent|
-| **FarmAccount** | Write | PSCredential | PARAMETER IS NOT USED ANYMORE, WILL BE REMOVED IN V3.0 ||
-| **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **UserProfileServiceAppName** | Key | String | The name of the user profile service for this sync instance | |
+| **Ensure** | Write | String | Present to ensure the service is running, absent to ensure it is not | Present, Absent |
+| **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -43,7 +42,9 @@ http://www.powershellmagazine.com/2014/03/06/accidental-sabotage-beware-of-creds
 
 ### Example 1
 
+
 This example provisions the user profile sync service to the local server
+
 
 ```powershell
     Configuration Example
@@ -51,11 +52,7 @@ This example provisions the user profile sync service to the local server
         param(
             [Parameter(Mandatory = $true)]
             [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount
+            $SetupAccount
         )
         Import-DscResource -ModuleName SharePointDsc
 
@@ -64,7 +61,6 @@ This example provisions the user profile sync service to the local server
             {
                 UserProfileServiceAppName = "User Profile Service Application"
                 Ensure                    = "Present"
-                FarmAccount               = $FarmAccount
                 RunOnlyWhenWriteable      = $true
                 PsDscRunAsCredential      = $SetupAccount
             }

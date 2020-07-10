@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' |Yes|
-| **PerformanceLevel** | Write | string | Specifies the performance level of the crawler |Reduced, PartlyReduced, Maximum|
-| **ContactEmail** | Write | string | Specifies the contact email used by the crawler ||
-| **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | Reduced, PartlyReduced, Maximum |
+| **ContactEmail** | Write | String | Specifies the contact email used by the crawler | |
+| **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -24,7 +24,9 @@ in each configuration.
 
 ### Example 1
 
+
 This example creates a new search service app in the local farm
+
 
 ```powershell
     Configuration Example

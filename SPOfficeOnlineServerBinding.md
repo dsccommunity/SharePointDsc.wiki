@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Zone** | Key | string | The zone for this binding |Internal-HTTP, Internal-HTTPS, External-HTTP, External-HTTPS|
-| **DnsName** | Required | string | The DNS name of the server/s that are running Office Web Apps ||
-| **Ensure** | Write | string | Present ensures the binding for this zone exists, absent ensures it doesn't |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Zone** | Key | String | The zone for this binding | Internal-HTTP, Internal-HTTPS, External-HTTP, External-HTTPS |
+| **DnsName** | Required | String | The DNS name of the server/s that are running Office Web Apps | |
+| **Ensure** | Write | String | Present ensures the binding for this zone exists, absent ensures it doesn't | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -31,11 +31,13 @@ parameter, the zone is configured.
 
 ### Example 1
 
-This example shows how to create bindings to the internal-https zone for the 
+
+This example shows how to create bindings to the internal-https zone for the
 local SharePoint farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -45,7 +47,7 @@ local SharePoint farm.
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPOfficeOnlineServerBinding OosBinding 
+            SPOfficeOnlineServerBinding OosBinding
             {
                 Zone                 = "internal-https"
                 DnsName              = "webapps.contoso.com"
@@ -57,11 +59,13 @@ local SharePoint farm.
 
 ### Example 2
 
-This example shows how to remove bindings from the internal-http zone for the 
+
+This example shows how to remove bindings from the internal-http zone for the
 local SharePoint farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -71,7 +75,7 @@ local SharePoint farm.
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPOfficeOnlineServerBinding OosBinding 
+            SPOfficeOnlineServerBinding OosBinding
             {
                 Zone                 = "Internal-HTTP"
                 DnsName              = "webapps.contoso.com"

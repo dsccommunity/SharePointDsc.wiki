@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | key | string | The URL of the web application. If you want to set the global settings use the Central Admin URL ||
-| **SMTPServer** | Required | string | The SMTP server for outgoing mail ||
-| **FromAddress** | Required | string | The from address to put on messages ||
-| **ReplyToAddress** | Required | string | The email address that replies should be directed to ||
-| **CharacterSet** | Required | string | The character set to use on messages ||
-| **UseTLS** | Write | boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) ||
-| **SMTPPort** | Write | uint32 | The port which is used to connect to the SMTP server (SharePoint 2016 and 2019 only) ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application. If you want to set the global settings use the Central Admin URL | |
+| **SMTPServer** | Required | String | The SMTP server for outgoing mail | |
+| **FromAddress** | Required | String | The from address to put on messages | |
+| **ReplyToAddress** | Required | String | The email address that replies should be directed to | |
+| **CharacterSet** | Required | String | The character set to use on messages | |
+| **UseTLS** | Write | Boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) | |
+| **SMTPPort** | Write | UInt32 | The port which is used to connect to the SMTP server (SharePoint 2016 and 2019 only) | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -29,11 +29,13 @@ reply to address and the character set to be used for emails.
 
 ### Example 1
 
+
 This example shows to set outgoing email settings for the entire farm. Use the URL
 of the central admin site for the web app URL to apply for the entire farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -58,10 +60,12 @@ of the central admin site for the web app URL to apply for the entire farm.
 
 ### Example 2
 
+
 This example shows to set outgoing email settings for a specific web app
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]

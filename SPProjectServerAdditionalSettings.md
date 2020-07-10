@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | string | The default zone URL of the Project site to manage settings at ||
-| **ProjectProfessionalMinBuildNumber** | Write | string | What is the minimum build number for the Project Professional client that can connect? ||
-| **ServerCurrency** | Write | string | What is the default server currency? ||
-| **EnforceServerCurrency** | Write | boolean | Should all projects be forced to use the server currency? ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Url** | Key | String | The default zone URL of the Project site to manage settings at | |
+| **ProjectProfessionalMinBuildNumber** | Write | String | What is the minimum build number for the Project Professional client that can connect? | |
+| **ServerCurrency** | Write | String | What is the default server currency? | |
+| **EnforceServerCurrency** | Write | Boolean | Should all projects be forced to use the server currency? | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -22,10 +22,12 @@ This resource is used to manage the "additional settings" for a PWA instance
 
 ### Example 1
 
+
 This example shows how to apply additional settings to the PWA site
 
+
 ```powershell
-Configuration Example 
+Configuration Example
 {
     param(
         [Parameter(Mandatory = $true)]
@@ -34,13 +36,13 @@ Configuration Example
     )
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost 
+    node localhost
     {
         SPProjectServerAdditionalSettings Settings
         {
             Url                   = "http://projects.contoso.com/pwa"
             ServerCurrency        = "AUD"
-            EnforceServerCurrency = $true 
+            EnforceServerCurrency = $true
             PsDscRunAsCredential  = $SetupAccount
         }
     }

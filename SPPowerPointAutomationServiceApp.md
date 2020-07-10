@@ -4,16 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The name of the service application ||
-| **ProxyName** | Write | String | The name of the service application proxy ||
-| **ApplicationPool** | Write | String | The name of the application pool to run the service app in ||
-| **CacheExpirationPeriodInSeconds** | Write | Uint32 | Specifies the maximum time, in seconds, that items remain in the back-end server cache. The default value is 600 seconds (10 minutes). ||
-| **MaximumConversionsPerWorker** | Write | Uint32 | Specifies the maximum number of presentations that a conversion worker process can convert before recycling. The default value is 5. ||
-| **WorkerKeepAliveTimeoutInSeconds** | Write | Uint32 | Specifies the maximum time, in seconds, that a conversion worker process can be unresponsive before being terminated. The default value is 120 seconds. ||
-| **WorkerProcessCount** | Write | Uint32 | Specifies the number of active instances of the conversion worker process on each back-end. This value must be less than the Windows Communication Foundation (WCF) connection limit for this computer. The default value is 3. ||
-| **WorkerTimeoutInSeconds** | Write | Uint32 | Specifies the maximum time, in seconds, that a conversion worker process is given for any single conversion. The default is 300 seconds (5 minutes). ||
-| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the service application | |
+| **ProxyName** | Write | String | The name of the service application proxy | |
+| **ApplicationPool** | Write | String | The name of the application pool to run the service app in | |
+| **CacheExpirationPeriodInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that items remain in the back-end server cache. The default value is 600 seconds (10 minutes). | |
+| **MaximumConversionsPerWorker** | Write | UInt32 | Specifies the maximum number of presentations that a conversion worker process can convert before recycling. The default value is 5. | |
+| **WorkerKeepAliveTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process can be unresponsive before being terminated. The default value is 120 seconds. | |
+| **WorkerProcessCount** | Write | UInt32 | Specifies the number of active instances of the conversion worker process on each back-end. This value must be less than the Windows Communication Foundation (WCF) connection limit for this computer. The default value is 3. | |
+| **WorkerTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process is given for any single conversion. The default is 300 seconds (5 minutes). | |
+| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -31,10 +31,12 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
+
 This example makes sure the service application exists and has a specific configuration
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -44,9 +46,9 @@ This example makes sure the service application exists and has a specific config
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPPowerPointAutomationServiceApp PowerPointAutomation 
+            SPPowerPointAutomationServiceApp PowerPointAutomation
             {
-                Name = "PowerPoint Automation Service Application" 
+                Name = "PowerPoint Automation Service Application"
                 ProxyName = "PowerPoint Automation Service Application Proxy"
                 CacheExpirationPeriodInSeconds = 600
                 MaximumConversionsPerWorker = 5
@@ -55,18 +57,20 @@ This example makes sure the service application exists and has a specific config
                 WorkerTimeoutInSeconds = 300
                 ApplicationPool = "SharePoint Web Services"
                 Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount 
-            } 
+                PsDscRunAsCredential = $SetupAccount
+            }
         }
     }
 ```
 
 ### Example 2
 
+
 This example removes a word automation service app
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -76,11 +80,11 @@ This example removes a word automation service app
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPPowerPointAutomationServiceApp WordAutomation 
+            SPPowerPointAutomationServiceApp WordAutomation
             {
-                Name = "PowerPoint Automation Service Application" 
+                Name = "PowerPoint Automation Service Application"
                 Ensure = "Absent"
-                PsDscRunAsCredential = $SetupAccount 
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

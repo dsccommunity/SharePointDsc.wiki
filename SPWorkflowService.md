@@ -4,11 +4,11 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WorkflowHostUri** | Key | string | The URL of the Workflow Service ||
-| **SPSiteUrl** | Key | String | The URL of the Site Collection to associate with the Workflow Service Proxy ||
-| **ScopeName** | Write | String | Specify scope name. If not specified SharePoint will use the default scope name 'SharePoint' ||
-| **AllowOAuthHttp** | Write | Boolean | Specify whether or not to allow connection to the Workflow Service over Http ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WorkflowHostUri** | Key | String | The URL of the Workflow Service | |
+| **SPSiteUrl** | Key | String | The URL of the Site Collection to associate with the Workflow Service Proxy | |
+| **ScopeName** | Write | String | Specify scope name. If not specified SharePoint will use the default scope name 'SharePoint' | |
+| **AllowOAuthHttp** | Write | Boolean | Specify whether or not to allow connection to the Workflow Service over Http | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -34,7 +34,9 @@ by this resource.
 
 ### Example 1
 
+
 This example registers the workflow service over http.
+
 
 ```powershell
     Configuration Example
@@ -60,7 +62,9 @@ This example registers the workflow service over http.
 
 ### Example 2
 
+
 This example registers the workflow service specifying a custom scope name.
+
 
 ```powershell
     Configuration Example

@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **SiteUrl** | Key | string | The URL of the site collection that will be the app catalog for the web app that it is in ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **SiteUrl** | Key | String | The URL of the site collection that will be the app catalog for the web app that it is in | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -24,16 +24,20 @@ AppCatalog. This does mean it requires CredSSP to be setup!
 
 ### Example 1
 
+
 This example shows how to configure the AppCatalog in the farm
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {

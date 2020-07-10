@@ -4,14 +4,14 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The URL of the web application ||
-| **Zone** | Key | string | The zone of the web application for which blob cache has to be configured |Default, Intranet, Internet, Custom, Extranet|
-| **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled ||
-| **Location** | Write | string | The location where the blob cache has to store its files ||
-| **MaxSizeInGB** | Write | Uint16 | The maximum size (in GB) of disk space the blob cache is allowed to use ||
-| **MaxAgeInSeconds** | Write | Uint32 | The maximum age (in seconds) that a browser caches a blob ||
-| **FileTypes** | Write | string | Specify the file types that must be stored by the blob cache ||
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The URL of the web application | |
+| **Zone** | Key | String | The zone of the web application for which blob cache has to be configured | Default, Intranet, Internet, Custom, Extranet |
+| **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled | |
+| **Location** | Write | String | The location where the blob cache has to store its files | |
+| **MaxSizeInGB** | Write | UInt16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
+| **MaxAgeInSeconds** | Write | UInt32 | The maximum age (in seconds) that a browser caches a blob | |
+| **FileTypes** | Write | String | Specify the file types that must be stored by the blob cache | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -40,28 +40,32 @@ operating system swap files or server log files are stored.
 
 ### Example 1
 
+
 This example shows how to configure the blob cache settings on the local server for the
-specified web application and zone 
+specified web application and zone
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
         node localhost {
-            SPBlobCacheSettings BlobCacheSettings 
+            SPBlobCacheSettings BlobCacheSettings
             {
-                WebAppUrl = "http://intranet.contoso.com"
-                Zone = "Default"
-                EnableCache = $true
-                Location = "F:\BlobCache"
-                MaxSizeInGB = 10
-                FileTypes = "\.(gif|jpg|png|css|js)$"
+                WebAppUrl            = "http://intranet.contoso.com"
+                Zone                 = "Default"
+                EnableCache          = $true
+                Location             = "F:\BlobCache"
+                MaxSizeInGB          = 10
+                FileTypes            = "\.(gif|jpg|png|css|js)$"
                 PsDscRunAsCredential = $SetupAccount
             }
         }

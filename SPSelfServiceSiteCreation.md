@@ -4,20 +4,20 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | string | The url of the web application ||
-| **Enabled** | Required | boolean | Specifies if users are allowed to create site collections or not ||
-| **OnlineEnabled** | Write | boolean | Specifies if site collections are created in SharePoint Online in a hybrid configuration. Hybrid configuration needs to be caried out seperately using the Hybrid Picker ||
-| **QuotaTemplate** | Write | string | The quota template to apply to new site collections. Specify null to not apply any qouta template ||
-| **ShowStartASiteMenuItem** | Write | boolean | Should the Start a Site link be displayed. Must be false or not specified if Enabled is false ||
-| **CreateIndividualSite** | Write | boolean | Should Self Service Site Creation create an individual Site, false for a Site Collection ||
-| **represent** | Write | to | Specifies the URL of the parent site where new sites are to be created. This is only used when CreateIndividualSite is true. Use [%userid%] to represent the ID of the user who is creating the site, for example: /projects/[%userid%] ||
-| **PolicyOption** | Write | string | Specifies what site classification should be displayed |MustHavePolicy, CanHavePolicy, NotHavePolicy|
-| **RequireSecondaryContact** | Write | boolean | Specifies if users needs to provide one or more additional site administrators ||
-| **CustomFormUrl** | Write | string | Specifies a custom form URL to use for Self Service Site Creation. This is only used when CreateIndividualSite is true. Must be an absolute URL or empty to use built in form (_layouts/_layouts/15/scsignup.aspx) ||
-| **ManagedPath** | Write | string | Specifies the managed path in which site collections have to be created (SP2019 only) ||
-| **AlternateUrl** | Write | string | Specifies the URL of the web application in which site collections have to be created (SP2019 only) ||
-| **UserExperienceVersion** | Write | string | Specifies the if the site collection has to be created as modern or classic site (SP2019 only) |Modern, Classic, Latest|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **WebAppUrl** | Key | String | The url of the web application | |
+| **Enabled** | Required | Boolean | Specifies if users are allowed to create site collections or not | |
+| **OnlineEnabled** | Write | Boolean | Specifies if site collections are created in SharePoint Online in a hybrid configuration. Hybrid configuration needs to be caried out seperately using the Hybrid Picker | |
+| **QuotaTemplate** | Write | String | The quota template to apply to new site collections. Specify null to not apply any qouta template | |
+| **ShowStartASiteMenuItem** | Write | Boolean | Should the Start a Site link be displayed. Must be false or not specified if Enabled is false | |
+| **CreateIndividualSite** | Write | Boolean | Should Self Service Site Creation create an individual Site, false for a Site Collection | |
+| **ParentSiteUrl** | Write | String | Specifies the URL of the parent site where new sites are to be created. This is only used when CreateIndividualSite is true. Use [%userid%] to represent the ID of the user who is creating the site, for example: /projects/[%userid%] | |
+| **PolicyOption** | Write | String | Specifies what site classification should be displayed | MustHavePolicy, CanHavePolicy, NotHavePolicy |
+| **RequireSecondaryContact** | Write | Boolean | Specifies if users needs to provide one or more additional site administrators | |
+| **CustomFormUrl** | Write | String | Specifies a custom form URL to use for Self Service Site Creation. This is only used when CreateIndividualSite is true. Must be an absolute URL or empty to use built in form (_layouts/_layouts/15/scsignup.aspx) | |
+| **ManagedPath** | Write | String | Specifies the managed path in which site collections have to be created (SP2019 only) | |
+| **AlternateUrl** | Write | String | Specifies the URL of the web application in which site collections have to be created (SP2019 only) | |
+| **UserExperienceVersion** | Write | String | Specifies the if the site collection has to be created as modern or classic site (SP2019 only) | Modern, Classic, Latest |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -49,7 +49,9 @@ is configured using the Hybrid Picker.
 
 ### Example 1
 
+
 This example shows how to configure self-service site creation for a web application
+
 
 ```powershell
     Configuration Example
@@ -80,7 +82,9 @@ This example shows how to configure self-service site creation for a web applica
 
 ### Example 2
 
+
 This example shows how to configure self-service site creation with a custom form for a web application
+
 
 ```powershell
     Configuration Example
@@ -107,7 +111,9 @@ This example shows how to configure self-service site creation with a custom for
 
 ### Example 3
 
+
 This example shows how to disable self-service site creation for a web application
+
 
 ```powershell
     Configuration Example
@@ -132,7 +138,9 @@ This example shows how to disable self-service site creation for a web applicati
 
 ### Example 4
 
+
 This example shows how to configure self-service site creation with a custom form for a web application
+
 
 ```powershell
     Configuration Example

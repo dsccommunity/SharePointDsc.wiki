@@ -4,13 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | string | The name of the app management service application ||
-| **ProxyName** | Write | string | The proxy name, if not specified will be /Name of service app/ Proxy ||
-| **ApplicationPool** | Required | String | The app pool that should be used to run the service app ||
-| **DatabaseName** | Write | string | The name of the database for the service application ||
-| **DatabaseServer** | Write | String | The name of the server for the database ||
-| **Ensure** | Write | string | Present ensures service app exists, absent ensures it is removed |Present, Absent|
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 ||
+| **Name** | Key | String | The name of the app management service application | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | The app pool that should be used to run the service app | |
+| **DatabaseName** | Write | String | The name of the database for the service application | |
+| **DatabaseServer** | Write | String | The name of the server for the database | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -33,11 +35,13 @@ parameter, the service application is provisioned.
 
 ### Example 1
 
-This example shows how to create a new app management service application in the 
+
+This example shows how to create a new app management service application in the
 local SharePoint farm.
 
+
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -53,7 +57,7 @@ local SharePoint farm.
                 ApplicationPool      = "SharePoint Service Applications"
                 DatabaseServer       = "SQL01.contoso.com"
                 DatabaseName         = "SP_AppManagement"
-                PsDscRunAsCredential = $SetupAccount        
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
@@ -61,12 +65,14 @@ local SharePoint farm.
 
 ### Example 2
 
-This example shows how to remove a specific app management service application in the 
+
+This example shows how to remove a specific app management service application in the
 local SharePoint farm. The application pool property is still mandatory but it is not
-used so therefore the value is not important. 
+used so therefore the value is not important.
+
 
 ```powershell
-    Configuration Example 
+    Configuration Example
     {
         param(
             [Parameter(Mandatory = $true)]
@@ -81,7 +87,7 @@ used so therefore the value is not important.
                 Name                 = "App Management Service Application"
                 ApplicationPool      = "n/a"
                 Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount        
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }
