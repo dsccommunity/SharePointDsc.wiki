@@ -71,6 +71,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPAppManagementServiceApp](SPAppManagementServiceApp) ** Distributed **
 - [SPAppStoreSettings](SPAppStoreSettings) ** Distributed **
 - [SPAuthenticationRealm](SPAuthenticationRealm) ** Distributed **
+- [SPAzureAccessControlServiceAppProxy](SPAzureAccessControlServiceAppProxy) ** Distributed **
 - [SPBCSServiceApp](SPBCSServiceApp) ** Distributed **
 - [SPBlobCacheSettings](SPBlobCacheSettings) ** Specific **
 - [SPCacheAccounts](SPCacheAccounts) ** Distributed **
@@ -102,6 +103,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPManagedMetaDataServiceAppDefault](SPManagedMetaDataServiceAppDefault) ** Distributed **
 - [SPManagedPath](SPManagedPath) ** Distributed **
 - [SPMinRoleCompliance](SPMinRoleCompliance) ** Utility **
+- [SPOAppPrincipalMgmtServiceAppProxy](SPOAppPrincipalMgmtServiceAppProxy) ** Distributed **
 - [SPOfficeOnlineServerBinding](SPOfficeOnlineServerBinding) ** Distributed **
 - [SPOutgoingEmailSettings](SPOutgoingEmailSettings) ** Distributed **
 - [SPPasswordChangeSettings](SPPasswordChangeSettings) ** Distributed **
