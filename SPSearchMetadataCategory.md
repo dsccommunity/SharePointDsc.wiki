@@ -1,4 +1,4 @@
-﻿# SPSearchMetadataCategory
+# SPSearchMetadataCategory
 
 ## Parameters
 

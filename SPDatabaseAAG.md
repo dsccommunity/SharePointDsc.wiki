@@ -1,4 +1,4 @@
-﻿# SPDatabaseAAG
+# SPDatabaseAAG
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPSecurityTokenServiceConfig
+# SPSecurityTokenServiceConfig
 
 ## Parameters
 

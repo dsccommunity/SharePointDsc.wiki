@@ -1,4 +1,4 @@
-﻿# SPSelfServiceSiteCreation
+# SPSelfServiceSiteCreation
 
 ## Parameters
 

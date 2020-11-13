@@ -1,4 +1,4 @@
-﻿# SPOfficeOnlineServerBinding
+# SPOfficeOnlineServerBinding
 
 ## Parameters
 

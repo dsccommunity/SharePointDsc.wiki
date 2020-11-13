@@ -1,4 +1,4 @@
-﻿# SPManagedMetaDataServiceApp
+# SPManagedMetaDataServiceApp
 
 ## Parameters
 

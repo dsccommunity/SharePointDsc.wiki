@@ -1,4 +1,4 @@
-﻿# SPBCSServiceApp
+# SPBCSServiceApp
 
 ## Parameters
 

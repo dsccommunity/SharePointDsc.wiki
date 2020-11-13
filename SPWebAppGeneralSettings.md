@@ -1,4 +1,4 @@
-﻿# SPWebAppGeneralSettings
+# SPWebAppGeneralSettings
 
 ## Parameters
 

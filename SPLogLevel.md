@@ -1,4 +1,4 @@
-﻿# SPLogLevel
+# SPLogLevel
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPInstallLanguagePack
+# SPInstallLanguagePack
 
 ## Parameters
 

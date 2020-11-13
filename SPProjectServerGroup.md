@@ -1,4 +1,4 @@
-﻿# SPProjectServerGroup
+# SPProjectServerGroup
 
 ## Parameters
 

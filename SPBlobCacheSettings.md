@@ -1,4 +1,4 @@
-﻿# SPBlobCacheSettings
+# SPBlobCacheSettings
 
 ## Parameters
 

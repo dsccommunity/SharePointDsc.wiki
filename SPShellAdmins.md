@@ -1,4 +1,4 @@
-﻿# SPShellAdmins
+# SPShellAdmins
 
 ## Parameters
 

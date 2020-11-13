@@ -1,4 +1,4 @@
-﻿# SPWebAppPropertyBag
+# SPWebAppPropertyBag
 
 ## Parameters
 

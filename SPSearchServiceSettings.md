@@ -1,4 +1,4 @@
-﻿# SPSearchServiceSettings
+# SPSearchServiceSettings
 
 ## Parameters
 

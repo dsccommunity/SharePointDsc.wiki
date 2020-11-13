@@ -1,4 +1,4 @@
-﻿# SPProjectServerPermissionMode
+# SPProjectServerPermissionMode
 
 ## Parameters
 

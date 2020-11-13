@@ -1,4 +1,4 @@
-﻿# SPAppCatalog
+# SPAppCatalog
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPSearchAuthoritativePage
+# SPSearchAuthoritativePage
 
 ## Parameters
 

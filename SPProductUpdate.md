@@ -1,4 +1,4 @@
-﻿# SPProductUpdate
+# SPProductUpdate
 
 ## Parameters
 

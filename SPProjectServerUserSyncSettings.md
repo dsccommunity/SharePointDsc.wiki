@@ -1,4 +1,4 @@
-﻿# SPProjectServerUserSyncSettings
+# SPProjectServerUserSyncSettings
 
 ## Parameters
 

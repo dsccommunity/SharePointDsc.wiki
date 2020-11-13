@@ -1,4 +1,4 @@
-﻿# SPProjectServerADResourcePoolSync
+# SPProjectServerADResourcePoolSync
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPManagedAccount
+# SPManagedAccount
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPPasswordChangeSettings
+# SPPasswordChangeSettings
 
 ## Parameters
 

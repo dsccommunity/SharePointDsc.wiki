@@ -1,4 +1,4 @@
-﻿# SPProjectServerAdditionalSettings
+# SPProjectServerAdditionalSettings
 
 ## Parameters
 

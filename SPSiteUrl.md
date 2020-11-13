@@ -1,4 +1,4 @@
-﻿# SPSiteUrl
+# SPSiteUrl
 
 ## Parameters
 

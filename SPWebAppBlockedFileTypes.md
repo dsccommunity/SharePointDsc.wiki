@@ -1,4 +1,4 @@
-﻿# SPWebAppBlockedFileTypes
+# SPWebAppBlockedFileTypes
 
 ## Parameters
 

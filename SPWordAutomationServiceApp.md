@@ -1,4 +1,4 @@
-﻿# SPWordAutomationServiceApp
+# SPWordAutomationServiceApp
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPUserProfileSection
+# SPUserProfileSection
 
 ## Parameters
 

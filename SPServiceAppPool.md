@@ -1,4 +1,4 @@
-﻿# SPServiceAppPool
+# SPServiceAppPool
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPSearchCrawlRule
+# SPSearchCrawlRule
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPSearchServiceApp
+# SPSearchServiceApp
 
 ## Parameters
 

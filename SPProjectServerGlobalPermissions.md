@@ -1,4 +1,4 @@
-﻿# SPProjectServerGlobalPermissions
+# SPProjectServerGlobalPermissions
 
 ## Parameters
 

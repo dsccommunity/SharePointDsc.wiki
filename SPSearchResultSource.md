@@ -1,4 +1,4 @@
-﻿# SPSearchResultSource
+# SPSearchResultSource
 
 ## Parameters
 

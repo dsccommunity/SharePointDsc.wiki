@@ -1,4 +1,4 @@
-﻿# SPSubscriptionSettingsServiceApp
+# SPSubscriptionSettingsServiceApp
 
 ## Parameters
 

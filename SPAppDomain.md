@@ -1,4 +1,4 @@
-﻿# SPAppDomain
+# SPAppDomain
 
 ## Parameters
 

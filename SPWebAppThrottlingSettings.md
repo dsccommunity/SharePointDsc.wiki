@@ -1,4 +1,4 @@
-﻿# SPWebAppThrottlingSettings
+# SPWebAppThrottlingSettings
 
 ## Parameters
 

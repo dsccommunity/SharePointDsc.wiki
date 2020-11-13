@@ -1,4 +1,4 @@
-﻿# SPWebAppProxyGroup
+# SPWebAppProxyGroup
 
 ## Parameters
 

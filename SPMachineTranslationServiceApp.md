@@ -1,4 +1,4 @@
-﻿# SPMachineTranslationServiceApp
+# SPMachineTranslationServiceApp
 
 ## Parameters
 

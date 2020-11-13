@@ -1,4 +1,4 @@
-﻿# SPAntivirusSettings
+# SPAntivirusSettings
 
 ## Parameters
 

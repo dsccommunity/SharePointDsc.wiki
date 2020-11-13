@@ -1,4 +1,4 @@
-﻿# SPUserProfileSyncConnection
+# SPUserProfileSyncConnection
 
 ## Parameters
 

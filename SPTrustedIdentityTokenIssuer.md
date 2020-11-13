@@ -1,4 +1,4 @@
-﻿# SPTrustedIdentityTokenIssuer
+# SPTrustedIdentityTokenIssuer
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPProjectServerWssSettings
+# SPProjectServerWssSettings
 
 ## Parameters
 

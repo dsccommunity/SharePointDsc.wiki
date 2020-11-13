@@ -1,4 +1,4 @@
-﻿# SPOutgoingEmailSettings
+# SPOutgoingEmailSettings
 
 ## Parameters
 

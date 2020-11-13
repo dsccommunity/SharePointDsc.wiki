@@ -1,4 +1,4 @@
-﻿# SPMinRoleCompliance
+# SPMinRoleCompliance
 
 ## Parameters
 

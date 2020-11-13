@@ -1,4 +1,4 @@
-﻿# SPFarmAdministrators
+# SPFarmAdministrators
 
 ## Parameters
 

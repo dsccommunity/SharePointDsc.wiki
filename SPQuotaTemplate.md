@@ -1,4 +1,4 @@
-﻿# SPQuotaTemplate
+# SPQuotaTemplate
 
 ## Parameters
 

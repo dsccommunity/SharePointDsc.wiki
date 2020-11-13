@@ -1,4 +1,4 @@
-﻿# SPWebAppAuthentication
+# SPWebAppAuthentication
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPWebAppPolicy
+# SPWebAppPolicy
 
 ## Parameters
 

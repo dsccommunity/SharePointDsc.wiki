@@ -1,4 +1,4 @@
-﻿# SPRemoteFarmTrust
+# SPRemoteFarmTrust
 
 ## Parameters
 

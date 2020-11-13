@@ -1,4 +1,4 @@
-﻿# SPDesignerSettings
+# SPDesignerSettings
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPUserProfileProperty
+# SPUserProfileProperty
 
 ## Parameters
 

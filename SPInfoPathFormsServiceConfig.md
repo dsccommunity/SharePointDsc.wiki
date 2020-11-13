@@ -1,4 +1,4 @@
-﻿# SPInfoPathFormsServiceConfig
+# SPInfoPathFormsServiceConfig
 
 ## Parameters
 

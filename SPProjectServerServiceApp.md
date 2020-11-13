@@ -1,4 +1,4 @@
-﻿# SPProjectServerServiceApp
+# SPProjectServerServiceApp
 
 ## Parameters
 

@@ -1,15 +1,15 @@
-﻿# SPWebAppSuiteBar
+# SPWebAppSuiteBar
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
-| **SuiteNavBrandingLogoNavigationUrl** | Write | String | SP2016 only: Url to take the users to when the suite bar logo is clicked | |
-| **SuiteNavBrandingLogoTitle** | Write | String | SP2016 only: Alternative text for the Suite Bar Logo | |
-| **SuiteNavBrandingLogoUrl** | Write | String | SP2016 only: URL of the logo for the Suite Bar | |
-| **SuiteNavBrandingText** | Write | String | SP2016 only: Text to display at the left hand side of the suite bar | |
-| **SuiteBarBrandingElementHtml** | Write | String | SP2013 or SP2016: HTML to inject in the left hand-side of the Suite Bar | |
+| **SuiteNavBrandingLogoNavigationUrl** | Write | String | SP2016+: Url to take the users to when the suite bar logo is clicked. This only works on classic pages for SP2019 and newer. | |
+| **SuiteNavBrandingLogoTitle** | Write | String | SP2016+: Alternative text for the Suite Bar Logo. This only works on classic pages for SP2019 and newer. | |
+| **SuiteNavBrandingLogoUrl** | Write | String | SP2016+: URL of the logo for the Suite Bar. This only works on classic pages for SP2019 and newer. | |
+| **SuiteNavBrandingText** | Write | String | SP2016+: Text to display at the left hand side of the suite bar. No built in support of showing this on web pages in SP2019 and newer. | |
+| **SuiteBarBrandingElementHtml** | Write | String | SP2013+: HTML to inject in the left hand-side of the Suite Bar. Only works in classic pages with a SharePoint 2013 master page in SharePoint 2016 and newer. | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description

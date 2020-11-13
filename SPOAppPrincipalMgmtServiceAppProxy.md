@@ -1,4 +1,4 @@
-﻿# SPOAppPrincipalMgmtServiceAppProxy
+# SPOAppPrincipalMgmtServiceAppProxy
 
 ## Parameters
 

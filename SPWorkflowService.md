@@ -1,4 +1,4 @@
-﻿# SPWorkflowService
+# SPWorkflowService
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPServiceInstance
+# SPServiceInstance
 
 ## Parameters
 

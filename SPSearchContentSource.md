@@ -1,4 +1,4 @@
-﻿# SPSearchContentSource
+# SPSearchContentSource
 
 ## Parameters
 

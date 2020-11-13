@@ -1,4 +1,4 @@
-﻿# SPManagedPath
+# SPManagedPath
 
 ## Parameters
 

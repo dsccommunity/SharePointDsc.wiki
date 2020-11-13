@@ -1,4 +1,4 @@
-﻿# SPDistributedCacheClientSettings
+# SPDistributedCacheClientSettings
 
 ## Parameters
 

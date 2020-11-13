@@ -1,4 +1,4 @@
-﻿# SPSearchCrawlMapping
+# SPSearchCrawlMapping
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPCacheAccounts
+# SPCacheAccounts
 
 ## Parameters
 

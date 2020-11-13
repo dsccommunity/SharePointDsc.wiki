@@ -1,4 +1,4 @@
-﻿# SPSitePropertyBag
+# SPSitePropertyBag
 
 ## Parameters
 

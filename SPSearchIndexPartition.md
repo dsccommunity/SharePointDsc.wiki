@@ -1,4 +1,4 @@
-﻿# SPSearchIndexPartition
+# SPSearchIndexPartition
 
 ## Parameters
 

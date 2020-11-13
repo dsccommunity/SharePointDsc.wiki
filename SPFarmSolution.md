@@ -1,4 +1,4 @@
-﻿# SPFarmSolution
+# SPFarmSolution
 
 ## Parameters
 

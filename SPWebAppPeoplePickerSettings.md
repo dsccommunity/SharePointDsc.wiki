@@ -1,4 +1,4 @@
-﻿# SPWebAppPeoplePickerSettings
+# SPWebAppPeoplePickerSettings
 
 ## Parameters
 

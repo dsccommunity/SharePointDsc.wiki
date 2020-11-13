@@ -1,4 +1,4 @@
-﻿# SPTimerJobState
+# SPTimerJobState
 
 ## Parameters
 

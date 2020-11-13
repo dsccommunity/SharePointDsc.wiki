@@ -1,4 +1,4 @@
-﻿# SPWebAppSiteUseAndDeletion
+# SPWebAppSiteUseAndDeletion
 
 ## Parameters
 

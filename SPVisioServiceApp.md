@@ -1,4 +1,4 @@
-﻿# SPVisioServiceApp
+# SPVisioServiceApp
 
 ## Parameters
 

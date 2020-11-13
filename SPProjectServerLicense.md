@@ -1,4 +1,4 @@
-﻿# SPProjectServerLicense
+# SPProjectServerLicense
 
 ## Parameters
 

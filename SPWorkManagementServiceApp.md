@@ -1,4 +1,4 @@
-﻿# SPWorkManagementServiceApp
+# SPWorkManagementServiceApp
 
 ## Parameters
 

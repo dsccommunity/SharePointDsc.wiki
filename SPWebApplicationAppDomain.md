@@ -1,4 +1,4 @@
-﻿# SPWebApplicationAppDomain
+# SPWebApplicationAppDomain
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPAccessServices2010
+# SPAccessServices2010
 
 ## Parameters
 

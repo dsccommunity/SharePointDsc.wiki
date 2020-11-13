@@ -1,4 +1,4 @@
-﻿# SPSearchCrawlerImpactRule
+# SPSearchCrawlerImpactRule
 
 ## Parameters
 

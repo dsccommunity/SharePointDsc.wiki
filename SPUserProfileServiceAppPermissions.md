@@ -1,4 +1,4 @@
-﻿# SPUserProfileServiceAppPermissions
+# SPUserProfileServiceAppPermissions
 
 ## Parameters
 

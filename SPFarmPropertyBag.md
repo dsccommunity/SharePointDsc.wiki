@@ -1,4 +1,4 @@
-﻿# SPFarmPropertyBag
+# SPFarmPropertyBag
 
 ## Parameters
 

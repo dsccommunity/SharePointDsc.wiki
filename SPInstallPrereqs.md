@@ -1,4 +1,4 @@
-﻿# SPInstallPrereqs
+# SPInstallPrereqs
 
 ## Parameters
 

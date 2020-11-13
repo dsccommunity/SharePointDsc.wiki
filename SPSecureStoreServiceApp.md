@@ -1,4 +1,4 @@
-﻿# SPSecureStoreServiceApp
+# SPSecureStoreServiceApp
 
 ## Parameters
 
@@ -15,6 +15,7 @@
 | **FailoverDatabaseServer** | Write | String | The name of the database server hosting a failover instance of the database | |
 | **PartitionMode** | Write | Boolean | Is partition mode enabled for this service app | |
 | **Sharing** | Write | Boolean | Is sharing enabled for this service app | |
+| **MasterKey** | Write | PSCredential | Specify the Master Key to be used to encrypt the secrets. Only used during creation of the Service Application | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |

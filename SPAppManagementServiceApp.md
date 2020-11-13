@@ -1,4 +1,4 @@
-﻿# SPAppManagementServiceApp
+# SPAppManagementServiceApp
 
 ## Parameters
 

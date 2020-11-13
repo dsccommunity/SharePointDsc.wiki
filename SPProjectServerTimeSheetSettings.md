@@ -1,4 +1,4 @@
-﻿# SPProjectServerTimeSheetSettings
+# SPProjectServerTimeSheetSettings
 
 ## Parameters
 
@@ -66,4 +66,3 @@ Configuration Example
     }
 }
 ```
-

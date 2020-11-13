@@ -1,4 +1,4 @@
-﻿# SPIncomingEmailSettings
+# SPIncomingEmailSettings
 
 ## Parameters
 

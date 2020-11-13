@@ -1,4 +1,4 @@
-﻿# SPAuthenticationRealm
+# SPAuthenticationRealm
 
 ## Parameters
 

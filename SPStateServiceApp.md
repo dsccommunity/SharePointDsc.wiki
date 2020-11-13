@@ -1,4 +1,4 @@
-﻿# SPStateServiceApp
+# SPStateServiceApp
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPUsageApplication
+# SPUsageApplication
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPTrustedIdentityTokenIssuerProviderRealms
+# SPTrustedIdentityTokenIssuerProviderRealms
 
 ## Parameters
 

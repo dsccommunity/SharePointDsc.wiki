@@ -1,4 +1,4 @@
-﻿# SPContentDatabase
+# SPContentDatabase
 
 ## Parameters
 

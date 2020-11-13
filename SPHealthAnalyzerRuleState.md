@@ -1,4 +1,4 @@
-﻿# SPHealthAnalyzerRuleState
+# SPHealthAnalyzerRuleState
 
 ## Parameters
 

@@ -1,4 +1,4 @@
-﻿# SPWebAppWorkflowSettings
+# SPWebAppWorkflowSettings
 
 ## Parameters
 

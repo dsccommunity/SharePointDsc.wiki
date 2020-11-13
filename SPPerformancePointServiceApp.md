@@ -1,4 +1,4 @@
-﻿# SPPerformancePointServiceApp
+# SPPerformancePointServiceApp
 
 ## Parameters
 

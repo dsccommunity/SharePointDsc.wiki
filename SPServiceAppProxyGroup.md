@@ -1,4 +1,4 @@
-﻿# SPServiceAppProxyGroup
+# SPServiceAppProxyGroup
 
 ## Parameters
 

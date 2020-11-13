@@ -1,4 +1,4 @@
-﻿# SPWebAppClientCallableSettings
+# SPWebAppClientCallableSettings
 
 ## Parameters
 

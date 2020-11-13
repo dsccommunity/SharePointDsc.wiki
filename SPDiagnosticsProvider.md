@@ -1,4 +1,4 @@
-﻿# SPDiagnosticsProvider
+# SPDiagnosticsProvider
 
 ## Parameters
 

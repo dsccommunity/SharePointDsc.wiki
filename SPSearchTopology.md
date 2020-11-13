@@ -1,4 +1,4 @@
-﻿# SPSearchTopology
+# SPSearchTopology
 
 ## Parameters
 

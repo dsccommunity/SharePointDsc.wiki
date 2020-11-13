@@ -1,4 +1,4 @@
-﻿# SPTrustedRootAuthority
+# SPTrustedRootAuthority
 
 ## Parameters
 

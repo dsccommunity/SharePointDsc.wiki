@@ -1,4 +1,4 @@
-﻿# SPIrmSettings
+# SPIrmSettings
 
 ## Parameters
 

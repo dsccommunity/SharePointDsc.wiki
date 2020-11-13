@@ -1,4 +1,4 @@
-﻿# SPServiceIdentity
+# SPServiceIdentity
 
 ## Parameters
 

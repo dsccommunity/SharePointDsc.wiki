@@ -1,4 +1,4 @@
-﻿# SPWebApplication
+# SPWebApplication
 
 ## Parameters
 

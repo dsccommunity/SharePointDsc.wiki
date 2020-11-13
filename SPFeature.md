@@ -1,4 +1,4 @@
-﻿# SPFeature
+# SPFeature
 
 ## Parameters
 
