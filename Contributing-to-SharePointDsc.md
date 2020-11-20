@@ -4,7 +4,7 @@ If you are keen to make SharePointDsc better, why not consider contributing your
 
 We follow all of the standard contribution guidelines for DSC resources [outlined in the DscResources repo](https://github.com/PowerShell/DscResources/blob/master/CONTRIBUTING.md), so please review these as a baseline for contributing. Specifically, be sure to read the following linked article from that page:
 
-* [Style Guidelines](https://github.com/PowerShell/DscResources/blob/master/StyleGuidelines.md)
+* [Style Guidelines and Best Practices](https://github.com/PowerShell/DscResources/blob/master/StyleGuidelines.md)
 
 ### SharePointDsc specific coding principles
 
@@ -110,7 +110,7 @@ We are also checking for compliance to the [coding style guide and other generic
 * Open PowerShell
 * Browse to the local clone folder
 * Build the module by running (required if you restarted PowerShell or updated a resource) `.\build.ps1 -Tasks Build`
-* Start all HQRM tests by running `.\build.ps1 -Tasks hqrmtests`
+* Start all High Quality Resource Module (HQRM) tests by running `.\build.ps1 -Tasks hqrmtests`
 This executes all HQRM tests on the code.
 
 ### Test single resource
@@ -124,7 +124,7 @@ To run an individual Pester test, run the ps1 file of the resource. That will ru
   .\Tests\Unit\SharePointDsc.$resource.Tests.ps1
   ```
 
-* If you want to run the tests for SharePoint 2016, run the following commands (Replace the module_path tag with the correct value for your situation):
+* If you want to run the tests for SharePoint 2016, run the following commands (Replace the module_path tag with the correct value for your environment):
   ```PowerShell
   $resource = "SPSite"
   $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
@@ -137,7 +137,7 @@ To run an individual Pester test, run the ps1 file of the resource. That will ru
   Invoke-Pester .\Tests\Unit\SharePointDsc.$resource.Tests.ps1 -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
   ```
 
-* If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your situation):
+* If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your environment):
   ```PowerShell
   $resource = "SPSite"
   $path15 = "<module_path>\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1"
@@ -147,7 +147,7 @@ To run an individual Pester test, run the ps1 file of the resource. That will ru
 
 **NOTE:** Make sure you have version 4.10.1 of Pester. Update the module from the PowerShell Gallery by running the command `Install-Module Pester -RequiredVersion 4.10.1 -Force`
 
-**NOTE 2:** If you have Windows 10, please read to successfully update to the most recent version: https://github.com/pester/Pester/wiki/Installation-and-Update
+**NOTE 2:** If you have Windows 10, please read [this page](https://github.com/pester/Pester/wiki/Installation-and-Update) to update successfully to the most recent version: 
 
 **NOTE 3:** When you are troubleshooting Pester tests and you make a code change in the resource, you have to build the module again. Updates to the Pester test itself do not require this.
 
