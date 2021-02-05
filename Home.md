@@ -83,6 +83,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPDiagnosticsProvider](SPDiagnosticsProvider) ** Distributed **
 - [SPDistributedCacheClientSettings](SPDistributedCacheClientSettings) ** Distributed **
 - [SPDistributedCacheService](SPDistributedCacheService) ** Specific **
+- [SPDocIcon](SPDocIcon) ** Common **
 - [SPExcelServiceApp](SPExcelServiceApp) ** Distributed **
 - [SPFarm](SPFarm) ** Specific **
 - [SPFarmAdministrators](SPFarmAdministrators) ** Distributed **

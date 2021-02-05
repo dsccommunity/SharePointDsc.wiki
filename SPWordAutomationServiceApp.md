@@ -22,9 +22,10 @@
 | **MaximumSyncConversionRequests** | Write | UInt32 | What is the maximum number of sync conversion requests for the service app | |
 | **KeepAliveTimeout** | Write | UInt32 | How long is the keep alive timeout set to for the service app | |
 | **MaximumConversionTime** | Write | UInt32 | What is the maximum time in seconds for a document conversion to be allowed to run | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
+| **AddToDefault** | Write | Boolean | Should the service application be added to the default proxy group? | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -44,6 +45,12 @@ PsDscRunAsCredential).
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
 
+NOTE:
+If you don't specify the AddToDefault parameter, the new Word Automation
+service application won't be added to the default proxy group.
+Please use "AddToDefault = $true" to make sure it is added to the default
+proxy group.
+
 ## Examples
 
 ### Example 1
@@ -53,66 +60,111 @@ This example makes sure the service application exists and has a specific config
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
-            SPWordAutomationServiceApp WordAutomation
-            {
-                Name = "Word Automation Service Application"
-                Ensure = "Present"
-                ApplicationPool = "SharePoint Web Services"
-                DatabaseName = "WordAutomation_DB"
-                DatabaseServer = "SQLServer"
-                SupportedFileFormats = "docx", "doc", "mht", "rtf", "xml"
-                DisableEmbeddedFonts = $false
-                MaximumMemoryUsage = 100
-                RecycleThreshold = 100
-                DisableBinaryFileScan = $false
-                ConversionProcesses = 8
-                JobConversionFrequency = 15
-                NumberOfConversionsPerProcess = 12
-                TimeBeforeConversionIsMonitored = 5
-                MaximumConversionAttempts = 2
-                MaximumSyncConversionRequests = 25
-                KeepAliveTimeout = 30
-                MaximumConversionTime = 300
-                PsDscRunAsCredential = $SetupAccount
-            }
+    node localhost {
+        SPWordAutomationServiceApp WordAutomation
+        {
+            Name                            = "Word Automation Service Application"
+            Ensure                          = "Present"
+            ApplicationPool                 = "SharePoint Web Services"
+            DatabaseName                    = "WordAutomation_DB"
+            DatabaseServer                  = "SQLServer"
+            SupportedFileFormats            = "docx", "doc", "mht", "rtf", "xml"
+            DisableEmbeddedFonts            = $false
+            MaximumMemoryUsage              = 100
+            RecycleThreshold                = 100
+            DisableBinaryFileScan           = $false
+            ConversionProcesses             = 8
+            JobConversionFrequency          = 15
+            NumberOfConversionsPerProcess   = 12
+            TimeBeforeConversionIsMonitored = 5
+            MaximumConversionAttempts       = 2
+            MaximumSyncConversionRequests   = 25
+            KeepAliveTimeout                = 30
+            MaximumConversionTime           = 300
+            PsDscRunAsCredential            = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
+
+
+This example makes sure the service application exists and has a specific configuration.
+The new service application is also added to the default proxy group.
+
+
+```powershell
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost {
+        SPWordAutomationServiceApp WordAutomation
+        {
+            Name                            = "Word Automation Service Application"
+            Ensure                          = "Present"
+            ApplicationPool                 = "SharePoint Web Services"
+            DatabaseName                    = "WordAutomation_DB"
+            DatabaseServer                  = "SQLServer"
+            SupportedFileFormats            = "docx", "doc", "mht", "rtf", "xml"
+            DisableEmbeddedFonts            = $false
+            MaximumMemoryUsage              = 100
+            RecycleThreshold                = 100
+            DisableBinaryFileScan           = $false
+            ConversionProcesses             = 8
+            JobConversionFrequency          = 15
+            NumberOfConversionsPerProcess   = 12
+            TimeBeforeConversionIsMonitored = 5
+            MaximumConversionAttempts       = 2
+            MaximumSyncConversionRequests   = 25
+            KeepAliveTimeout                = 30
+            MaximumConversionTime           = 300
+            AddToDefault                    = $true
+            PsDscRunAsCredential            = $SetupAccount
+        }
+    }
+}
+```
+
+### Example 3
 
 
 This example removes a word automation service app
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param(
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
-            SPWordAutomationServiceApp WordAutomation
-            {
-                Name = "Word Automation Service Application"
-                Ensure = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    node localhost {
+        SPWordAutomationServiceApp WordAutomation
+        {
+            Name                 = "Word Automation Service Application"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

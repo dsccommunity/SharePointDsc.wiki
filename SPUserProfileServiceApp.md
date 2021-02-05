@@ -7,7 +7,7 @@
 | **Name** | Key | String | The name of the user profile service | |
 | **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
-| **MySiteHostLocation** | Required | String | The URL of the my site host collection | |
+| **MySiteHostLocation** | Write | String | The URL of the my site host collection | |
 | **MySiteManagedPath** | Write | String | The Managed Path of the my site sites | |
 | **ProfileDBName** | Write | String | The name of the profile database | |
 | **ProfileDBServer** | Write | String | The name of the server to host the profile database | |

@@ -43,11 +43,11 @@ This example shows how to set the app domain for a specified web application
         node localhost {
             SPWebApplicationAppDomain Domain
             {
-                AppDomain = "contosointranetapps.com"
-                WebAppUrl ="http://portal.contoso.com";
-                Zone = "Default";
-                Port = 80;
-                SSL = $false;
+                AppDomain            = "contosointranetapps.com"
+                WebAppUrl            = "http://portal.contoso.com"
+                Zone                 = "Default"
+                Port                 = 80
+                SSL                  = $false
                 PsDscRunAsCredential = $SetupAccount
             }
         }
