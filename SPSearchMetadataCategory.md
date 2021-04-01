@@ -9,7 +9,7 @@
 | **AutoCreateNewManagedProperties** | Write | Boolean | Specifies that when a new crawled property in this category is found, a corresponding managed property is created and mapped to this new crawled property | |
 | **DiscoverNewProperties** | Write | Boolean | Specifies that if there are unknown properties in this category, these new properties are discovered during a crawl. | |
 | **MapToContents** | Write | Boolean | Specifies that all crawled properties of type string are mapped to corresponding managed properties of this category. | |
-| **Ensure** | Write | String | Present if the result source should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the result source should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -32,27 +32,30 @@ This example shows how to create a new Search Metadata Category, using the requi
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchMetadataCategory NewCategory
-            {
-                Name                           = "My New category"
-                ServiceAppName                 = "Search Service Application"
-                AutoCreateNewManagedProperties = $true
-                DiscoverNewProperties          = $true
-                MapToContents                  = $true
-                Ensure                         = "Present"
-                PsDscRunAsCredential           = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchMetadataCategory NewCategory
+        {
+            Name                           = "My New category"
+            ServiceAppName                 = "Search Service Application"
+            AutoCreateNewManagedProperties = $true
+            DiscoverNewProperties          = $true
+            MapToContents                  = $true
+            Ensure                         = "Present"
+            PsDscRunAsCredential           = $SetupAccount
         }
     }
+}
 ```
 

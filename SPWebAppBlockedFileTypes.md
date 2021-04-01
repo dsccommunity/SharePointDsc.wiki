@@ -38,25 +38,28 @@ able to be managed manually.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
-            {
-                WebAppUrl              = "http://example.contoso.local"
-                EnsureBlocked          = @("exe", "dll", "msi")
-                EnsureAllowed          = @("pdf", "docx", "xlsx")
-                PsDscRunAsCredential   = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
+        {
+            WebAppUrl            = "http://example.contoso.local"
+            EnsureBlocked        = @("exe", "dll", "msi")
+            EnsureAllowed        = @("pdf", "docx", "xlsx")
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -67,23 +70,26 @@ specifically matches this list.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
-            {
-                WebAppUrl              = "http://example.contoso.local"
-                Blocked                = @("exe", "dll", "msi")
-                PsDscRunAsCredential   = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppBlockedFileTypes PrimaryWebAppBlockedFileTypes
+        {
+            WebAppUrl            = "http://example.contoso.local"
+            Blocked              = @("exe", "dll", "msi")
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

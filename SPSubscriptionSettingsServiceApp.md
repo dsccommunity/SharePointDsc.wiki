@@ -8,7 +8,7 @@
 | **ApplicationPool** | Required | String | The name of the application pool the service app runs in | |
 | **DatabaseName** | Write | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the database server | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -39,26 +39,29 @@ This example creates a new subscription settings service app in the local farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSubscriptionSettingsServiceApp SubscriptionSettingsServiceApp
-            {
-                Name                 = "Subscription Settings Service Application"
-                ApplicationPool      = "SharePoint web services"
-                DatabaseServer       = "SQL01.contoso.com"
-                DatabaseName         = "SP_SubscriptionSettings"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSubscriptionSettingsServiceApp SubscriptionSettingsServiceApp
+        {
+            Name                 = "Subscription Settings Service Application"
+            ApplicationPool      = "SharePoint web services"
+            DatabaseServer       = "SQL01.contoso.com"
+            DatabaseName         = "SP_SubscriptionSettings"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -70,24 +73,27 @@ service app.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSubscriptionSettingsServiceApp SubscriptionSettingsServiceApp
-            {
-                Name                 = "Subscription Settings Service Application"
-                ApplicationPool      = "n/a"
-                PsDscRunAsCredential = $SetupAccount
-                Ensure               = "Absent"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSubscriptionSettingsServiceApp SubscriptionSettingsServiceApp
+        {
+            Name                 = "Subscription Settings Service Application"
+            ApplicationPool      = "n/a"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded | |
 | **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload | |
 | **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded | |
@@ -33,28 +33,29 @@ This example shows how to apply specific anti-virus configuration to the farm
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param
-        (
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPAntivirusSettings AVSettings
-            {
-                IsSingleInstance      = "Yes"
-                ScanOnDownload        = $true
-                ScanOnUpload          = $true
-                AllowDownloadInfected = $false
-                AttemptToClean        = $false
-                PsDscRunAsCredential = $SetupAccount
-            }
+        SPAntivirusSettings AVSettings
+        {
+            IsSingleInstance      = "Yes"
+            ScanOnDownload        = $true
+            ScanOnUpload          = $true
+            AllowDownloadInfected = $false
+            AttemptToClean        = $false
+            PsDscRunAsCredential  = $SetupAccount
         }
     }
+}
 ```
 

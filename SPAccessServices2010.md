@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the service application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -30,24 +30,27 @@ This example shows how to deploy Access Services 2010 to the local SharePoint fa
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAccessServices2010 Access2010Services
-            {
-                Name                 = "Access 2010 Services Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAccessServices2010 Access2010Services
+        {
+            Name                 = "Access 2010 Services Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -60,24 +63,27 @@ they will be ignored.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAccessServices2010 Access2010Services
-            {
-                Name                 = "Access 2010 Services Service Application"
-                ApplicationPool      = "n/a"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAccessServices2010 Access2010Services
+        {
+            Name                 = "Access 2010 Services Service Application"
+            ApplicationPool      = "n/a"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -39,25 +39,28 @@ This example registers the workflow service over http.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWorkflowService WorkflowService
-            {
-                WorkflowHostUri      = "http://workflow.sharepoint.contoso.com"
-                SPSiteUrl            = "http://sites.sharepoint.com"
-                AllowOAuthHttp       = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWorkflowService WorkflowService
+        {
+            WorkflowHostUri      = "http://workflow.sharepoint.contoso.com"
+            SPSiteUrl            = "http://sites.sharepoint.com"
+            AllowOAuthHttp       = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -67,25 +70,28 @@ This example registers the workflow service specifying a custom scope name.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWorkflowService WorkflowService
-            {
-                WorkflowHostUri      = "http://workflow.sharepoint.contoso.com"
-                ScopeName            = "SharePointWorkflow"
-                SPSiteUrl            = "http://sites.sharepoint.com"
-                AllowOAuthHttp       = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWorkflowService WorkflowService
+        {
+            WorkflowHostUri      = "http://workflow.sharepoint.contoso.com"
+            ScopeName            = "SharePointWorkflow"
+            SPSiteUrl            = "http://sites.sharepoint.com"
+            AllowOAuthHttp       = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

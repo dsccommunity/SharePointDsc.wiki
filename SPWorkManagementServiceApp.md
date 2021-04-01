@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the work management service application | |
 | **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
-| **Ensure** | Write | String | Present to ensure the app exists, Absent to ensure it is removed | Present, Absent |
+| **Ensure** | Write | String | Present to ensure the app exists, Absent to ensure it is removed | `Present`, `Absent` |
 | **ApplicationPool** | Write | String | The name of the application pool this will run in | |
 | **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | UInt32 | The minimum amount of time bween EWS sync subscription searches | |
 | **MinimumTimeBetweenProviderRefreshes** | Write | UInt32 | The minimum time between provider refreshes | |
@@ -52,24 +52,27 @@ This example creates a new work management service app in the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWorkManagementServiceApp WorkManagementServiceApp
-            {
-                Name                   = "Work Management Service Application"
-                ApplicationPool        = "SharePoint web services"
-                MinimumTimeBetweenEwsSyncSubscriptionSearches = 10
-                PsDscRunAsCredential   = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWorkManagementServiceApp WorkManagementServiceApp
+        {
+            Name                                          = "Work Management Service Application"
+            ApplicationPool                               = "SharePoint web services"
+            MinimumTimeBetweenEwsSyncSubscriptionSearches = 10
+            PsDscRunAsCredential                          = $SetupAccount
         }
     }
+}
 ```
 

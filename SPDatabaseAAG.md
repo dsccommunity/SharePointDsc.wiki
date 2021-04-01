@@ -7,7 +7,7 @@
 | **DatabaseName** | Key | String | The name of the database to put in the AlwaysOn group | |
 | **AGName** | Required | String | Name of the AlwaysOn group on the SQL server - this must already exist | |
 | **FileShare** | Write | String | The fileshare to use for the SQL backup when adding to the group | |
-| **Ensure** | Write | String | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | Present, Absent |
+| **Ensure** | Write | String | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -47,25 +47,28 @@ AlwaysOn Availability Group (AAG).
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDatabaseAAG ConfigDBAAG
-            {
-                DatabaseName         = "SP_Config"
-                AGName               = "MyAvailabilityGroup"
-                FileShare            = "\\SQL\Backups"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDatabaseAAG ConfigDBAAG
+        {
+            DatabaseName         = "SP_Config"
+            AGName               = "MyAvailabilityGroup"
+            FileShare            = "\\SQL\Backups"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -76,25 +79,28 @@ them in to the specified AlwaysOn Availability Group (AAG).
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDatabaseAAG ConfigDBAAG
-            {
-                DatabaseName         = "*Content*"
-                AGName               = "MyAvailabilityGroup"
-                FileShare            = "\\SQL\Backups"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDatabaseAAG ConfigDBAAG
+        {
+            DatabaseName         = "*Content*"
+            AGName               = "MyAvailabilityGroup"
+            FileShare            = "\\SQL\Backups"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -104,24 +110,27 @@ This example removes a database from the specified AlwaysOn Availability Group (
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDatabaseAAG ConfigDBAAG
-            {
-                DatabaseName         = "SP_Config"
-                AGName               = "MyAvailabilityGroup"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDatabaseAAG ConfigDBAAG
+        {
+            DatabaseName         = "SP_Config"
+            AGName               = "MyAvailabilityGroup"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

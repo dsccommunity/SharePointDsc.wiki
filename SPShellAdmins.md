@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
 | **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
 | **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
@@ -76,24 +76,27 @@ all content databases in the local farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPShellAdmins ShellAdmins
-            {
-                IsSingleInstance = "Yes"
-                Members          = "CONTOSO\user1", "CONTOSO\user2"
-                AllDatabases     = $true
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPShellAdmins ShellAdmins
+        {
+            IsSingleInstance = "Yes"
+            Members          = "CONTOSO\user1", "CONTOSO\user2"
+            AllDatabases     = $true
         }
     }
+}
 ```
 
 ### Example 2
@@ -104,33 +107,36 @@ all content databases in the local farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPShellAdmins ShellAdmins
-            {
-                IsSingleInstance = "Yes"
-                Members          = "CONTOSO\user1", "CONTOSO\user2"
-                Databases        = @(
-                    @(MSFT_SPDatabasePermissions {
-                        Name = "SharePoint_Content_1"
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPShellAdmins ShellAdmins
+        {
+            IsSingleInstance = "Yes"
+            Members          = "CONTOSO\user1", "CONTOSO\user2"
+            Databases        = @(
+                @(MSFT_SPDatabasePermissions {
+                        Name    = "SharePoint_Content_1"
                         Members = "CONTOSO\user2", "CONTOSO\user3"
                     })
-                    @(MSFT_SPDatabasePermissions {
-                        Name = "SharePoint_Content_2"
+                @(MSFT_SPDatabasePermissions {
+                        Name    = "SharePoint_Content_2"
                         Members = "CONTOSO\user3", "CONTOSO\user4"
                     })
-                )
-            }
+            )
         }
     }
+}
 ```
 
 ### Example 3
@@ -142,24 +148,28 @@ WSS_Content_Portal.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPShellAdmins ShellAdmins
-            {
-                IsSingleInstance = "Yes"
-                Members          = "CONTOSO\user1", "CONTOSO\user2"
-                AllDatabases     = $true
-                ExcludeDatabases = "WSS_Content_Portal"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPShellAdmins ShellAdmins
+        {
+            IsSingleInstance     = "Yes"
+            Members              = "CONTOSO\user1", "CONTOSO\user2"
+            AllDatabases         = $true
+            ExcludeDatabases     = "WSS_Content_Portal"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

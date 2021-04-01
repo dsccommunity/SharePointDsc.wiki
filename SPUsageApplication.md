@@ -13,7 +13,7 @@
 | **UsageLogLocation** | Write | String | The location on each server to store the log files | |
 | **UsageLogMaxFileSizeKB** | Write | UInt32 | The maximum file size for log files in KB | |
 | **UsageLogMaxSpaceGB** | Write | UInt32 | The total space of all log files on disk in GB | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -37,27 +37,30 @@ This example deploys a usage application to the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUsageApplication UsageApplication
-            {
-                Name                  = "Usage Service Application"
-                DatabaseName          = "SP_Usage"
-                UsageLogCutTime       = 5
-                UsageLogLocation      = "L:\UsageLogs"
-                UsageLogMaxFileSizeKB = 1024
-                Ensure                = "Present"
-                PsDscRunAsCredential  = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUsageApplication UsageApplication
+        {
+            Name                  = "Usage Service Application"
+            DatabaseName          = "SP_Usage"
+            UsageLogCutTime       = 5
+            UsageLogLocation      = "L:\UsageLogs"
+            UsageLogMaxFileSizeKB = 1024
+            Ensure                = "Present"
+            PsDscRunAsCredential  = $SetupAccount
         }
     }
+}
 ```
 

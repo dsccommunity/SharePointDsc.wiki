@@ -17,9 +17,9 @@
 | **SyncDBServer** | Write | String | The name of the database server to host the sync database | |
 | **EnableNetBIOS** | Write | Boolean | Whether Farm should resolve NetBIOS domain names | |
 | **NoILMUsed** | Write | Boolean | Specifies if the service application should be configured to use AD Import | |
-| **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | Username_CollisionError, Username_CollisionDomain, Domain_Username |
+| **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | `Username_CollisionError`, `Username_CollisionDomain`, `Domain_Username` |
 | **UpdateProxyGroup** | Write | Boolean | Specifies if an issue with Service App Proxy Groups should be automatically corrected (see wiki for more info). Default value is true. | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -79,33 +79,36 @@ This example adds a new user profile service application to the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUserProfileServiceApp UserProfileServiceApp
-            {
-                Name                 = "User Profile Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                MySiteHostLocation   = "http://my.sharepoint.contoso.local"
-                MySiteManagedPath    = "personal"
-                ProfileDBName        = "SP_UserProfiles"
-                ProfileDBServer      = "SQL.contoso.local\SQLINSTANCE"
-                SocialDBName         = "SP_Social"
-                SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
-                SyncDBName           = "SP_ProfileSync"
-                SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
-                EnableNetBIOS        = $false
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUserProfileServiceApp UserProfileServiceApp
+        {
+            Name                 = "User Profile Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            MySiteHostLocation   = "http://my.sharepoint.contoso.local"
+            MySiteManagedPath    = "personal"
+            ProfileDBName        = "SP_UserProfiles"
+            ProfileDBServer      = "SQL.contoso.local\SQLINSTANCE"
+            SocialDBName         = "SP_Social"
+            SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
+            SyncDBName           = "SP_ProfileSync"
+            SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
+            EnableNetBIOS        = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -115,34 +118,37 @@ This example adds a new user profile service application to the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUserProfileServiceApp UserProfileServiceApp
-            {
-                Name                 = "User Profile Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                MySiteHostLocation   = "http://my.sharepoint.contoso.local"
-                MySiteManagedPath    = "personal"
-                ProfileDBName        = "SP_UserProfiles"
-                ProfileDBServer      = "SQL.contoso.local\SQLINSTANCE"
-                SocialDBName         = "SP_Social"
-                SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
-                SyncDBName           = "SP_ProfileSync"
-                SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
-                EnableNetBIOS        = $false
-                NoILMUsed            = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUserProfileServiceApp UserProfileServiceApp
+        {
+            Name                 = "User Profile Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            MySiteHostLocation   = "http://my.sharepoint.contoso.local"
+            MySiteManagedPath    = "personal"
+            ProfileDBName        = "SP_UserProfiles"
+            ProfileDBServer      = "SQL.contoso.local\SQLINSTANCE"
+            SocialDBName         = "SP_Social"
+            SocialDBServer       = "SQL.contoso.local\SQLINSTANCE"
+            SyncDBName           = "SP_ProfileSync"
+            SyncDBServer         = "SQL.contoso.local\SQLINSTANCE"
+            EnableNetBIOS        = $false
+            NoILMUsed            = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -152,33 +158,36 @@ This example adds a new user profile service application to the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUserProfileServiceApp UserProfileServiceApp
-            {
-                Name                         = "User Profile Service Application"
-                ApplicationPool              = "SharePoint Service Applications"
-                MySiteHostLocation           = "http://my.sharepoint.contoso.local"
-                MySiteManagedPath            = "personal"
-                ProfileDBName                = "SP_UserProfiles"
-                ProfileDBServer              = "SQL.contoso.local\SQLINSTANCE"
-                SocialDBName                 = "SP_Social"
-                SocialDBServer               = "SQL.contoso.local\SQLINSTANCE"
-                SyncDBName                   = "SP_ProfileSync"
-                SyncDBServer                 = "SQL.contoso.local\SQLINSTANCE"
-                EnableNetBIOS                = $false
-                SiteNamingConflictResolution = "Domain_Username"
-                PsDscRunAsCredential         = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUserProfileServiceApp UserProfileServiceApp
+        {
+            Name                         = "User Profile Service Application"
+            ApplicationPool              = "SharePoint Service Applications"
+            MySiteHostLocation           = "http://my.sharepoint.contoso.local"
+            MySiteManagedPath            = "personal"
+            ProfileDBName                = "SP_UserProfiles"
+            ProfileDBServer              = "SQL.contoso.local\SQLINSTANCE"
+            SocialDBName                 = "SP_Social"
+            SocialDBServer               = "SQL.contoso.local\SQLINSTANCE"
+            SyncDBName                   = "SP_ProfileSync"
+            SyncDBServer                 = "SQL.contoso.local\SQLINSTANCE"
+            EnableNetBIOS                = $false
+            SiteNamingConflictResolution = "Domain_Username"
+            PsDscRunAsCredential         = $SetupAccount
         }
     }
+}
 ```
 

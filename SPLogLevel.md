@@ -16,8 +16,8 @@
 | --- | --- | --- | --- | --- |
 | **Area** | Key | String | Log Item Area | |
 | **Name** | Key | String | Log Item Name | |
-| **TraceLevel** | Write | String | Minimum severity to capture in the trace logs  | None, Unexpected, Monitorable, High, Medium, Verbose, VerboseEx, Default |
-| **EventLevel** | Write | String | Minimum severity to capture in the event logs | None, ErrorCritical, Error, Warning, Information, Verbose, Default |
+| **TraceLevel** | Write | String | Minimum severity to capture in the trace logs  | `None`, `Unexpected`, `Monitorable`, `High`, `Medium`, `Verbose`, `VerboseEx`, `Default` |
+| **EventLevel** | Write | String | Minimum severity to capture in the event logs | `None`, `ErrorCritical`, `Error`, `Warning`, `Information`, `Verbose`, `Default` |
 
 ## Description
 
@@ -43,23 +43,26 @@ This example sets an Area / Category item to a custom value.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPLogLevel SetUserProfileLogingtoVerbose
         {
-            Name = "SP_Database-Verbose"
-            SPLogLevelSetting = @(
+            Name                 = "SP_Database-Verbose"
+            SPLogLevelSetting    = @(
                 MSFT_SPLogLevelItem {
-                    Area           = "SharePoint Server"
-                    Name           = "Database"
-                    TraceLevel     = "Verbose"
-                    EventLevel     = "Verbose"
+                    Area       = "SharePoint Server"
+                    Name       = "Database"
+                    TraceLevel = "Verbose"
+                    EventLevel = "Verbose"
                 }
             )
             PsDscRunAsCredential = $SetupAccount
@@ -77,23 +80,26 @@ This example sets an entire Area to the default values
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPLogLevel SetAllSPServerToDefault
         {
-            Name = "SPServer_defaults"
-            SPLogLevelSetting = @(
+            Name                 = "SPServer_defaults"
+            SPLogLevelSetting    = @(
                 MSFT_SPLogLevelItem {
-                    Area           = "SharePoint Server"
-                    Name           = "*"
-                    TraceLevel     = "Default"
-                    EventLevel     = "Default"
+                    Area       = "SharePoint Server"
+                    Name       = "*"
+                    TraceLevel = "Default"
+                    EventLevel = "Default"
                 }
             )
             PsDscRunAsCredential = $SetupAccount
@@ -111,29 +117,32 @@ This example sets multiple items to custom values
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPLogLevel SetCustomValues
         {
-            Name = "CustomLoggingSettings"
-            SPLogLevelSetting = @(
+            Name                 = "CustomLoggingSettings"
+            SPLogLevelSetting    = @(
                 MSFT_SPLogLevelItem {
-                    Area           = "SharePoint Server"
-                    Name           = "Database"
-                    TraceLevel     = "Verbose"
-                    EventLevel     = "Verbose"
+                    Area       = "SharePoint Server"
+                    Name       = "Database"
+                    TraceLevel = "Verbose"
+                    EventLevel = "Verbose"
                 }
                 MSFT_SPLogLevelItem {
-                    Area = "Business Connectivity Services"
-                    Name = "Business Data"
-                    TraceLevel     = "Unexpected"
-                    EventLevel     = "Error"
+                    Area       = "Business Connectivity Services"
+                    Name       = "Business Data"
+                    TraceLevel = "Unexpected"
+                    EventLevel = "Error"
                 }
             )
             PsDscRunAsCredential = $SetupAccount

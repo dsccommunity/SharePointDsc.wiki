@@ -5,9 +5,9 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **BinaryDir** | Key | String | The directory that contains all of the SharePoint binaries | |
-| **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | mon, tue, wed, thu, fri, sat, sun |
+| **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
-| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | Present, Absent |
+| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -43,23 +43,26 @@ C:\SPInstall\Setup.exe)
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstallLanguagePack InstallLPBinaries
-            {
-                BinaryDir  = "C:\SPInstall"
-                Ensure     = "Present"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallLanguagePack InstallLPBinaries
+        {
+            BinaryDir = "C:\SPInstall"
+            Ensure    = "Present"
         }
     }
+}
 ```
 
 ### Example 2
@@ -71,24 +74,27 @@ will look to run C:\SPInstall\Setup.exe)
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstallLanguagePack InstallLPBinaries
-            {
-                BinaryDir         = "C:\SPInstall"
-                BinaryInstallDays = "sat", "sun"
-                BinaryInstallTime = "12:00am to 2:00am"
-                Ensure            = "Present"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallLanguagePack InstallLPBinaries
+        {
+            BinaryDir         = "C:\SPInstall"
+            BinaryInstallDays = "sat", "sun"
+            BinaryInstallTime = "12:00am to 2:00am"
+            Ensure            = "Present"
         }
     }
+}
 ```
 

@@ -6,9 +6,9 @@
 | --- | --- | --- | --- | --- |
 | **SetupFile** | Key | String | The name of the update setup file | |
 | **ShutdownServices** | Write | Boolean | Shutdown SharePoint services to speed up installation | |
-| **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | mon, tue, wed, thu, fri, sat, sun |
+| **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
-| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | Present, Absent |
+| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -53,27 +53,30 @@ It also shuts down services to speed up the installation process.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPProductUpdate InstallCUMay2016
-            {
-                SetupFile            = "C:\Install\CUMay2016\ubersrv2013-kb3115029-fullfile-x64-glb.exe"
-                ShutdownServices     = $true
-                BinaryInstallDays    = "sat", "sun"
-                BinaryInstallTime    = "12:00am to 2:00am"
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPProductUpdate InstallCUMay2016
+        {
+            SetupFile            = "C:\Install\CUMay2016\ubersrv2013-kb3115029-fullfile-x64-glb.exe"
+            ShutdownServices     = $true
+            BinaryInstallDays    = "sat", "sun"
+            BinaryInstallTime    = "12:00am to 2:00am"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -84,27 +87,30 @@ It also shuts down services to speed up the installation process.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPProductUpdate InstallCUMay2016
-            {
-                SetupFile            = "C:\Install\SP2013SP1\officeserversp2013-kb2880552-fullfile-x64-en-us.exe"
-                ShutdownServices     = $true
-                BinaryInstallDays    = "sat", "sun"
-                BinaryInstallTime    = "12:00am to 2:00am"
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPProductUpdate InstallCUMay2016
+        {
+            SetupFile            = "C:\Install\SP2013SP1\officeserversp2013-kb2880552-fullfile-x64-en-us.exe"
+            ShutdownServices     = $true
+            BinaryInstallDays    = "sat", "sun"
+            BinaryInstallTime    = "12:00am to 2:00am"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -115,26 +121,29 @@ It also shuts down services to speed up the installation process.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPProductUpdate InstallCUMay2016
-            {
-                SetupFile            = "C:\Install\SP2013-LP_NL-SP1\serverlpksp2013-kb2880554-fullfile-x64-nl-nl.exe"
-                ShutdownServices     = $true
-                BinaryInstallDays    = "sat", "sun"
-                BinaryInstallTime    = "12:00am to 2:00am"
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPProductUpdate InstallCUMay2016
+        {
+            SetupFile            = "C:\Install\SP2013-LP_NL-SP1\serverlpksp2013-kb2880554-fullfile-x64-nl-nl.exe"
+            ShutdownServices     = $true
+            BinaryInstallDays    = "sat", "sun"
+            BinaryInstallTime    = "12:00am to 2:00am"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

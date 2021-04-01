@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Zone** | Key | String | The zone for this binding | Internal-HTTP, Internal-HTTPS, External-HTTP, External-HTTPS |
+| **Zone** | Key | String | The zone for this binding | `Internal-HTTP`, `Internal-HTTPS`, `External-HTTP`, `External-HTTPS` |
 | **DnsName** | Required | String | The DNS name of the server/s that are running Office Web Apps | |
-| **Ensure** | Write | String | Present ensures the binding for this zone exists, absent ensures it doesn't | Present, Absent |
+| **Ensure** | Write | String | Present ensures the binding for this zone exists, absent ensures it doesn't | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -37,24 +37,27 @@ local SharePoint farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPOfficeOnlineServerBinding OosBinding
-            {
-                Zone                 = "internal-https"
-                DnsName              = "webapps.contoso.com"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPOfficeOnlineServerBinding OosBinding
+        {
+            Zone                 = "internal-https"
+            DnsName              = "webapps.contoso.com"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -65,24 +68,27 @@ local SharePoint farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPOfficeOnlineServerBinding OosBinding
-            {
-                Zone                 = "Internal-HTTP"
-                DnsName              = "webapps.contoso.com"
-                PsDscRunAsCredential = $SetupAccount
-                Ensure               = "Absent"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPOfficeOnlineServerBinding OosBinding
+        {
+            Zone                 = "Internal-HTTP"
+            DnsName              = "webapps.contoso.com"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

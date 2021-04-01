@@ -84,32 +84,35 @@ This example shows how to set the client callable settings for a web application
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppClientCallableSettings DefaultClientCallableSettings
-            {
-                WebAppUrl                          = "http://example.contoso.local"
-                MaxResourcesPerRequest             = 16
-                MaxObjectPaths                     = 256
-                ExecutionTimeout                   = 90
-                RequestXmlMaxDepth                 = 32
-                EnableXsdValidation                = $true
-                EnableStackTrace                   = $false
-                RequestUsageExecutionTimeThreshold = 800
-                EnableRequestUsage                 = $true
-                LogActionsIfHasRequestException    = $true
-                PsDscRunAsCredential               = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppClientCallableSettings DefaultClientCallableSettings
+        {
+            WebAppUrl                          = "http://example.contoso.local"
+            MaxResourcesPerRequest             = 16
+            MaxObjectPaths                     = 256
+            ExecutionTimeout                   = 90
+            RequestXmlMaxDepth                 = 32
+            EnableXsdValidation                = $true
+            EnableStackTrace                   = $false
+            RequestUsageExecutionTimeThreshold = 800
+            EnableRequestUsage                 = $true
+            LogActionsIfHasRequestException    = $true
+            PsDscRunAsCredential               = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -119,29 +122,32 @@ This example shows how to enable tenant administration for a web application in 
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+        $proxyLibraries = @()
+        $proxyLibraries += MSFT_SPProxyLibraryEntry {
+            AssemblyName             = "Microsoft.Online.SharePoint.Dedicated.TenantAdmin.ServerStub, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"
+            SupportAppAuthentication = $true
+        }
 
-        node localhost {
-            $proxyLibraries = @()
-            $proxyLibraries += MSFT_SPProxyLibraryEntry {
-                AssemblyName = "Microsoft.Online.SharePoint.Dedicated.TenantAdmin.ServerStub, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"
-                SupportAppAuthentication = $true
-            }
-
-            SPWebAppClientCallableSettings TenantAdministration
-            {
-                WebAppUrl            = "http://example.contoso.local"
-                ProxyLibraries       = $proxyLibraries
-                PsDscRunAsCredential = $SetupAccount
-            }
+        SPWebAppClientCallableSettings TenantAdministration
+        {
+            WebAppUrl            = "http://example.contoso.local"
+            ProxyLibraries       = $proxyLibraries
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

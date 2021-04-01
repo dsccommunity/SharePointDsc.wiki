@@ -5,9 +5,9 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the feature | |
-| **FeatureScope** | Required | String | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site | Farm, WebApplication, Site, Web |
+| **FeatureScope** | Required | String | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site | `Farm`, `WebApplication`, `Site`, `Web` |
 | **Url** | Key | String | The URL to change the feature at | |
-| **Ensure** | Write | String | Present if the feature is to be enabled, Absent if it is to be disabled | Present, Absent |
+| **Ensure** | Write | String | Present if the feature is to be enabled, Absent if it is to be disabled | `Present`, `Absent` |
 | **Version** | Write | String | The version of the feature to check against | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -33,26 +33,29 @@ This example shows how to enable a site collection scoped feature
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPFeature EnableViewFormsLockDown
-            {
-                Name                 = "ViewFormPagesLockDown"
-                Url                  = "http://www.contoso.com"
-                FeatureScope         = "Site"
-                PsDscRunAsCredential = $SetupAccount
-                Version              = "1.0.0.0"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPFeature EnableViewFormsLockDown
+        {
+            Name                 = "ViewFormPagesLockDown"
+            Url                  = "http://www.contoso.com"
+            FeatureScope         = "Site"
+            Version              = "1.0.0.0"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -64,22 +67,25 @@ This example shows how to disable a site collection scoped feature
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
+        node localhost
+        {
             SPFeature EnableViewFormsLockDown
             {
                 Name                 = "ViewFormPagesLockDown"
                 Url                  = "http://www.contoso.com"
                 FeatureScope         = "Site"
                 Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
                 Version              = "1.0.0.0"
+                PsDscRunAsCredential = $SetupAccount
             }
         }
     }

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **AuthenticationRealm** | Required | String | The authentication realm to be set | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -32,23 +32,26 @@ This example sets the farm atuhentication realm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAuthenticationRealm AuthenticationRealm
-            {
-                IsSingleInstance     = "Yes"
-                AuthenticationRealm  = "14757a87-4d74-4323-83b9-fb1e77e8f22f"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAuthenticationRealm AuthenticationRealm
+        {
+            IsSingleInstance     = "Yes"
+            AuthenticationRealm  = "14757a87-4d74-4323-83b9-fb1e77e8f22f"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

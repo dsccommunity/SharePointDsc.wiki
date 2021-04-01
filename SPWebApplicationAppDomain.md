@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application to set the app domain for | |
-| **Zone** | Key | String | The zone that this app domain applies to | Default, Internet, Intranet, Extranet, Custom |
+| **Zone** | Key | String | The zone that this app domain applies to | `Default`, `Internet`, `Intranet`, `Extranet`, `Custom` |
 | **AppDomain** | Required | String | The domain for apps in this web app zone | |
 | **Port** | Write | String | The port to run apps on | |
 | **SSL** | Write | Boolean | Should apps run under SSL | |
@@ -31,26 +31,29 @@ This example shows how to set the app domain for a specified web application
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebApplicationAppDomain Domain
-            {
-                AppDomain            = "contosointranetapps.com"
-                WebAppUrl            = "http://portal.contoso.com"
-                Zone                 = "Default"
-                Port                 = 80
-                SSL                  = $false
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebApplicationAppDomain Domain
+        {
+            AppDomain            = "contosointranetapps.com"
+            WebAppUrl            = "http://portal.contoso.com"
+            Zone                 = "Default"
+            Port                 = 80
+            SSL                  = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **MailAddress** | Required | String | The email address to send notifications of password changes to | |
 | **DaysBeforeExpiry** | Write | UInt32 | The number of days before password expiry to send send emails | |
 | **PasswordChangeWaitTimeSeconds** | Write | UInt32 | The duration that a password reset will wait for before it times out | |
@@ -31,26 +31,29 @@ This example sets the password change settings for managed accounts in the local
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPPasswordChangeSettings ManagedAccountPasswordResetSettings
-            {
-                IsSingleInstance              = "Yes"
-                MailAddress                   = "sharepoint@contoso.com"
-                DaysBeforeExpiry              = "14"
-                PasswordChangeWaitTimeSeconds = "60"
-                NumberOfRetries               = "3"
-                PsDscRunAsCredential          = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPPasswordChangeSettings ManagedAccountPasswordResetSettings
+        {
+            IsSingleInstance              = "Yes"
+            MailAddress                   = "sharepoint@contoso.com"
+            DaysBeforeExpiry              = "14"
+            PasswordChangeWaitTimeSeconds = "60"
+            NumberOfRetries               = "3"
+            PsDscRunAsCredential          = $SetupAccount
         }
     }
+}
 ```
 

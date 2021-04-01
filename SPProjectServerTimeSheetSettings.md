@@ -6,9 +6,9 @@
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set timesheet settings for | |
 | **EnableOvertimeAndNonBillableTracking** | Write | Boolean | Should timesheets allow tracking of overtime and non-billable work types | |
-| **DefaultTimesheetCreationMode** | Write | String | What is the default mode for timesheets to be created in | CurrentTaskAssignments, CurrentProjects, NoPrepopulation |
-| **DefaultTrackingUnit** | Write | String | What is the default tracking unit for timesheets | Days, Weeks |
-| **DefaultReportingUnit** | Write | String | What is the default reporting unit for timesheets | Hours, Days |
+| **DefaultTimesheetCreationMode** | Write | String | What is the default mode for timesheets to be created in | `CurrentTaskAssignments`, `CurrentProjects`, `NoPrepopulation` |
+| **DefaultTrackingUnit** | Write | String | What is the default tracking unit for timesheets | `Days`, `Weeks` |
+| **DefaultReportingUnit** | Write | String | What is the default reporting unit for timesheets | `Hours`, `Days` |
 | **HoursInStandardDay** | Write | Real32 | How many hours are in a standard timesheeet day? | |
 | **HoursInStandardWeek** | Write | Real32 | How many hours are in a standard timesheeet week? | |
 | **MaxHoursPerTimesheet** | Write | Real32 | Maximum hours per timesheet | |
@@ -22,7 +22,7 @@
 | **EnableTimesheetAuditing** | Write | Boolean | Enable timesheet auditing? | |
 | **FixedApprovalRouting** | Write | Boolean | Enable fixed approval routing? | |
 | **SingleEntryMode** | Write | Boolean | Enable single entry mode? | |
-| **DefaultTrackingMode** | Write | String | What is the default tracking mode for tasks? | PercentComplete, ActualDoneAndRemaining, HoursPerPeriod, FreeForm |
+| **DefaultTrackingMode** | Write | String | What is the default tracking mode for tasks? | `PercentComplete`, `ActualDoneAndRemaining`, `HoursPerPeriod`, `FreeForm` |
 | **ForceTrackingModeForAllProjects** | Write | Boolean | Force project managers to use the specified tracking mode for each project? | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 

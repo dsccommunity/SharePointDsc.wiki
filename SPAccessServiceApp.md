@@ -7,7 +7,7 @@
 | **Name** | Key | String | The name of the service application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
 | **DatabaseServer** | Required | String | The name of the database server to host Access Services databases | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -33,14 +33,17 @@ This example shows how to deploy Access Services 2013 to the local SharePoint fa
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
+        node localhost
+        {
             SPAccessServiceApp AccessServices
             {
                 Name                 = "Access Services Service Application"
@@ -64,14 +67,17 @@ be supplied for these as they will be ignored.
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
+        node localhost
+        {
             SPAccessServiceApp AccessServices
             {
                 Name                 = "Access Services Service Application"

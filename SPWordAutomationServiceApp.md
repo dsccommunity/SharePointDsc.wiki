@@ -5,11 +5,11 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | THe name of the service application | |
-| **Ensure** | Write | String | Present to ensure the app exists, absent to ensure that it does not | Present, Absent |
+| **Ensure** | Write | String | Present to ensure the app exists, absent to ensure that it does not | `Present`, `Absent` |
 | **ApplicationPool** | Write | String | The name of the application pool to run the service app in | |
 | **DatabaseName** | Write | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the server that will host the database | |
-| **SupportedFileFormats** | Write | StringArray[] | The list of supported file types | docx, doc, mht, rtf, xml |
+| **SupportedFileFormats** | Write | StringArray[] | The list of supported file types | `docx`, `doc`, `mht`, `rtf`, `xml` |
 | **DisableEmbeddedFonts** | Write | Boolean | Should embedded fonts be disabled | |
 | **MaximumMemoryUsage** | Write | UInt32 | What is the maximum amount of memory the service app should use (in MB) | |
 | **RecycleThreshold** | Write | UInt32 | What is the recycle threshold for this service app | |
@@ -62,14 +62,17 @@ This example makes sure the service application exists and has a specific config
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPWordAutomationServiceApp WordAutomation
         {
             Name                            = "Word Automation Service Application"
@@ -106,14 +109,17 @@ The new service application is also added to the default proxy group.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPWordAutomationServiceApp WordAutomation
         {
             Name                            = "Word Automation Service Application"
@@ -150,14 +156,17 @@ This example removes a word automation service app
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPWordAutomationServiceApp WordAutomation
         {
             Name                 = "Word Automation Service Application"

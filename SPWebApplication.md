@@ -15,7 +15,7 @@
 | **HostHeader** | Write | String | The host header to use for the web app | |
 | **Path** | Write | String | The path on the local servers to host the IIS web site from | |
 | **Port** | Write | String | The port to run the site on | |
-| **Ensure** | Write | String | Present if the web app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the web app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -50,30 +50,33 @@ This example shows how to create a new web application in the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebApplication HostNameSiteCollectionWebApp
-            {
-                Name                   = "SharePoint Sites"
-                ApplicationPool        = "SharePoint Sites"
-                ApplicationPoolAccount = "CONTOSO\svcSPWebApp"
-                AllowAnonymous         = $false
-                DatabaseName           = "SP_Content_01"
-                DatabaseServer         = "SQL.contoso.local\SQLINSTANCE"
-                WebAppUrl              = "http://example.contoso.local"
-                Port                   = 80
-                Ensure                 = "Present"
-                PsDscRunAsCredential   = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebApplication HostNameSiteCollectionWebApp
+        {
+            Name                   = "SharePoint Sites"
+            ApplicationPool        = "SharePoint Sites"
+            ApplicationPoolAccount = "CONTOSO\svcSPWebApp"
+            AllowAnonymous         = $false
+            DatabaseName           = "SP_Content_01"
+            DatabaseServer         = "SQL.contoso.local\SQLINSTANCE"
+            WebAppUrl              = "http://example.contoso.local"
+            Port                   = 80
+            Ensure                 = "Present"
+            PsDscRunAsCredential   = $SetupAccount
         }
     }
+}
 ```
 

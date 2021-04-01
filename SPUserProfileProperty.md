@@ -5,13 +5,13 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The internal name of the user profile property | |
-| **Ensure** | Write | String | Present if the property should exist, absent if it should be removed | Present, Absent |
+| **Ensure** | Write | String | Present if the property should exist, absent if it should be removed | `Present`, `Absent` |
 | **UserProfileService** | Required | String | The name of the user profile service application | |
 | **DisplayName** | Write | String | The display name of the property | |
-| **Type** | Write | String | The type of the property | Big Integer, Binary, Boolean, Date, DateNoYear, Date Time, Email, Float, HTML, Integer, Person, String (Single Value), String (Multi Value), TimeZone, Unique Identifier, URL |
+| **Type** | Write | String | The type of the property | `Big Integer`, `Binary`, `Boolean`, `Date`, `DateNoYear`, `Date Time`, `Email`, `Float`, `HTML`, `Integer`, `Person`, `String (Single Value)`, `String (Multi Value)`, `TimeZone`, `Unique Identifier`, `URL` |
 | **Description** | Write | String | The description of the property | |
-| **PolicySetting** | Write | String | The policy setting to apply to the property | Mandatory, Optin, Optout, Disabled |
-| **PrivacySetting** | Write | String | The privacy setting for the property | Public, Contacts, Organization, Manager, Private |
+| **PolicySetting** | Write | String | The policy setting to apply to the property | `Mandatory`, `Optin`, `Optout`, `Disabled` |
+| **PrivacySetting** | Write | String | The privacy setting for the property | `Public`, `Contacts`, `Organization`, `Manager`, `Private` |
 | **PropertyMappings** | Write | MSFT_SPUserProfilePropertyMapping[] | The details about the property mapping | |
 | **Length** | Write | UInt32 | The length of the field | |
 | **DisplayOrder** | Write | UInt32 | The display order to put the property in to the list at | |
@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- |
 | **ConnectionName** | Required | String | The name of the UPS connect to map this property to | |
 | **PropertyName** | Required | String | The name of the property from the UPS connection to map to | |
-| **Direction** | Required | String | The direction of the mapping, either Import or Export | Import, Export |
+| **Direction** | Required | String | The direction of the mapping, either Import or Export | `Import`, `Export` |
 
 ## Description
 
@@ -69,22 +69,24 @@ app
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
-
+    node localhost
+    {
         SPUserProfileProperty WorkEmailProperty
         {
             Name                 = "WorkEmail2"
             Ensure               = "Present"
             UserProfileService   = "User Profile Service Application"
             DisplayName          = "Work Email"
-            Type                 = "Email"
+            type                 = "Email"
             Description          = "" #implementation isn't using it yet
             PolicySetting        = "Mandatory"
             PrivacySetting       = "Public"

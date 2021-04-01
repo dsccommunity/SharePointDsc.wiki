@@ -9,7 +9,7 @@
 | **DatabaseName** | Required | String | Specifies the name of the database for the service application. | |
 | **DatabaseServer** | Required | String | Specifies the name of the database server for the service application. | |
 | **ApplicationPool** | Required | String | Specifies the application pool to use with the service application. | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -39,22 +39,25 @@ This example shows how to deploy the SP Machine Translation Service App to the l
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPMachineTranslationServiceApp MachineTranslationServiceApp
         {
-            Name                   = "Translation Service Application"
-            ApplicationPool        = "SharePoint Service Applications"
-            DatabaseServer         = "SQL.contoso.local"
-            DatabaseName           = "Translation"
-            Ensure                 = "Present"
-            PsDscRunAsCredential   = $SetupAccount
+            Name                 = "Translation Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseServer       = "SQL.contoso.local"
+            DatabaseName         = "Translation"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
 }
@@ -69,22 +72,25 @@ This example shows how to remove the SP Machine Translation Service App to the l
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPMachineTranslationServiceApp MachineTranslationServiceApp
         {
-            Name                   = "Translation Service Application"
-            ApplicationPool        = "SharePoint Service Applications"
-            DatabaseServer         = "SQL.contoso.local"
-            DatabaseName           = "Translation"
-            Ensure                 = "Absent"
-            PsDscRunAsCredential   = $SetupAccount
+            Name                 = "Translation Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseServer       = "SQL.contoso.local"
+            DatabaseName         = "Translation"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
 
         }
     }

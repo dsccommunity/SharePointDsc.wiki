@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **InstallerPath** | Required | String | The full path to prerequisiteinstaller.exe | |
 | **OnlineMode** | Required | Boolean | Should the installer download prerequisites from the internet or not | |
 | **SXSpath** | Write | String | The path to the Windows Server Operating System SXS source files, for use in closed environments without access to Windows Update | |
@@ -26,7 +26,7 @@
 | **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
 | **DotNet472** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
 | **MSVCRT141** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
-| **Ensure** | Write | String | Present to install the prerequisites. Absent is currently not supported | Present, Absent |
+| **Ensure** | Write | String | Present to install the prerequisites. Absent is currently not supported | `Present`, `Absent` |
 
 ## Description
 
@@ -90,24 +90,27 @@ online mode, looking to download all prerequisites from the internet.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstallPrereqs InstallPrerequisites
-            {
-                IsSingleInstance  = "Yes"
-                InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
-                OnlineMode        = $true
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallPrereqs InstallPrerequisites
+        {
+            IsSingleInstance = "Yes"
+            InstallerPath    = "C:\SPInstall\Prerequisiteinstaller.exe"
+            OnlineMode       = $true
         }
     }
+}
 ```
 
 ### Example 2
@@ -118,36 +121,39 @@ offline mode, running all prerequisite installations from the specified paths.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstallPrereqs InstallPrerequisites
-            {
-                IsSingleInstance  = "Yes"
-                InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
-                OnlineMode        = $false
-                SXSpath          = "c:\SPInstall\Windows2012r2-SXS"
-                SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
-                PowerShell        = "C:\SPInstall\prerequisiteinstallerfiles\Windows6.1-KB2506143-x64.msu"
-                NETFX             = "C:\SPInstall\prerequisiteinstallerfiles\dotNetFx45_Full_setup.exe"
-                IDFX              = "C:\SPInstall\prerequisiteinstallerfiles\Windows6.1-KB974405-x64.msu"
-                Sync              = "C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi"
-                AppFabric         = "C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe"
-                IDFX11            = "C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi"
-                MSIPCClient       = "C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.msi"
-                WCFDataServices   = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices.exe"
-                KB2671763         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric1.1-RTM-KB2671763-x64-ENU.exe"
-                WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallPrereqs InstallPrerequisites
+        {
+            IsSingleInstance  = "Yes"
+            InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
+            OnlineMode        = $false
+            SXSpath           = "c:\SPInstall\Windows2012r2-SXS"
+            SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
+            PowerShell        = "C:\SPInstall\prerequisiteinstallerfiles\Windows6.1-KB2506143-x64.msu"
+            NETFX             = "C:\SPInstall\prerequisiteinstallerfiles\dotNetFx45_Full_setup.exe"
+            IDFX              = "C:\SPInstall\prerequisiteinstallerfiles\Windows6.1-KB974405-x64.msu"
+            Sync              = "C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi"
+            AppFabric         = "C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe"
+            IDFX11            = "C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi"
+            MSIPCClient       = "C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.msi"
+            WCFDataServices   = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices.exe"
+            KB2671763         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric1.1-RTM-KB2671763-x64-ENU.exe"
+            WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
         }
     }
+}
 ```
 
 ### Example 3
@@ -158,35 +164,38 @@ offline mode, running all prerequisite installations from the specified paths.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstallPrereqs InstallPrerequisites
-            {
-                IsSingleInstance  = "Yes"
-                InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
-                OnlineMode        = $false
-                SXSpath           = "C:\SPInstall\Windows2012r2-SXS"
-                SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
-                Sync              = "C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi"
-                AppFabric         = "C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe"
-                IDFX11            = "C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi"
-                MSIPCClient       = "C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.msi"
-                WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
-                MSVCRT11          = "C:\SPInstall\prerequisiteinstallerfiles\vcredist_x64.exe"
-                MSVCRT14          = "C:\SPInstall\prerequisiteinstallerfiles\vc_redist.x64.exe"
-                KB3092423         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric-KB3092423-x64-ENU.exe"
-                ODBC              = "C:\SPInstall\prerequisiteinstallerfiles\msodbcsql.msi"
-                DotNetFx          = "C:\SPInstall\prerequisiteinstallerfiles\NDP46-KB3045557-x86-x64-AllOS-ENU.exe"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallPrereqs InstallPrerequisites
+        {
+            IsSingleInstance  = "Yes"
+            InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
+            OnlineMode        = $false
+            SXSpath           = "C:\SPInstall\Windows2012r2-SXS"
+            SQLNCli           = "C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi"
+            Sync              = "C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi"
+            AppFabric         = "C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe"
+            IDFX11            = "C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi"
+            MSIPCClient       = "C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.msi"
+            WCFDataServices56 = "C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices56.exe"
+            MSVCRT11          = "C:\SPInstall\prerequisiteinstallerfiles\vcredist_x64.exe"
+            MSVCRT14          = "C:\SPInstall\prerequisiteinstallerfiles\vc_redist.x64.exe"
+            KB3092423         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric-KB3092423-x64-ENU.exe"
+            ODBC              = "C:\SPInstall\prerequisiteinstallerfiles\msodbcsql.msi"
+            DotNetFx          = "C:\SPInstall\prerequisiteinstallerfiles\NDP46-KB3045557-x86-x64-AllOS-ENU.exe"
         }
     }
+}
 ```
 

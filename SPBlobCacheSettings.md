@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
-| **Zone** | Key | String | The zone of the web application for which blob cache has to be configured | Default, Intranet, Internet, Custom, Extranet |
+| **Zone** | Key | String | The zone of the web application for which blob cache has to be configured | `Default`, `Intranet`, `Internet`, `Custom`, `Extranet` |
 | **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled | |
 | **Location** | Write | String | The location where the blob cache has to store its files | |
 | **MaxSizeInGB** | Write | UInt16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
@@ -46,29 +46,30 @@ specified web application and zone
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param
-        (
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPBlobCacheSettings BlobCacheSettings
-            {
-                WebAppUrl            = "http://intranet.contoso.com"
-                Zone                 = "Default"
-                EnableCache          = $true
-                Location             = "F:\BlobCache"
-                MaxSizeInGB          = 10
-                FileTypes            = "\.(gif|jpg|png|css|js)$"
-                PsDscRunAsCredential = $SetupAccount
-            }
+        SPBlobCacheSettings BlobCacheSettings
+        {
+            WebAppUrl            = "http://intranet.contoso.com"
+            Zone                 = "Default"
+            EnableCache          = $true
+            Location             = "F:\BlobCache"
+            MaxSizeInGB          = 10
+            FileTypes            = "\.(gif|jpg|png|css|js)$"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

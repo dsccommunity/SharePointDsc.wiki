@@ -13,7 +13,7 @@
 | **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app | |
 | **CloudIndex** | Write | Boolean | Should this search service application be a cloud based service app | |
 | **AlertsEnabled** | Write | Boolean | Should alerts be enabled for this search service application | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -47,25 +47,28 @@ This example creates a new search service app in the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchServiceApp SearchServiceApp
-            {
-                Name                  = "Search Service Application"
-                DatabaseName          = "SP_Search"
-                ApplicationPool       = "SharePoint Service Applications"
-                PsDscRunAsCredential  = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchServiceApp SearchServiceApp
+        {
+            Name                 = "Search Service Application"
+            DatabaseName         = "SP_Search"
+            ApplicationPool      = "SharePoint Service Applications"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -76,24 +79,27 @@ parameter is still required but is not actually used, so its value does not matt
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchServiceApp SearchServiceApp
-            {
-                Name                  = "Search Service Application"
-                Ensure                = "Absent"
-                ApplicationPool       = "n/a"
-                PsDscRunAsCredential  = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchServiceApp SearchServiceApp
+        {
+            Name                 = "Search Service Application"
+            Ensure               = "Absent"
+            ApplicationPool      = "n/a"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

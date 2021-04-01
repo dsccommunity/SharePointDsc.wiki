@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Present to run the Configuration Wizard. Absent is currently not supported | Present, Absent |
-| **DatabaseUpgradeDays** | Write | StringArray[] | Specify on which dates running the Configuration Wizard is allowed | mon, tue, wed, thu, fri, sat, sun |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Present to run the Configuration Wizard. Absent is currently not supported | `Present`, `Absent` |
+| **DatabaseUpgradeDays** | Write | StringArray[] | Specify on which dates running the Configuration Wizard is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -32,14 +32,17 @@ This example runs the Configuration Wizard as soon as it is applied.
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
+        node localhost
+        {
             SPConfigWizard RunConfigWizard
             {
                 IsSingleInstance     = "Yes"
@@ -57,24 +60,27 @@ This example only runs the Configuration Wizard in the specified window:
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPConfigWizard RunConfigWizard
-            {
-                IsSingleInstance     = "Yes"
-                DatabaseUpgradeDays  = "sat", "sun"
-                DatabaseUpgradeTime  = "3:00am to 5:00am"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPConfigWizard RunConfigWizard
+        {
+            IsSingleInstance     = "Yes"
+            DatabaseUpgradeDays  = "sat", "sun"
+            DatabaseUpgradeTime  = "3:00am to 5:00am"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

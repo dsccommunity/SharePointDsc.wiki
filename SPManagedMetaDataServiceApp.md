@@ -10,7 +10,7 @@
 | **DatabaseServer** | Write | String | The name of the database server which will host the application | |
 | **DatabaseName** | Write | String | The name of the database for the service application | |
 | **TermStoreAdministrators** | Write | StringArray[] | A list of the users/groups who are administrators of the term store | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **ContentTypeHubUrl** | Write | String | The URL of the content type hub for this app (only set when the app is provisioned) | |
 | **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) | |
 | **Languages** | Write | UInt32Array[] | The LCIDs of the working languages (only set when the app is provisioned) | |
@@ -52,26 +52,29 @@ This example shows how to deploy the Managed Metadata service app to the local S
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {
-                Name                 = "Managed Metadata Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                DatabaseServer       = "SQL.contoso.local"
-                DatabaseName         = "SP_ManagedMetadata"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                 = "Managed Metadata Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseServer       = "SQL.contoso.local"
+            DatabaseName         = "SP_ManagedMetadata"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -84,25 +87,28 @@ be supplied for these as it will be ignored.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {
-                Name                 = "Managed Metadata Service Application"
-                ApplicationPool      = "none"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                 = "Managed Metadata Service Application"
+            ApplicationPool      = "none"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -113,30 +119,33 @@ and also include a specific list of users to be the term store administrators.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {
-                Name                    = "Managed Metadata Service Application"
-                PsDscRunAsCredential    = $SetupAccount
-                ApplicationPool         = "SharePoint Service Applications"
-                DatabaseServer          = "SQL.contoso.local"
-                DatabaseName            = "SP_ManagedMetadata"
-                TermStoreAdministrators = @(
-                    "CONTOSO\user1",
-                    "CONTOSO\user2"
-                )
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                    = "Managed Metadata Service Application"
+            PsDscRunAsCredential    = $SetupAccount
+            ApplicationPool         = "SharePoint Service Applications"
+            DatabaseServer          = "SQL.contoso.local"
+            DatabaseName            = "SP_ManagedMetadata"
+            TermStoreAdministrators = @(
+                "CONTOSO\user1",
+                "CONTOSO\user2"
+            )
         }
     }
+}
 ```
 
 ### Example 4
@@ -147,32 +156,35 @@ and also include a specific list of users to be the term store administrators.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPManagedMetaDataServiceApp ManagedMetadataServiceApp
-            {
-                Name                    = "Managed Metadata Service Application"
-                ApplicationPool         = "SharePoint Service Applications"
-                DatabaseServer          = "SQL.contoso.local"
-                DatabaseName            = "SP_ManagedMetadata"
-                TermStoreAdministrators = @(
-                    "CONTOSO\user1",
-                    "CONTOSO\user2"
-                )
-                DefaultLanguage      = 1033
-                Languages            = @(1031, 1033)
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPManagedMetaDataServiceApp ManagedMetadataServiceApp
+        {
+            Name                    = "Managed Metadata Service Application"
+            ApplicationPool         = "SharePoint Service Applications"
+            DatabaseServer          = "SQL.contoso.local"
+            DatabaseName            = "SP_ManagedMetadata"
+            TermStoreAdministrators = @(
+                "CONTOSO\user1",
+                "CONTOSO\user2"
+            )
+            DefaultLanguage         = 1033
+            Languages               = @(1031, 1033)
+            PsDscRunAsCredential    = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 5
@@ -185,22 +197,25 @@ and also include a specific list of users to be the term store administrators.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPManagedMetaDataServiceApp ManagedMetadataServiceApp
         {
             Name                 = "Managed Metadata Service Application"
-            PSDscRunAsCredential = $SetupAccount
             ApplicationPool      = "SharePoint Service Applications"
             DatabaseServer       = "SQL.contoso.local"
             DatabaseName         = "SP_ManagedMetadata"
             ContentTypeHubUrl    = "http://contoso.sharepoint.com/sites/ct"
+            PSDscRunAsCredential = $SetupAccount
         }
     }
 }
@@ -216,24 +231,27 @@ and also include a specific list of users to be the term store administrators.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPManagedMetaDataServiceApp ManagedMetadataServiceApp
         {
             Name                          = "Managed Metadata Service Application"
-            PSDscRunAsCredential          = $SetupAccount
             ApplicationPool               = "SharePoint Service Applications"
             DatabaseServer                = "SQL.contoso.local"
             DatabaseName                  = "SP_ManagedMetadata"
             ContentTypeHubUrl             = "http://contoso.sharepoint.com/sites/ct"
             ContentTypePushdownEnabled    = $true
             ContentTypeSyndicationEnabled = $true
+            PSDscRunAsCredential          = $SetupAccount
         }
     }
 }

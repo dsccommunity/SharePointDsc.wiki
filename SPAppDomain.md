@@ -25,23 +25,26 @@ This example shows how to apply app URLs to the current farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAppDomain LocalFarmAppUrls
-            {
-                AppDomain            = "contosointranetapps.com"
-                Prefix               = "app"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAppDomain LocalFarmAppUrls
+        {
+            AppDomain            = "contosointranetapps.com"
+            Prefix               = "app"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

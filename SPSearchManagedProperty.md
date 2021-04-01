@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the managed property | |
 | **ServiceAppName** | Key | String | The name of the search service app that this managed property exists within | |
-| **PropertyType** | Required | String | The type of managed property - choose between Binary, DateTime, Decimal, Double, Integer, Text, and YesNo | Binary, DateTime, Decimal, Double, Integer, Text, YesNo |
+| **PropertyType** | Required | String | The type of managed property - choose between Binary, DateTime, Decimal, Double, Integer, Text, and YesNo | `Binary`, `DateTime`, `Decimal`, `Double`, `Integer`, `Text`, `YesNo` |
 | **Searchable** | Write | Boolean | Should the property be Searchable | |
 | **Queryable** | Write | Boolean | Should the property be Queryable | |
 | **Retrievable** | Write | Boolean | Should the property be Retrievable | |
@@ -19,7 +19,7 @@
 | **NoWordBreaker** | Write | Boolean | Should the property only match exact content | |
 | **IncludeAllCrawledProperties** | Write | Boolean | Should the property be mapped to all crawled properties | |
 | **CrawledProperties** | Write | StringArray[] | List of crawled properties that the property is mapped with | |
-| **Ensure** | Write | String | Present if the source should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the source should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -42,27 +42,30 @@ This example shows how create a new Managed Property, using the required paramet
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchManagedProperty MyProperty
-            {
-                Name = "MyProperty"
-                ServiceAppName = "Search Service Application"
-                PropertyType = "Text"
-                Searchable = $true
-                IncludeAllCrawledProperties = $false
-                CrawledProperties = @("OWS_Notes, Personal:AboutMe")
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchManagedProperty MyProperty
+        {
+            Name                        = "MyProperty"
+            ServiceAppName              = "Search Service Application"
+            PropertyType                = "Text"
+            Searchable                  = $true
+            IncludeAllCrawledProperties = $false
+            CrawledProperties           = @("OWS_Notes, Personal:AboutMe")
+            PsDscRunAsCredential        = $SetupAccount
         }
     }
+}
 ```
 

@@ -11,7 +11,7 @@
 | **RSS** | Write | Boolean | Should RSS feeds be enabled in this web app | |
 | **BlogAPI** | Write | Boolean | Should the Blog API be enabled in this web app | |
 | **BlogAPIAuthenticated** | Write | Boolean | Is authentication required for the blog API | |
-| **BrowserFileHandling** | Write | String | What file handling mode should be used in this web app - strict or permissive | Strict, Permissive |
+| **BrowserFileHandling** | Write | String | What file handling mode should be used in this web app - strict or permissive | `Strict`, `Permissive` |
 | **SecurityValidation** | Write | Boolean | Is security validation enforced in this web app | |
 | **SecurityValidationExpires** | Write | Boolean | Does security validation expire after a set time | |
 | **SecurityValidationTimeOutMinutes** | Write | UInt32 | Number of minutes security validation will expire if securityvalidationexpires is set | |
@@ -48,25 +48,28 @@ specified web app
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppGeneralSettings PrimaryWebAppGeneralSettings
-            {
-                WebAppUrl              = "http://example.contoso.local"
-                TimeZone               = 76
-                Alerts                 = $true
-                RSS                    = $false
-                PsDscRunAsCredential   = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppGeneralSettings PrimaryWebAppGeneralSettings
+        {
+            WebAppUrl            = "http://example.contoso.local"
+            TimeZone             = 76
+            Alerts               = $true
+            RSS                  = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

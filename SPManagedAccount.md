@@ -9,7 +9,7 @@
 | **EmailNotification** | Write | UInt32 | How many days before a password change should an email be sent | |
 | **PreExpireDays** | Write | UInt32 | How many days before a password expires should it be changed | |
 | **Schedule** | Write | String | What is the schedule for the password reset | |
-| **Ensure** | Write | String | Present ensures managed account exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures managed account exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -36,29 +36,32 @@ This example shows how to create a new managed account in a local farm.
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $ManagedAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $ManagedAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPManagedAccount NewManagedAccount
-            {
-                AccountName          = $ManagedAccount.UserName
-                Account              = $ManagedAccount
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+        SPManagedAccount NewManagedAccount
+        {
+            AccountName          = $ManagedAccount.UserName
+            Account              = $ManagedAccount
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -69,29 +72,32 @@ the automatic password change schedule
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $ManagedAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $ManagedAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPManagedAccount NewManagedAccount
-            {
-                AccountName          = $ManagedAccount.UserName
-                Account              = $ManagedAccount
-                Ensure               = "Present"
-                Schedule             = "monthly between 7 02:00:00 and 7 03:00:00"
-                PsDscRunAsCredential = $SetupAccount
-            }
+        SPManagedAccount NewManagedAccount
+        {
+            AccountName          = $ManagedAccount.UserName
+            Account              = $ManagedAccount
+            Ensure               = "Present"
+            Schedule             = "monthly between 7 02:00:00 and 7 03:00:00"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

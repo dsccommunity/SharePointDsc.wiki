@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **State** | Required | String | Should the state be set to compliant | Compliant, NonCompliant |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **State** | Required | String | Should the state be set to compliant | `Compliant`, `NonCompliant` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -28,23 +28,26 @@ This example shows how to ensure the farm is always compliant with MinRole setti
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPMinRoleCompliance MinRoleCompliance
-            {
-                IsSingleInstance     = "Yes"
-                State                = "Compliant"
-                PSDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPMinRoleCompliance MinRoleCompliance
+        {
+            IsSingleInstance     = "Yes"
+            State                = "Compliant"
+            PSDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

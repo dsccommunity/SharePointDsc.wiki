@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | String | The name of the database for the service | |
 | **DatabaseServer** | Key | String | The name of the database server for the database | |
-| **Ensure** | Write | String | Present is the state service should be enabled, absent if it should be disabled | Present, Absent |
+| **Ensure** | Write | String | Present is the state service should be enabled, absent if it should be disabled | `Present`, `Absent` |
 | **SessionTimeout** | Write | UInt32 | What is the timeout on sessions | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
@@ -33,24 +33,27 @@ This example creates a new session state service on the local farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSessionStateService StateServiceApp
-            {
-                DatabaseName         = "SP_StateService"
-                DatabaseServer       = "SQL.test.domain"
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSessionStateService StateServiceApp
+        {
+            DatabaseName         = "SP_StateService"
+            DatabaseServer       = "SQL.test.domain"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

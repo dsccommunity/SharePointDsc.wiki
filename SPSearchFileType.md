@@ -9,7 +9,7 @@
 | **Description** | Write | String | The description of the file type | |
 | **MimeType** | Write | String | The mime type of the file type | |
 | **Enabled** | Write | Boolean | The state of the file type | |
-| **Ensure** | Write | String | Present if the file type should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the file type should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -33,27 +33,30 @@ This example shows how to apply settings to a specific file type in search, usin
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchFileType PDF
-            {
-                FileType = "pdf"
-                ServiceAppName = "Search Service Application"
-                Description = "PDF"
-                MimeType = "application/pdf"
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchFileType PDF
+        {
+            FileType             = "pdf"
+            ServiceAppName       = "Search Service Application"
+            Description          = "PDF"
+            MimeType             = "application/pdf"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -63,27 +66,30 @@ This example shows how to disable a specific file type in search
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchFileType PDF
-            {
-                FileType = "pdf"
-                ServiceAppName = "Search Service Application"
-                Description = "PDF"
-                MimeType = "application/pdf"
-                Enabled = $false
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchFileType PDF
+        {
+            FileType             = "pdf"
+            ServiceAppName       = "Search Service Application"
+            Description          = "PDF"
+            MimeType             = "application/pdf"
+            Enabled              = $false
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

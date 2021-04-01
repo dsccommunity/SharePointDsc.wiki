@@ -18,8 +18,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **AuthenticationMethod** | Required | String | Specifies the used authentication method | Classic, WindowsAuthentication, FBA, Federated |
-| **WindowsAuthMethod** | Write | String | Method of Windows authentication (NTLM or Kerberos, only for Windows Authentication) | NTLM, Kerberos |
+| **AuthenticationMethod** | Required | String | Specifies the used authentication method | `Classic`, `WindowsAuthentication`, `FBA`, `Federated` |
+| **WindowsAuthMethod** | Write | String | Method of Windows authentication (NTLM or Kerberos, only for Windows Authentication) | `NTLM`, `Kerberos` |
 | **UseBasicAuth** | Write | Boolean | Use Basic Authentication (only for Windows Authentication) | |
 | **AuthenticationProvider** | Write | String | Name of the TrustedIdentityTokenIssuer (only for Federated) | |
 | **MembershipProvider** | Write | String | Name of Membership Provider (only for FBA) | |
@@ -67,8 +67,8 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
-
+    node localhost
+    {
         SPWebAppAuthentication ContosoAuthentication
         {
             WebAppUrl            = "http://sharepoint.contoso.com"
@@ -110,8 +110,8 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
-
+    node localhost
+    {
         SPWebAppAuthentication ContosoAuthentication
         {
             WebAppUrl            = "http://sharepoint.contoso.com"
@@ -156,7 +156,8 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPTrustedIdentityTokenIssuer SampleSPTrust
         {
             Name                         = "Contoso"
@@ -258,8 +259,8 @@ Configuration Example
 
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
-
+    node localhost
+    {
         SPWebAppAuthentication ContosoAuthentication
         {
             WebAppUrl            = "http://sharepoint.contoso.com"

@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Required | String | Present ensures Incoming Email is enabled. Absent disables incoming email | Present, Absent |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Required | String | Present ensures Incoming Email is enabled. Absent disables incoming email | `Present`, `Absent` |
 | **UseAutomaticSettings** | Write | Boolean | Automatic Settings enables a local SMTP service on the SharePoint server. Set to False to use an external drop folder | |
-| **UseDirectoryManagementService** | Write | String | Set to Yes, the service supports the creation and management of e-mail distribution groups from SharePoint Sites, and creates mail contacts mail enabled SharePoint lists. Set to Remote to use a remote SharePoint Directory Management Web Service | Yes, No, Remote |
+| **UseDirectoryManagementService** | Write | String | Set to Yes, the service supports the creation and management of e-mail distribution groups from SharePoint Sites, and creates mail contacts mail enabled SharePoint lists. Set to Remote to use a remote SharePoint Directory Management Web Service | `Yes`, `No`, `Remote` |
 | **RemoteDirectoryManagementURL** | Write | String | URL to the remote SharePoint Directory Management Web Service | |
 | **ServerAddress** | Write | String | SMTP Server Address when Directory Managment Service mode is used | |
 | **DLsRequireAuthenticatedSenders** | Write | Boolean | SharePoint Distribution lists accept from authenticated senders only | |
@@ -41,22 +41,25 @@ This example shows how to configure SharePoint Incoming Email in Automatic Mode
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPIncomingEmailSettings AutomaticEmail
         {
-            IsSingleInstance     = "Yes"
-            Ensure               = "Present"
-            UseAutomaticSettings = $true
+            IsSingleInstance              = "Yes"
+            Ensure                        = "Present"
+            UseAutomaticSettings          = $true
             UseDirectoryManagementService = "No"
-            ServerDisplayAddress = "contoso.com"
-            PsDscRunAsCredential = $SetupAccount
+            ServerDisplayAddress          = "contoso.com"
+            PsDscRunAsCredential          = $SetupAccount
         }
     }
 }
@@ -71,23 +74,26 @@ This example shows how to configure SharePoint Incoming Email in Advanced Mode
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPIncomingEmailSettings AutomaticEmail
         {
-            IsSingleInstance     = "Yes"
-            Ensure               = "Present"
-            UseAutomaticSettings = $false
+            IsSingleInstance              = "Yes"
+            Ensure                        = "Present"
+            UseAutomaticSettings          = $false
             UseDirectoryManagementService = "No"
-            ServerDisplayAddress = "contoso.com"
-            DropFolder           = "\\MailServer\Pickup"
-            PsDscRunAsCredential = $SetupAccount
+            ServerDisplayAddress          = "contoso.com"
+            DropFolder                    = "\\MailServer\Pickup"
+            PsDscRunAsCredential          = $SetupAccount
         }
     }
 }

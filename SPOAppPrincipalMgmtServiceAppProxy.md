@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the SPO application principal management service application proxy | |
-| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 | **OnlineTenantUri** | Required | String | URL to SharePoint Online Tenant | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -35,14 +35,17 @@ in the farm connecting to the contoso tenant.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPOAppPrincipalMgmtServiceAppProxy SPOAddInManagementProxy
         {
             Name                 = "SPO Add-in Management Proxy"

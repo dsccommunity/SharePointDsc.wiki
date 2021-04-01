@@ -7,7 +7,7 @@
 | **Url** | Key | String | The URL of the site collection | |
 | **Key** | Key | String | The key of the SPSite property | |
 | **Value** | Write | String | Value of the SPSite property | |
-| **Ensure** | Write | String | Set to present to ensure the SPSite property exists, or absent to ensure it is removed | Present, Absent |
+| **Ensure** | Write | String | Set to present to ensure the SPSite property exists, or absent to ensure it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description

@@ -8,7 +8,7 @@
 | **IconFile** | Write | String | Specifies the full path to the image file for the file type | |
 | **EditText** | Write | String | Specifies the edit text for the file type | |
 | **OpenControl** | Write | String | Specifies the Open Control command for the file type | |
-| **Ensure** | Write | String | Present to configure the file type. Absent is remove the file type | Present, Absent |
+| **Ensure** | Write | String | Present to configure the file type. Absent is remove the file type | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -39,14 +39,17 @@ additional properties.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPDocIcon ConfigurePDFIcon
         {
             FileType             = 'PDF'
@@ -70,14 +73,17 @@ additional properties.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPDocIcon RemovePDFIcon
         {
             FileType             = 'PDF'

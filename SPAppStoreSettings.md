@@ -28,14 +28,17 @@ This example shows how to configure the AppCatalog in the farm
 ```powershell
     Configuration Example
     {
-        param(
+        param
+        (
             [Parameter(Mandatory = $true)]
             [PSCredential]
             $SetupAccount
         )
+
         Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
+        node localhost
+        {
             SPAppStoreSettings EnableSharePointAppStore
             {
                 WebAppUrl            = "https://sharepoint.contoso.com"
@@ -53,25 +56,28 @@ This example shows how to configure the AppCatalog in the farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAppStoreSettings EnableAppStores
-            {
-                WebAppUrl            = "https://sharepoint.contoso.com"
-                AllowAppPurchases    = $true
-                AllowAppsForOffice   = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAppStoreSettings EnableAppStores
+        {
+            WebAppUrl            = "https://sharepoint.contoso.com"
+            AllowAppPurchases    = $true
+            AllowAppsForOffice   = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -81,24 +87,27 @@ This example shows how to configure the AppCatalog in the farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAppStoreSettings DisableAppStores
-            {
-                WebAppUrl            = "https://sharepoint.contoso.com"
-                AllowAppPurchases    = $false
-                AllowAppsForOffice   = $false
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAppStoreSettings DisableAppStores
+        {
+            WebAppUrl            = "https://sharepoint.contoso.com"
+            AllowAppPurchases    = $false
+            AllowAppsForOffice   = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

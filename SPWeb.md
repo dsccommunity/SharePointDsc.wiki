@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The URL of the web | |
-| **Ensure** | Write | String | Present if the web should exist or Absent if it should be removed | Present, Absent |
+| **Ensure** | Write | String | Present if the web should exist or Absent if it should be removed | `Present`, `Absent` |
 | **Description** | Write | String | The description to apply to the web | |
 | **Name** | Write | String | The Name of the web | |
 | **Language** | Write | UInt32 | The Lanhuage (LCID) of the web | |
@@ -42,29 +42,32 @@ This example deploys a subsite in a specific location
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWeb TeamSite
-            {
-                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
-                Name                     = "Team Sites"
-                Ensure                   = "Present"
-                Description              = "A place to share documents with your team."
-                Template                 = "STS#0"
-                Language                 = 1033
-                AddToTopNav              = $true
-                PsDscRunAsCredential     = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWeb TeamSite
+        {
+            Url                  = "http://sharepoint.contoso.com/sites/site/subweb"
+            Name                 = "Team Sites"
+            Ensure               = "Present"
+            Description          = "A place to share documents with your team."
+            Template             = "STS#0"
+            Language             = 1033
+            AddToTopNav          = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -75,31 +78,34 @@ access requests for this web
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWeb TeamSite
-            {
-                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
-                Name                     = "Team Sites"
-                Ensure                   = "Present"
-                Description              = "A place to share documents with your team."
-                Template                 = "STS#0"
-                Language                 = 1033
-                AddToTopNav              = $true
-                UniquePermissions        = $true
-                RequestAccessEmail       = "sample@contoso.com"
-                PsDscRunAsCredential     = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWeb TeamSite
+        {
+            Url                  = "http://sharepoint.contoso.com/sites/site/subweb"
+            Name                 = "Team Sites"
+            Ensure               = "Present"
+            Description          = "A place to share documents with your team."
+            Template             = "STS#0"
+            Language             = 1033
+            AddToTopNav          = $true
+            UniquePermissions    = $true
+            RequestAccessEmail   = "sample@contoso.com"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -110,29 +116,32 @@ access requests for this web
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWeb TeamSite
-            {
-                Url                      = "http://sharepoint.contoso.com/sites/site/subweb"
-                Name                     = "Team Sites"
-                Ensure                   = "Present"
-                Description              = "A place to share documents with your team."
-                Template                 = "STS#0"
-                Language                 = 1033
-                AddToTopNav              = $true
-                RequestAccessEmail       = ""
-                PsDscRunAsCredential     = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWeb TeamSite
+        {
+            Url                  = "http://sharepoint.contoso.com/sites/site/subweb"
+            Name                 = "Team Sites"
+            Ensure               = "Present"
+            Description          = "A place to share documents with your team."
+            Template             = "STS#0"
+            Language             = 1033
+            AddToTopNav          = $true
+            RequestAccessEmail   = ""
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

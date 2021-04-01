@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **LogPath** | Required | String | The physical path on each server to store ULS logs | |
 | **LogSpaceInGB** | Required | UInt32 | The space in GB that should be used to store ULS logs | |
 | **AppAnalyticsAutomaticUploadEnabled** | Write | Boolean | Should app analytics automatically be uploaded | |
@@ -46,40 +46,43 @@ whatever value has been manually configured outside of DSC.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDiagnosticLoggingSettings ApplyDiagnosticLogSettings
-            {
-                IsSingleInstance                            = "Yes"
-                LogPath                                     = "L:\ULSLogs"
-                LogSpaceInGB                                = 10
-                AppAnalyticsAutomaticUploadEnabled          = $false
-                CustomerExperienceImprovementProgramEnabled = $true
-                DaysToKeepLogs                              = 7
-                DownloadErrorReportingUpdatesEnabled        = $false
-                ErrorReportingAutomaticUploadEnabled        = $false
-                ErrorReportingEnabled                       = $false
-                EventLogFloodProtectionEnabled              = $true
-                EventLogFloodProtectionNotifyInterval       = 5
-                EventLogFloodProtectionQuietPeriod          = 2
-                EventLogFloodProtectionThreshold            = 5
-                EventLogFloodProtectionTriggerPeriod        = 2
-                LogCutInterval                              = 15
-                LogMaxDiskSpaceUsageEnabled                 = $true
-                ScriptErrorReportingDelay                   = 30
-                ScriptErrorReportingEnabled                 = $true
-                ScriptErrorReportingRequireAuth             = $true
-                PsDscRunAsCredential                        = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDiagnosticLoggingSettings ApplyDiagnosticLogSettings
+        {
+            IsSingleInstance                            = "Yes"
+            LogPath                                     = "L:\ULSLogs"
+            LogSpaceInGB                                = 10
+            AppAnalyticsAutomaticUploadEnabled          = $false
+            CustomerExperienceImprovementProgramEnabled = $true
+            DaysToKeepLogs                              = 7
+            DownloadErrorReportingUpdatesEnabled        = $false
+            ErrorReportingAutomaticUploadEnabled        = $false
+            ErrorReportingEnabled                       = $false
+            EventLogFloodProtectionEnabled              = $true
+            EventLogFloodProtectionNotifyInterval       = 5
+            EventLogFloodProtectionQuietPeriod          = 2
+            EventLogFloodProtectionThreshold            = 5
+            EventLogFloodProtectionTriggerPeriod        = 2
+            LogCutInterval                              = 15
+            LogMaxDiskSpaceUsageEnabled                 = $true
+            ScriptErrorReportingDelay                   = 30
+            ScriptErrorReportingEnabled                 = $true
+            ScriptErrorReportingRequireAuth             = $true
+            PsDscRunAsCredential                        = $SetupAccount
         }
     }
+}
 ```
 

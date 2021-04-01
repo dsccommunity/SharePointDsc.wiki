@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application or site collection to configure | |
-| **SettingsScope** | Required | String | Define the scope of the configuration - either WebApplication or SiteCollection | WebApplication, SiteCollection |
+| **SettingsScope** | Required | String | Define the scope of the configuration - either WebApplication or SiteCollection | `WebApplication`, `SiteCollection` |
 | **AllowSharePointDesigner** | Write | Boolean | Allow the use of SharePoint Designer | |
 | **AllowDetachPagesFromDefinition** | Write | Boolean | Allow pages to be un-ghosted by SharePoint Designer | |
 | **AllowCustomiseMasterPage** | Write | Boolean | Allow masterpages to be changed by SharePoint Designer | |
@@ -47,30 +47,33 @@ specified web application.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDesignerSettings MainWebAppSPDSettings
-            {
-                WebAppUrl                               = "https://intranet.sharepoint.contoso.com"
-                SettingsScope                           = "WebApplication"
-                AllowSharePointDesigner                 = $false
-                AllowDetachPagesFromDefinition          = $false
-                AllowCustomiseMasterPage                = $false
-                AllowManageSiteURLStructure             = $false
-                AllowCreateDeclarativeWorkflow          = $false
-                AllowSavePublishDeclarativeWorkflow     = $false
-                AllowSaveDeclarativeWorkflowAsTemplate  = $false
-                PsDscRunAsCredential                    = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDesignerSettings MainWebAppSPDSettings
+        {
+            WebAppUrl                              = "https://intranet.sharepoint.contoso.com"
+            SettingsScope                          = "WebApplication"
+            AllowSharePointDesigner                = $false
+            AllowDetachPagesFromDefinition         = $false
+            AllowCustomiseMasterPage               = $false
+            AllowManageSiteURLStructure            = $false
+            AllowCreateDeclarativeWorkflow         = $false
+            AllowSavePublishDeclarativeWorkflow    = $false
+            AllowSaveDeclarativeWorkflowAsTemplate = $false
+            PsDscRunAsCredential                   = $SetupAccount
         }
     }
+}
 ```
 

@@ -30,24 +30,27 @@ This example shows how to apply workflow settings to the specific web applicatio
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppWorkflowSettings PrimaryWebAppWorkflowSettings
-            {
-                WebAppUrl                                     = "Shttp://example.contoso.local"
-                ExternalWorkflowParticipantsEnabled           = $false
-                EmailToNoPermissionWorkflowParticipantsEnable = $false
-                PsDscRunAsCredential                          = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppWorkflowSettings PrimaryWebAppWorkflowSettings
+        {
+            WebAppUrl                                     = "Shttp://example.contoso.local"
+            ExternalWorkflowParticipantsEnabled           = $false
+            EmailToNoPermissionWorkflowParticipantsEnable = $false
+            PsDscRunAsCredential                          = $SetupAccount
         }
     }
+}
 ```
 

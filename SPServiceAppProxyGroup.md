@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the Proxy Group to create | |
-| **Ensure** | Write | String | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists | Present, Absent |
+| **Ensure** | Write | String | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists | `Present`, `Absent` |
 | **ServiceAppProxies** | Write | StringArray[] | List of service application proxies that belong in this proxy group, all others will be removed | |
 | **ServiceAppProxiesToInclude** | Write | StringArray[] | List of service application proxies to add to this proxy group, existing proxies will remain | |
 | **ServiceAppProxiesToExclude** | Write | StringArray[] | List of service application proxies to remove from this proxy grop, all others will remain | |
@@ -46,30 +46,33 @@ assigned to web apps in the farm
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+        SPServiceAppProxyGroup ProxyGroup1
+        {
+            Name              = "Proxy Group 1"
+            Ensure            = "Present"
+            ServiceAppProxies = "Web 1 User Profile Service Application", "Web 1 MMS Service Application", "State Service Application"
+        }
 
-        node localhost {
-            SPServiceAppProxyGroup ProxyGroup1
-            {
-                Name                = "Proxy Group 1"
-                Ensure              = "Present"
-                ServiceAppProxies   = "Web 1 User Profile Service Application","Web 1 MMS Service Application","State Service Application"
-            }
-
-            SPServiceAppProxyGroup ProxyGroup2
-            {
-                Name                = "Proxy Group 2"
-                Ensure              = "Present"
-                ServiceAppProxiesToInclude = "Web 2 User Profile Service Application"
-            }
+        SPServiceAppProxyGroup ProxyGroup2
+        {
+            Name                       = "Proxy Group 2"
+            Ensure                     = "Present"
+            ServiceAppProxiesToInclude = "Web 2 User Profile Service Application"
         }
     }
+}
 ```
 

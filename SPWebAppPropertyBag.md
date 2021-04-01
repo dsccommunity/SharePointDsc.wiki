@@ -7,7 +7,7 @@
 | **WebAppUrl** | Key | String | The URL of the web application | |
 | **Key** | Key | String | The key of the SPWebApplication property | |
 | **Value** | Write | String | Value of the SPWebApplication property | |
-| **Ensure** | Write | String | Set to present to ensure the SPWebApplication property exists, or absent to ensure it is removed | Present, Absent |
+| **Ensure** | Write | String | Set to present to ensure the SPWebApplication property exists, or absent to ensure it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description

@@ -10,7 +10,7 @@
 | **Enabled** | Write | Boolean | Should the database be enabled | |
 | **WarningSiteCount** | Write | UInt16 | Specify the site collection warning limit for the content database | |
 | **MaximumSiteCount** | Write | UInt16 | Specify the site collection maximum limit for the content database | |
-| **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | Present, Absent |
+| **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -41,28 +41,31 @@ This example creates a new content database for the specified web application.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPContentDatabase ContentDB
-            {
-                Name                 = "SharePoint_Content_01"
-                DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
-                WebAppUrl            = "http://sharepoint.contoso.com"
-                Enabled              = $true
-                WarningSiteCount     = 2000
-                MaximumSiteCount     = 5000
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPContentDatabase ContentDB
+        {
+            Name                 = "SharePoint_Content_01"
+            DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
+            WebAppUrl            = "http://sharepoint.contoso.com"
+            Enabled              = $true
+            WarningSiteCount     = 2000
+            MaximumSiteCount     = 5000
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -74,25 +77,28 @@ web applications configuration.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPContentDatabase ContentDB
-            {
-                Name                 = "SharePoint_Content_01"
-                DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
-                WebAppUrl            = "http://sharepoint.contoso.com"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPContentDatabase ContentDB
+        {
+            Name                 = "SharePoint_Content_01"
+            DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
+            WebAppUrl            = "http://sharepoint.contoso.com"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

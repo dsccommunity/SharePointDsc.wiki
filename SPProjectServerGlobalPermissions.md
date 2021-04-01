@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to manage the group at | |
 | **EntityName** | Key | String | The name of the user or group | |
-| **EntityType** | Key | String | What type of entity are you setting permissions for? | User, Group |
+| **EntityType** | Key | String | What type of entity are you setting permissions for? | `User`, `Group` |
 | **AllowPermissions** | Write | StringArray[] | What permissions should be allowed for this entity? | |
 | **DenyPermissions** | Write | StringArray[] | What permissions should be denied for this entity? | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
@@ -30,21 +30,23 @@ This example shows how to set permissions for a specific resource in a PWA site
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
     node localhost
     {
         SPProjectServerGlobalPermissions Permissions
         {
-            Url = "http://projects.contoso.com"
-            EntityName = "Domain\user"
-            EntityType = "User"
-            AllowPermissions = @(
+            Url                  = "http://projects.contoso.com"
+            EntityName           = "Domain\user"
+            EntityType           = "User"
+            AllowPermissions     = @(
                 "LogOn",
                 "NewTaskAssignment",
                 "AccessProjectDataService",
@@ -75,7 +77,7 @@ Configuration Example
                 "ManageSiteWideExchangeSync",
                 "ManageListsInProjectWebAccess"
             )
-            DenyPermissions = @(
+            DenyPermissions      = @(
                 "NewProject"
             )
             PSDscRunAsCredential = $SetupAccount
@@ -93,21 +95,23 @@ This example shows how to set permissions for a specific group that exists in a 
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
     node localhost
     {
         SPProjectServerGlobalPermissions Permissions
         {
-            Url = "http://projects.contoso.com"
-            EntityName = "Group Name"
-            EntityType = "Group"
-            AllowPermissions = @(
+            Url                  = "http://projects.contoso.com"
+            EntityName           = "Group Name"
+            EntityType           = "Group"
+            AllowPermissions     = @(
                 "LogOn",
                 "NewTaskAssignment",
                 "AccessProjectDataService",
@@ -138,7 +142,7 @@ Configuration Example
                 "ManageSiteWideExchangeSync",
                 "ManageListsInProjectWebAccess"
             )
-            DenyPermissions = @(
+            DenyPermissions      = @(
                 "NewProject"
             )
             PSDscRunAsCredential = $SetupAccount

@@ -9,7 +9,7 @@
 | **StorageWarningInMB** | Write | UInt32 | The amount of storage for sites of this template that triggers a warning | |
 | **MaximumUsagePointsSolutions** | Write | UInt32 | The maximum number of performance points for sandbox solutions for this template | |
 | **WarningUsagePointsSolutions** | Write | UInt32 | The warning number of performance points for sandbox solutions for this template | |
-| **Ensure** | Write | String | Present to create this template, absent to ensure it does not exist | Present, Absent |
+| **Ensure** | Write | String | Present to create this template, absent to ensure it does not exist | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -33,26 +33,29 @@ This example creates a specific quota template in the local farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPQuotaTemplate TeamsiteTemplate
-            {
-                Name = "Teamsite"
-                StorageMaxInMB = 1024
-                StorageWarningInMB = 512
-                MaximumUsagePointsSolutions = 1000
-                WarningUsagePointsSolutions = 800
-                Ensure = "Present"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPQuotaTemplate TeamsiteTemplate
+        {
+            Name                        = "Teamsite"
+            StorageMaxInMB              = 1024
+            StorageWarningInMB          = 512
+            MaximumUsagePointsSolutions = 1000
+            WarningUsagePointsSolutions = 800
+            Ensure                      = "Present"
         }
     }
+}
 ```
 

@@ -7,7 +7,7 @@
 | **Name** | Key | String | The name of the service application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
 | **ProxyName** | Write | String | The name of the Project Server Service Application Proxy | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -50,24 +50,27 @@ in the local farm
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPProjectServerServiceApp ProjectServiceApp
-            {
-                Name                 = "Project Server Service Application"
-                ApplicationPool      = "SharePoint Web Services"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPProjectServerServiceApp ProjectServiceApp
+        {
+            Name                 = "Project Server Service Application"
+            ApplicationPool      = "SharePoint Web Services"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -79,24 +82,27 @@ the value used here doesn't matter.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPProjectServerServiceApp ProjectServiceApp
-            {
-                Name                 = "Project Server Service Application"
-                ApplicationPool      = "n/a"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPProjectServerServiceApp ProjectServiceApp
+        {
+            Name                 = "Project Server Service Application"
+            ApplicationPool      = "n/a"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

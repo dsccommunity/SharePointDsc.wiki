@@ -9,7 +9,7 @@
 | **ApplicationPool** | Required | String | The app pool that should be used to run the service app | |
 | **DatabaseName** | Write | String | The name of the database for the service application | |
 | **DatabaseServer** | Write | String | The name of the server for the database | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -41,26 +41,29 @@ local SharePoint farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAppManagementServiceApp AppManagementServiceApp
-            {
-                Name                 = "App Management Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                DatabaseServer       = "SQL01.contoso.com"
-                DatabaseName         = "SP_AppManagement"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAppManagementServiceApp AppManagementServiceApp
+        {
+            Name                 = "App Management Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseServer       = "SQL01.contoso.com"
+            DatabaseName         = "SP_AppManagement"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -72,24 +75,27 @@ used so therefore the value is not important.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPAppManagementServiceApp AppManagementServiceApp
-            {
-                Name                 = "App Management Service Application"
-                ApplicationPool      = "n/a"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPAppManagementServiceApp AppManagementServiceApp
+        {
+            Name                 = "App Management Service Application"
+            ApplicationPool      = "n/a"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

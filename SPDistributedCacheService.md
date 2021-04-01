@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | A name to assign to this resource - not really used. For example - AppFabricCachingService | |
-| **Ensure** | Write | String | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | Present, Absent |
+| **Ensure** | Write | String | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | `Present`, `Absent` |
 | **CacheSizeInMB** | Required | UInt32 | How many MB should be used for the cache. The maximum supported is 16384 | |
 | **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint | |
 | **ServerProvisionOrder** | Write | StringArray[] | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time | |
@@ -53,26 +53,29 @@ other cache hosts.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDistributedCacheService EnableDistributedCache
-            {
-                Name                 = "AppFabricCachingService"
-                CacheSizeInMB        = 8192
-                ServiceAccount       = "DEMO\ServiceAccount"
-                PsDscRunAsCredential = $SetupAccount
-                CreateFirewallRules  = $true
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDistributedCacheService EnableDistributedCache
+        {
+            Name                 = "AppFabricCachingService"
+            CacheSizeInMB        = 8192
+            ServiceAccount       = "DEMO\ServiceAccount"
+            CreateFirewallRules  = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -85,26 +88,29 @@ firewall solution.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPDistributedCacheService EnableDistributedCache
-            {
-                Name                 = "AppFabricCachingService"
-                CacheSizeInMB        = 8192
-                ServiceAccount       = "DEMO\ServiceAccount"
-                PsDscRunAsCredential = $SetupAccount
-                CreateFirewallRules  = $false
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPDistributedCacheService EnableDistributedCache
+        {
+            Name                 = "AppFabricCachingService"
+            CacheSizeInMB        = 8192
+            ServiceAccount       = "DEMO\ServiceAccount"
+            CreateFirewallRules  = $false
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -121,71 +127,73 @@ Note: Do not allow plain text passwords in production environments.
 
 
 ```powershell
-    $ConfigurationData = @{
-        AllNodes = @(
-            @{
-                NodeName = 'Server1'
-                PSDscAllowPlainTextPassword = $true
-            },
-            @{
-                NodeName = 'Server2'
-                PSDscAllowPlainTextPassword = $true
-            },
-            @{
-                NodeName = 'Server3'
-                PSDscAllowPlainTextPassword = $true
-            }
-        )
-    }
+$ConfigurationData = @{
+    AllNodes = @(
+        @{
+            NodeName                    = 'Server1'
+            PSDscAllowPlainTextPassword = $true
+        },
+        @{
+            NodeName                    = 'Server2'
+            PSDscAllowPlainTextPassword = $true
+        },
+        @{
+            NodeName                    = 'Server3'
+            PSDscAllowPlainTextPassword = $true
+        }
+    )
+}
 
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node "Server1"
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node "Server1"
+        SPDistributedCacheService EnableDistributedCache
         {
-            SPDistributedCacheService EnableDistributedCache
-            {
-                Name                 = "AppFabricCachingService"
-                CacheSizeInMB        = 8192
-                ServiceAccount       = "DEMO\ServiceAccount"
-                ServerProvisionOrder = @("Server1","Server2")
-                CreateFirewallRules  = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
-        }
-
-        node "Server2"
-        {
-            SPDistributedCacheService EnableDistributedCache
-            {
-                Name                 = "AppFabricCachingService"
-                CacheSizeInMB        = 8192
-                ServiceAccount       = "DEMO\ServiceAccount"
-                ServerProvisionOrder = @("Server1","Server2")
-                CreateFirewallRules  = $true
-                PsDscRunAsCredential = $SetupAccount
-            }
-        }
-
-        node "Server3"
-        {
-            SPDistributedCacheService EnableDistributedCache
-            {
-                Name                 = "AppFabricCachingService"
-                CacheSizeInMB        = 8192
-                ServiceAccount       = "DEMO\ServiceAccount"
-                ServerProvisionOrder = @("Server1","Server2")
-                CreateFirewallRules  = $true
-                Ensure               = 'Absent'
-                PsDscRunAsCredential = $SetupAccount
-            }
+            Name                 = "AppFabricCachingService"
+            CacheSizeInMB        = 8192
+            ServiceAccount       = "DEMO\ServiceAccount"
+            ServerProvisionOrder = @("Server1", "Server2")
+            CreateFirewallRules  = $true
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+
+    node "Server2"
+    {
+        SPDistributedCacheService EnableDistributedCache
+        {
+            Name                 = "AppFabricCachingService"
+            CacheSizeInMB        = 8192
+            ServiceAccount       = "DEMO\ServiceAccount"
+            ServerProvisionOrder = @("Server1", "Server2")
+            CreateFirewallRules  = $true
+            PsDscRunAsCredential = $SetupAccount
+        }
+    }
+
+    node "Server3"
+    {
+        SPDistributedCacheService EnableDistributedCache
+        {
+            Name                 = "AppFabricCachingService"
+            CacheSizeInMB        = 8192
+            ServiceAccount       = "DEMO\ServiceAccount"
+            ServerProvisionOrder = @("Server1", "Server2")
+            CreateFirewallRules  = $true
+            Ensure               = 'Absent'
+            PsDscRunAsCredential = $SetupAccount
+        }
+    }
+}
 ```
 

@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The internal name of the user profile section | |
-| **Ensure** | Write | String | Present if the section should exist, absent if it should be removed | Present, Absent |
+| **Ensure** | Write | String | Present if the section should exist, absent if it should be removed | `Present`, `Absent` |
 | **UserProfileService** | Required | String | The name of the user profile service application this section exists in | |
 | **DisplayName** | Write | String | The display name of the section | |
 | **DisplayOrder** | Write | UInt32 | A number used to sort sections by | |
@@ -35,26 +35,29 @@ user profile service app
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUserProfileSection PersonalInformationSection
-            {
-                Name = "PersonalInformationSection"
-                UserProfileService = "User Profile Service Application"
-                DisplayName = "Personal Information"
-                DisplayOrder = 5000
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUserProfileSection PersonalInformationSection
+        {
+            Name                 = "PersonalInformationSection"
+            UserProfileService   = "User Profile Service Application"
+            DisplayName          = "Personal Information"
+            DisplayOrder         = 5000
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Should a Project Server license be enabled or disabled | Present, Absent |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Should a Project Server license be enabled or disabled | `Present`, `Absent` |
 | **ProductKey** | Write | String | What is the product key for Project Server | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -28,14 +28,17 @@ This example enables Project Server in the current environment
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPProjectServerLicense ProjectLicense
         {
             IsSingleInstance     = "Yes"
@@ -55,14 +58,17 @@ This example disables Project Server in the current environment
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPProjectServerLicense ProjectLicense
         {
             IsSingleInstance     = "Yes"

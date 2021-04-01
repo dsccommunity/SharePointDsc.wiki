@@ -12,7 +12,7 @@
 | **WorkerKeepAliveTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process can be unresponsive before being terminated. The default value is 120 seconds. | |
 | **WorkerProcessCount** | Write | UInt32 | Specifies the number of active instances of the conversion worker process on each back-end. This value must be less than the Windows Communication Foundation (WCF) connection limit for this computer. The default value is 3. | |
 | **WorkerTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process is given for any single conversion. The default is 300 seconds (5 minutes). | |
-| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | Present, Absent |
+| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -36,31 +36,34 @@ This example makes sure the service application exists and has a specific config
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPPowerPointAutomationServiceApp PowerPointAutomation
-            {
-                Name = "PowerPoint Automation Service Application"
-                ProxyName = "PowerPoint Automation Service Application Proxy"
-                CacheExpirationPeriodInSeconds = 600
-                MaximumConversionsPerWorker = 5
-                WorkerKeepAliveTimeoutInSeconds = 120
-                WorkerProcessCount = 3
-                WorkerTimeoutInSeconds = 300
-                ApplicationPool = "SharePoint Web Services"
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPPowerPointAutomationServiceApp PowerPointAutomation
+        {
+            Name                            = "PowerPoint Automation Service Application"
+            ProxyName                       = "PowerPoint Automation Service Application Proxy"
+            CacheExpirationPeriodInSeconds  = 600
+            MaximumConversionsPerWorker     = 5
+            WorkerKeepAliveTimeoutInSeconds = 120
+            WorkerProcessCount              = 3
+            WorkerTimeoutInSeconds          = 300
+            ApplicationPool                 = "SharePoint Web Services"
+            Ensure                          = "Present"
+            PsDscRunAsCredential            = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -70,23 +73,26 @@ This example removes a word automation service app
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPPowerPointAutomationServiceApp WordAutomation
-            {
-                Name = "PowerPoint Automation Service Application"
-                Ensure = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPPowerPointAutomationServiceApp WordAutomation
+        {
+            Name                 = "PowerPoint Automation Service Application"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

@@ -7,8 +7,8 @@
 | **ServiceAppName** | Key | String | Search Service Application Name | |
 | **Path** | Key | String | Source URI for the authoritative page | |
 | **Level** | Write | Real32 | Level of Authoratitive Page, values between 0.0 and 2.0 | |
-| **Action** | Write | String | The resource will either make the page authoritative or demoted based on this value | Authoratative, Demoted |
-| **Ensure** | Write | String | Ensure the Authoritative is Present or Absent | Present, Absent |
+| **Action** | Write | String | The resource will either make the page authoritative or demoted based on this value | `Authoratative`, `Demoted` |
+| **Ensure** | Write | String | Ensure the Authoritative is Present or Absent | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -32,27 +32,30 @@ This example shows how to create a Search Authoritative Page
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchAuthoritativePage AuthoratativePage
-            {
-                ServiceAppName       = "Search Service Application"
-                Path                 = "http://site.sharepoint.com/Pages/authoritative.aspx"
-                Action               = "Authoratative"
-                Level                = 0.0
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchAuthoritativePage AuthoratativePage
+        {
+            ServiceAppName       = "Search Service Application"
+            Path                 = "http://site.sharepoint.com/Pages/authoritative.aspx"
+            Action               = "Authoratative"
+            Level                = 0.0
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -62,25 +65,28 @@ This example shows how to create a Search Demoted Page
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchAuthoritativePage AuthoratativePage
-            {
-                ServiceAppName       = "Search Service Application"
-                Path                 = "http://site.sharepoint.com/Pages/demoted.aspx"
-                Action               = "Demoted"
-                Ensure               = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchAuthoritativePage AuthoratativePage
+        {
+            ServiceAppName       = "Search Service Application"
+            Path                 = "http://site.sharepoint.com/Pages/demoted.aspx"
+            Action               = "Demoted"
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

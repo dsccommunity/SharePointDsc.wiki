@@ -15,7 +15,7 @@
 | **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer | |
 | **ProviderSignOutUri** | Write | String | Sign-out URL | |
 | **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
-| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | Present, Absent |
+| **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPClaimTypeMapping
@@ -75,42 +75,45 @@ a certificate in the local certificate store.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPTrustedIdentityTokenIssuer SampleSPTrust
-            {
-                Name                         = "Contoso"
-                Description                  = "Contoso"
-                Realm                        = "https://sharepoint.contoso.com"
-                SignInUrl                    = "https://adfs.contoso.com/adfs/ls/"
-                IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-                ClaimsMappings               =  @(
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Email"
-                        IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-                    }
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Role"
-                        IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
-                        LocalClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
-                    }
-                )
-                SigningCertificateThumbPrint = "F0D3D9D8E38C1D55A3CEF3AAD1C18AD6A90D5628"
-                ClaimProviderName            = "LDAPCP"
-                ProviderSignOutUri           = "https://adfs.contoso.com/adfs/ls/"
-                Ensure                       = "Present"
-                PsDscRunAsCredential         = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPTrustedIdentityTokenIssuer SampleSPTrust
+        {
+            Name                         = "Contoso"
+            Description                  = "Contoso"
+            Realm                        = "https://sharepoint.contoso.com"
+            SignInUrl                    = "https://adfs.contoso.com/adfs/ls/"
+            IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+            ClaimsMappings               =  @(
+                MSFT_SPClaimTypeMapping {
+                    Name              = "Email"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+                }
+                MSFT_SPClaimTypeMapping {
+                    Name              = "Role"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
+                    LocalClaimType    = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                }
+            )
+            SigningCertificateThumbPrint = "F0D3D9D8E38C1D55A3CEF3AAD1C18AD6A90D5628"
+            ClaimProviderName            = "LDAPCP"
+            ProviderSignOutUri           = "https://adfs.contoso.com/adfs/ls/"
+            Ensure                       = "Present"
+            PsDscRunAsCredential         = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -121,41 +124,44 @@ a certificate in a file path.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPTrustedIdentityTokenIssuer SampleSPTrust
-            {
-                Name                         = "Contoso"
-                Description                  = "Contoso"
-                Realm                        = "https://sharepoint.contoso.com"
-                SignInUrl                    = "https://adfs.contoso.com/adfs/ls/"
-                IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-                ClaimsMappings               =  @(
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Email"
-                        IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-                    }
-                    MSFT_SPClaimTypeMapping{
-                        Name = "Role"
-                        IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
-                        LocalClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
-                    }
-                )
-                SigningCertificateFilePath   = "F:\Data\DSC\FakeSigning.cer"
-                ClaimProviderName            = "LDAPCP"
-                ProviderSignOutUri           = "https://adfs.contoso.com/adfs/ls/"
-                Ensure                       = "Present"
-                PsDscRunAsCredential         = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPTrustedIdentityTokenIssuer SampleSPTrust
+        {
+            Name                       = "Contoso"
+            Description                = "Contoso"
+            Realm                      = "https://sharepoint.contoso.com"
+            SignInUrl                  = "https://adfs.contoso.com/adfs/ls/"
+            IdentifierClaim            = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+            ClaimsMappings             =  @(
+                MSFT_SPClaimTypeMapping {
+                    Name              = "Email"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+                }
+                MSFT_SPClaimTypeMapping {
+                    Name              = "Role"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
+                    LocalClaimType    = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                }
+            )
+            SigningCertificateFilePath = "F:\Data\DSC\FakeSigning.cer"
+            ClaimProviderName          = "LDAPCP"
+            ProviderSignOutUri         = "https://adfs.contoso.com/adfs/ls/"
+            Ensure                     = "Present"
+            PsDscRunAsCredential       = $SetupAccount
         }
     }
+}
 ```
 

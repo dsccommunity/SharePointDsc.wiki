@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Enable or Disable IRM on this farm | Present, Absent |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Enable or Disable IRM on this farm | `Present`, `Absent` |
 | **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
 | **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
@@ -31,23 +31,26 @@ a specific RMS server
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPIrmSettings RMSSettings
-            {
-                IsSingleInstance     = "Yes"
-                RMSserver            = "https://rms.contoso.com"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPIrmSettings RMSSettings
+        {
+            IsSingleInstance     = "Yes"
+            RMSserver            = "https://rms.contoso.com"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

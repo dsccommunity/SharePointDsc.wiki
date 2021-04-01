@@ -9,7 +9,7 @@
 | **ApplicationPool** | Required | String | The application pool it should run in | |
 | **DatabaseName** | Write | String | Name of the database to create for the service app | |
 | **DatabaseServer** | Write | String | Name of the database server to host the database on | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | Present, Absent |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
@@ -41,26 +41,29 @@ local SharePoint farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPBCSServiceApp BCSServiceApp
-            {
-                Name                 = "BCS Service Application"
-                ApplicationPool      = "SharePoint Service Applications"
-                DatabaseName         = "SP_BCS"
-                DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPBCSServiceApp BCSServiceApp
+        {
+            Name                 = "BCS Service Application"
+            ApplicationPool      = "SharePoint Service Applications"
+            DatabaseName         = "SP_BCS"
+            DatabaseServer       = "SQL.contoso.local\SQLINSTANCE"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -72,24 +75,27 @@ ignored when removing a service app, so the value entered here does not matter.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPBCSServiceApp BCSServiceApp
-            {
-                Name                 = "BCS Service Application"
-                ApplicationPool      = "n/a"
-                Ensure               = "Absent"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPBCSServiceApp BCSServiceApp
+        {
+            Name                 = "BCS Service Application"
+            ApplicationPool      = "n/a"
+            Ensure               = "Absent"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

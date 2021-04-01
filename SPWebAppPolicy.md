@@ -18,8 +18,8 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Username** | Required | String | Name of the account | |
-| **PermissionLevel** | Write | StringArray[] | Permission level of the account | Deny All, Deny Write, Full Read, Full Control |
-| **IdentityType** | Write | String | Identity type for this entry, either claims or native. If not specified it will default to whatever mode the web application is in. | Claims, Native |
+| **PermissionLevel** | Write | StringArray[] | Permission level of the account | `Deny All`, `Deny Write`, `Full Read`, `Full Control` |
+| **IdentityType** | Write | String | Identity type for this entry, either claims or native. If not specified it will default to whatever mode the web application is in. | `Claims`, `Native` |
 | **ActAsSystemAccount** | Write | Boolean | Specifies if the account is allowed to act as a system account | |
 
 ## Description
@@ -54,35 +54,38 @@ match the provided list below.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppPolicy WebAppPolicy
-            {
-                WebAppUrl = "http://sharepoint.contoso.com"
-                Members = @(
-                    MSFT_SPWebPolicyPermissions {
-                        Username           = "contoso\user1"
-                        PermissionLevel    = "Full Control"
-                        ActAsSystemAccount = $true
-                    }
-                    MSFT_SPWebPolicyPermissions {
-                        Username        = "contoso\Group 1"
-                        PermissionLevel = "Full Read"
-                        IdentityType    = "Claims"
-                    }
-                )
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppPolicy WebAppPolicy
+        {
+            WebAppUrl            = "http://sharepoint.contoso.com"
+            Members              = @(
+                MSFT_SPWebPolicyPermissions {
+                    Username           = "contoso\user1"
+                    PermissionLevel    = "Full Control"
+                    ActAsSystemAccount = $true
+                }
+                MSFT_SPWebPolicyPermissions {
+                    Username        = "contoso\Group 1"
+                    PermissionLevel = "Full Read"
+                    IdentityType    = "Claims"
+                }
+            )
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -93,38 +96,41 @@ from the policy of the web app.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPWebAppPolicy WebAppPolicy
-            {
-                WebAppUrl            = "http://sharepoint.contoso.com"
-                MembersToInclude = @(
-                    @(MSFT_SPWebPolicyPermissions {
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppPolicy WebAppPolicy
+        {
+            WebAppUrl              = "http://sharepoint.contoso.com"
+            MembersToInclude       = @(
+                @(MSFT_SPWebPolicyPermissions {
                         Username        = "contoso\user1"
                         PermissionLevel = "Full Control"
                     })
-                    @(MSFT_SPWebPolicyPermissions {
+                @(MSFT_SPWebPolicyPermissions {
                         Username        = "contoso\user2"
                         PermissionLevel = "Full Read"
                     })
-                )
-                MembersToExclude = @(
-                    @(MSFT_SPWebPolicyPermissions {
+            )
+            MembersToExclude       = @(
+                @(MSFT_SPWebPolicyPermissions {
                         Username = "contoso\user3"
                     })
-                )
-                SetCacheAccountsPolicy = $true
-                PsDscRunAsCredential   = $SetupAccount
-            }
+            )
+            SetCacheAccountsPolicy = $true
+            PsDscRunAsCredential   = $SetupAccount
         }
     }
+}
 ```
 

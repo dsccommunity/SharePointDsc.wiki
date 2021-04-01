@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Present ensures the settings are applied | Present, Absent |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Present ensures the settings are applied | `Present`, `Absent` |
 | **AllowUserFormBrowserEnabling** | Write | Boolean | True sets the InfoPath Forms Service to allow users to browse forms | |
 | **AllowUserFormBrowserRendering** | Write | Boolean | True sets the InfoPath Forms Service to render forms in the browser | |
 | **MaxDataConnectionTimeout** | Write | UInt32 | Sets the maximum connection timeout in milliseconds | |
@@ -41,34 +41,37 @@ in the local SharePoint farm.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInfoPathFormsServiceConfig InfoPathFormsServiceConfig
-            {
-                IsSingleInstance                         = "Yes"
-                AllowUserFormBrowserEnabling             = $true
-                AllowUserFormBrowserRendering            = $true
-                MaxDataConnectionTimeout                 = 20000
-                DefaultDataConnectionTimeout             = 10000
-                MaxDataConnectionResponseSize            = 1500
-                RequireSslForDataConnections             = $true
-                AllowEmbeddedSqlForDataConnections       = $false
-                AllowUdcAuthenticationForDataConnections = $false
-                AllowUserFormCrossDomainDataConnections  = $false
-                MaxPostbacksPerSession                   = 75
-                MaxUserActionsPerPostback                = 200
-                ActiveSessionsTimeout                    = 1440
-                MaxSizeOfUserFormState                   = 4096
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInfoPathFormsServiceConfig InfoPathFormsServiceConfig
+        {
+            IsSingleInstance                         = "Yes"
+            AllowUserFormBrowserEnabling             = $true
+            AllowUserFormBrowserRendering            = $true
+            MaxDataConnectionTimeout                 = 20000
+            DefaultDataConnectionTimeout             = 10000
+            MaxDataConnectionResponseSize            = 1500
+            RequireSslForDataConnections             = $true
+            AllowEmbeddedSqlForDataConnections       = $false
+            AllowUdcAuthenticationForDataConnections = $false
+            AllowUserFormCrossDomainDataConnections  = $false
+            MaxPostbacksPerSession                   = 75
+            MaxUserActionsPerPostback                = 200
+            ActiveSessionsTimeout                    = 1440
+            MaxSizeOfUserFormState                   = 4096
         }
     }
+}
 ```
 

@@ -4,12 +4,12 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **BinaryDir** | Required | String | The directory that contains all of the SharePoint binaries | |
 | **ProductKey** | Required | String | The product key to use during the installation | |
 | **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
 | **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults | |
-| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | Present, Absent |
+| **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | `Present`, `Absent` |
 
 ## Description
 
@@ -73,24 +73,27 @@ C:\SPInstall\Setup.exe)
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstall InstallBinaries
-            {
-                IsSingleInstance = "Yes"
-                BinaryDir        = "C:\SPInstall"
-                ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstall InstallBinaries
+        {
+            IsSingleInstance = "Yes"
+            BinaryDir        = "C:\SPInstall"
+            ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
         }
     }
+}
 ```
 
 ### Example 2
@@ -101,26 +104,29 @@ InstallPath and DataPath directories.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPInstall InstallBinaries
-            {
-                IsSingleInstance = "Yes"
-                BinaryDir        = "D:\SharePoint\Binaries"
-                InstallPath      = "D:\SharePoint\Install"
-                DataPath         = "D:\SharePoint\Data"
-                ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstall InstallBinaries
+        {
+            IsSingleInstance = "Yes"
+            BinaryDir        = "D:\SharePoint\Binaries"
+            InstallPath      = "D:\SharePoint\Install"
+            DataPath         = "D:\SharePoint\Data"
+            ProductKey       = "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
         }
     }
+}
 ```
 
 ### Example 3
@@ -130,26 +136,29 @@ This module will install SharePoint Foundation 2013 to the local server
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName PSDesiredStateConfiguration
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            Package InstallSharePointFoundation
-            {
-                Ensure             = "Present"
-                Name               = "Microsoft SharePoint Foundation 2013 Core"
-                Path               = "E:\SharePoint2013\Setup.exe"
-                Arguments          = "/config E:\SharePoint2013\files\setupfarmsilent\config.xml"
-                ProductID          = "90150000-1014-0000-1000-0000000FF1CE"
-                ReturnCode         = 0
-            }
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+
+    node localhost
+    {
+        Package InstallSharePointFoundation
+        {
+            Ensure     = "Present"
+            Name       = "Microsoft SharePoint Foundation 2013 Core"
+            Path       = "E:\SharePoint2013\Setup.exe"
+            Arguments  = "/config E:\SharePoint2013\files\setupfarmsilent\config.xml"
+            ProductID  = "90150000-1014-0000-1000-0000000FF1CE"
+            ReturnCode = 0
         }
     }
+}
 ```
 

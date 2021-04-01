@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Members** | Write | StringArray[] | A list of members to set the group to. Those not in this list will be removed | |
 | **MembersToInclude** | Write | StringArray[] | A list of members to add. Members not in this list will be left in the group | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
@@ -35,24 +35,27 @@ Any members not in this list will be removed.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPFarmAdministrators LocalFarmAdmins
-            {
-                IsSingleInstance     = "Yes"
-                Members              = @("CONTOSO\user1", "CONTOSO\user2")
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPFarmAdministrators LocalFarmAdmins
+        {
+            IsSingleInstance     = "Yes"
+            Members              = @("CONTOSO\user1", "CONTOSO\user2")
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -65,24 +68,27 @@ in either of these properties are left alone.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPFarmAdministrators LocalFarmAdmins
-            {
-                IsSingleInstance     = "Yes"
-                MembersToInclude     = @("CONTOSO\user1")
-                MembersToExclude     = @("CONTOSO\user2")
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPFarmAdministrators LocalFarmAdmins
+        {
+            IsSingleInstance     = "Yes"
+            MembersToInclude     = @("CONTOSO\user1")
+            MembersToExclude     = @("CONTOSO\user2")
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

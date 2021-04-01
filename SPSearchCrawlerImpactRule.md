@@ -9,7 +9,7 @@
 | **Behavior** | Read | String | The Behavior (RequestLimit or WaitTime) for this crawl impact rule | |
 | **RequestLimit** | Write | UInt32 | The RequestLimit setting for the crawl impact rule | |
 | **WaitTime** | Write | UInt32 | The WaitTime setting for the crawl impact rule | |
-| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | Present, Absent |
+| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -33,26 +33,29 @@ This example shows how to create a Crawler Impact Rule with a Request Limit
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchCrawlerImpactRule IntranetCrawlerImpactRequestLimitRule
-            {
-                ServiceAppName = "Search Service Application"
-                Name = "https://intranet.sharepoint.contoso.com"
-                RequestLimit = 8
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchCrawlerImpactRule IntranetCrawlerImpactRequestLimitRule
+        {
+            ServiceAppName       = "Search Service Application"
+            Name                 = "https://intranet.sharepoint.contoso.com"
+            RequestLimit         = 8
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -62,25 +65,28 @@ This example shows how to create a Crawler Impact Rule with a Wait Time
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPSearchCrawlerImpactRule IntranetCrawlerImpactWaitTimeRule
-            {
-                ServiceAppName = "Search Service Application"
-                Name = "https://intranet.sharepoint.contoso.com"
-                WaitTime = 60
-                Ensure = "Present"
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPSearchCrawlerImpactRule IntranetCrawlerImpactWaitTimeRule
+        {
+            ServiceAppName       = "Search Service Application"
+            Name                 = "https://intranet.sharepoint.contoso.com"
+            WaitTime             = 60
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

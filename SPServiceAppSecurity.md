@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to | |
-| **SecurityType** | Key | String | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin | Administrators, SharingPermissions |
+| **SecurityType** | Key | String | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin | `Administrators`, `SharingPermissions` |
 | **Members** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to set the group to. Those not in this list will be removed | |
 | **MembersToInclude** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to add. Members not in this list will be left in the group | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
@@ -116,14 +116,17 @@ It also shows granting access to specific areas to a user.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         $membersToInclude = @()
         $membersToInclude += MSFT_SPServiceAppSecurityEntry {
             Username     = "CONTOSO\SharePointFarmAccount"
@@ -158,29 +161,32 @@ user profile service app's sharing permission.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            $members = @()
-            $members += MSFT_SPServiceAppSecurityEntry {
-                                    Username     = "{LocalFarm}"
-                                    AccessLevels = @("Full Control")
-                                }
-            SPServiceAppSecurity UserProfileServiceSecurity
-            {
-                ServiceAppName       = "User Profile Service Application"
-                SecurityType         = "SharingPermissions"
-                Members              = $members
-                PsDscRunAsCredential = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        $members = @()
+        $members += MSFT_SPServiceAppSecurityEntry {
+            Username     = "{LocalFarm}"
+            AccessLevels = @("Full Control")
+        }
+        SPServiceAppSecurity UserProfileServiceSecurity
+        {
+            ServiceAppName       = "User Profile Service Application"
+            SecurityType         = "SharingPermissions"
+            Members              = $members
+            PsDscRunAsCredential = $SetupAccount
         }
     }
+}
 ```
 

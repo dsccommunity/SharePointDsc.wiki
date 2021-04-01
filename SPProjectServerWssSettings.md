@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set WSS settings for | |
-| **CreateProjectSiteMode** | Required | String | How should new SharePoint sites be created? | AutoCreate, UserChoice, DontCreate |
+| **CreateProjectSiteMode** | Required | String | How should new SharePoint sites be created? | `AutoCreate`, `UserChoice`, `DontCreate` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -33,11 +33,13 @@ This example demonstrates how to set WSS settings for a PWA site
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
     node localhost

@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | Reduced, PartlyReduced, Maximum |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | `Reduced`, `PartlyReduced`, `Maximum` |
 | **ContactEmail** | Write | String | Specifies the contact email used by the crawler | |
 | **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
@@ -29,29 +29,32 @@ This example creates a new search service app in the local farm
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SearchAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SearchAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPSearchServiceSettings SearchServiceSettings
-            {
-                IsSingleInstance      = "Yes"
-                PerformanceLevel      = "Maximum"
-                ContactEmail          = "sharepoint@contoso.com"
-                WindowsServiceAccount = $SearchAccount
-                PsDscRunAsCredential  = $SetupAccount
-            }
+        SPSearchServiceSettings SearchServiceSettings
+        {
+            IsSingleInstance      = "Yes"
+            PerformanceLevel      = "Maximum"
+            ContactEmail          = "sharepoint@contoso.com"
+            WindowsServiceAccount = $SearchAccount
+            PsDscRunAsCredential  = $SetupAccount
         }
     }
+}
 ```
 

@@ -7,7 +7,7 @@
 | **ServiceAppName** | Key | String | Search Service Application Name | |
 | **Url** | Key | String | Source URI for the crawl mapping | |
 | **Target** | Required | String | Target URI for the crawl mapping | |
-| **Ensure** | Write | String | Ensure the crawl mapping is Present or Absent | Present, Absent |
+| **Ensure** | Write | String | Ensure the crawl mapping is Present or Absent | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -31,28 +31,27 @@ This example shows how to apply a Search Crawl Mapping rule to a search applicat
 
 
 ```powershell
-    Configuration Example
-    {
-        param
-        (
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+    Import-DscResource -ModuleName SharePointDsc
 
-        node localhost {
-            SPSearchCrawlMapping IntranetCrawlMapping
-            {
-                ServiceAppName = "Search Service Application"
-                Url = "http://crawl.sharepoint.com"
-                Target = "http://site.sharepoint.com"
-                Ensure = "Present"
-                PsDScRunAsCredential = $SetupAccount
-            }
+    node localhost
+    {
+        SPSearchCrawlMapping IntranetCrawlMapping
+        {
+            ServiceAppName       = "Search Service Application"
+            Url                  = "http://crawl.sharepoint.com"
+            Target               = "http://site.sharepoint.com"
+            Ensure               = "Present"
+            PsDScRunAsCredential = $SetupAccount
         }
     }
-
-
+}
 ```
 

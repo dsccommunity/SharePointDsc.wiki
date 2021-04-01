@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set permissions for | |
-| **PermissionMode** | Required | String | What permission mode should PWA use | SharePoint, ProjectServer |
+| **PermissionMode** | Required | String | What permission mode should PWA use | `SharePoint`, `ProjectServer` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -27,14 +27,17 @@ This example shows how to a specific PWA site to use SharePoint permission mode.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPProjectServerPermissionMode PermissionMode
         {
             Url                  = "http://projects.contoso.com"
@@ -55,14 +58,17 @@ permission mode.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPProjectServerPermissionMode PermissionMode
         {
             Url                  = "http://projects.contoso.com"

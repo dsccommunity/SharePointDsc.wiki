@@ -8,7 +8,7 @@
 | **ProviderRealms** | Write | MSFT_SPProviderRealm[] | Realms to set. Those not in this list will be removed | |
 | **ProviderRealmsToInclude** | Write | MSFT_SPProviderRealm[] | Realms to add. Realms not in this list will be left | |
 | **ProviderRealmsToExclude** | Write | MSFT_SPProviderRealm[] | Realms to remove. Realms not in this list will be left | |
-| **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed | Present, Absent |
+| **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPProviderRealm
@@ -48,31 +48,34 @@ Existing will be removed.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         $ProviderRealms = @()
         $ProviderRealms += MSFT_SPProviderRealm {
-                                RealmUrl = "https://search.contoso.com"
-                                RealmUrn = "urn:sharepoint:contoso:search"
-                            }
+            RealmUrl = "https://search.contoso.com"
+            RealmUrn = "urn:sharepoint:contoso:search"
+        }
 
         $ProviderRealms += MSFT_SPProviderRealm {
-                                RealmUrl = "https://intranet.contoso.com"
-                                RealmUrn = "urn:sharepoint:contoso:intranet"
-                                }
+            RealmUrl = "https://intranet.contoso.com"
+            RealmUrn = "urn:sharepoint:contoso:intranet"
+        }
 
         SPTrustedIdentityTokenIssuerProviderRealms Farm1OverwriteExample
         {
-            IssuerName               = "Contoso"
-            ProviderRealms           = $ProviderRealms
-            Ensure                   = "Present"
-            PsDscRunAsCredential     = $SetupAccount
+            IssuerName           = "Contoso"
+            ProviderRealms       = $ProviderRealms
+            Ensure               = "Present"
+            PsDscRunAsCredential = $SetupAccount
         }
     }
 }
@@ -88,32 +91,34 @@ Existing are left and not removed.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
-
+    node localhost
+    {
         $ProviderRealmsToInclude = @()
         $ProviderRealmsToInclude += MSFT_SPProviderRealm {
-                                RealmUrl = "https://search.contoso.com"
-                                RealmUrn = "urn:sharepoint:contoso:search"
-                                }
+            RealmUrl = "https://search.contoso.com"
+            RealmUrn = "urn:sharepoint:contoso:search"
+        }
 
         $ProviderRealmsToInclude += MSFT_SPProviderRealm {
-                                RealmUrl = "https://intranet.contoso.com"
-                                RealmUrn = "urn:sharepoint:contoso:intranet"
-                                }
+            RealmUrl = "https://intranet.contoso.com"
+            RealmUrn = "urn:sharepoint:contoso:intranet"
+        }
 
         SPTrustedIdentityTokenIssuerProviderRealms Farm1IncludeExample
         {
-            IssuerName               = "Contoso"
-            ProviderRealmsToInclude  = $ProviderRealmsToInclude
-            Ensure                   = "Present"
-            PsDscRunAsCredential     = $SetupAccount
+            IssuerName              = "Contoso"
+            ProviderRealmsToInclude = $ProviderRealmsToInclude
+            Ensure                  = "Present"
+            PsDscRunAsCredential    = $SetupAccount
         }
     }
 }
@@ -130,14 +135,17 @@ Existing and not excluded are left and not removed.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         $ProviderRealmsToExclude = @()
         $ProviderRealmsToExclude += MSFT_SPProviderRealm {
                                 RealmUrl = "https://search.contoso.com"
@@ -171,14 +179,17 @@ Existing and not excluded are left and not removed.
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         $ProviderRealmsToInclude = @()
         $ProviderRealmsToInclude += MSFT_SPProviderRealm {
                                 RealmUrl = "https://search.contoso.com"

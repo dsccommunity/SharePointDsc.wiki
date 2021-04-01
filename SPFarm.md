@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | Present, Absent |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | `Present`, `Absent` |
 | **FarmConfigDatabaseName** | Required | String | Name of the configuration database | |
 | **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases | |
 | **FarmAccount** | Required | PSCredential | The account to use as the main farm account | |
@@ -14,9 +14,9 @@
 | **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? | |
 | **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration | |
 | **CentralAdministrationPort** | Write | UInt32 | What port will Central Admin be provisioned to - default is 9999 | |
-| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | NTLM, Kerberos |
-| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | Application, ApplicationWithSearch, Custom, DistributedCache, Search, SingleServerFarm, WebFrontEnd, WebFrontEndWithDistributedCache |
-| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | Off, On, OnDemand |
+| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | `NTLM`, `Kerberos` |
+| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | `Application`, `ApplicationWithSearch`, `Custom`, `DistributedCache`, `Search`, `SingleServerFarm`, `WebFrontEnd`, `WebFrontEndWithDistributedCache` |
+| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
 | **ApplicationCredentialKey** | Write | PSCredential | Specifies the application credential key on the local server. Only supported for SP2019. | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
@@ -101,37 +101,40 @@ example is provisioned to port 9999 using NTLM authentication.
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $FarmAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $Passphrase
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $Passphrase
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPFarm SharePointFarm
-            {
-                IsSingleInstance          = "Yes"
-                DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
-                FarmConfigDatabaseName    = "SP_Config"
-                AdminContentDatabaseName  = "SP_AdminContent"
-                Passphrase                = $Passphrase
-                FarmAccount               = $FarmAccount
-                RunCentralAdmin           = $true
-                PsDscRunAsCredential      = $SetupAccount
-            }
+        SPFarm SharePointFarm
+        {
+            IsSingleInstance         = "Yes"
+            DatabaseServer           = "SQL.contoso.local\SQLINSTANCE"
+            FarmConfigDatabaseName   = "SP_Config"
+            AdminContentDatabaseName = "SP_AdminContent"
+            Passphrase               = $Passphrase
+            FarmAccount              = $FarmAccount
+            RunCentralAdmin          = $true
+            PsDscRunAsCredential     = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 2
@@ -144,39 +147,42 @@ run on, as well as the authentication mode for the site are also specified.
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $FarmAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $Passphrase
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $Passphrase
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPFarm SharePointFarm
-            {
-                IsSingleInstance          = "Yes"
-                DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
-                FarmConfigDatabaseName    = "SP_Config"
-                AdminContentDatabaseName  = "SP_AdminContent"
-                CentralAdministrationPort = 5000
-                CentralAdministrationAuth = "Kerberos"
-                Passphrase                = $Passphrase
-                FarmAccount               = $FarmAccount
-                RunCentralAdmin           = $true
-                PsDscRunAsCredential      = $SetupAccount
-            }
+        SPFarm SharePointFarm
+        {
+            IsSingleInstance          = "Yes"
+            DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
+            FarmConfigDatabaseName    = "SP_Config"
+            AdminContentDatabaseName  = "SP_AdminContent"
+            CentralAdministrationPort = 5000
+            CentralAdministrationAuth = "Kerberos"
+            Passphrase                = $Passphrase
+            FarmAccount               = $FarmAccount
+            RunCentralAdmin           = $true
+            PsDscRunAsCredential      = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 3
@@ -192,38 +198,41 @@ and so this specific example would fail if used against that verison.
 
 
 ```powershell
-    Configuration Example
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $FarmAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount,
+
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $Passphrase
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
     {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $FarmAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount,
-
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $Passphrase
-        )
-        Import-DscResource -ModuleName SharePointDsc
-
-        node localhost {
-            SPFarm SharePointFarm
-            {
-                IsSingleInstance          = "Yes"
-                DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
-                FarmConfigDatabaseName    = "SP_Config"
-                AdminContentDatabaseName  = "SP_AdminContent"
-                ServerRole                = "Application"
-                Passphrase                = $Passphrase
-                FarmAccount               = $FarmAccount
-                RunCentralAdmin           = $true
-                PsDscRunAsCredential      = $SetupAccount
-            }
+        SPFarm SharePointFarm
+        {
+            IsSingleInstance         = "Yes"
+            DatabaseServer           = "SQL.contoso.local\SQLINSTANCE"
+            FarmConfigDatabaseName   = "SP_Config"
+            AdminContentDatabaseName = "SP_AdminContent"
+            ServerRole               = "Application"
+            Passphrase               = $Passphrase
+            FarmAccount              = $FarmAccount
+            RunCentralAdmin          = $true
+            PsDscRunAsCredential     = $SetupAccount
         }
     }
+}
 ```
 
 ### Example 4
@@ -239,7 +248,8 @@ admin site in this example is provisioned to port 9999 using NTLM authentication
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $FarmAccount,
@@ -256,27 +266,24 @@ Configuration Example
         [PSCredential]
         $ApplicationCredentialKey
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
-    node localhost {
+    node localhost
+    {
         SPFarm SharePointFarm
         {
-            IsSingleInstance          = "Yes"
-            DatabaseServer            = "SQL.contoso.local\SQLINSTANCE"
-            FarmConfigDatabaseName    = "SP_Config"
-            AdminContentDatabaseName  = "SP_AdminContent"
-            Passphrase                = $Passphrase
-            FarmAccount               = $FarmAccount
-            ApplicationCredentialKey  = $ApplicationCredentialKey
-            RunCentralAdmin           = $true
-            PsDscRunAsCredential      = $SetupAccount
+            IsSingleInstance         = "Yes"
+            DatabaseServer           = "SQL.contoso.local\SQLINSTANCE"
+            FarmConfigDatabaseName   = "SP_Config"
+            AdminContentDatabaseName = "SP_AdminContent"
+            Passphrase               = $Passphrase
+            FarmAccount              = $FarmAccount
+            ApplicationCredentialKey = $ApplicationCredentialKey
+            RunCentralAdmin          = $true
+            PsDscRunAsCredential     = $SetupAccount
         }
     }
 }
-
-<#
-.EXAMPLE
-#>
-
 ```
 

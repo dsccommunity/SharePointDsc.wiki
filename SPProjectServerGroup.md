@@ -11,7 +11,7 @@
 | **Members** | Write | StringArray[] | A fixed list of members to be in this group, cannot be used with ADGroup, MembersToInclude or MembersToExclude | |
 | **MembersToInclude** | Write | StringArray[] | A list of members to ensure are in this group, cannot be used with ADGroup or Members | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to ensure are not in this group, cannot be used with ADGroup or Members | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -34,20 +34,22 @@ This example shows how to create a group with a specific list of members in a PW
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
     node localhost
     {
         SPProjectServerGroup Group
         {
-            Url = "http://projects.contoso.com"
-            Name = "My group"
-            Members = @(
+            Url                  = "http://projects.contoso.com"
+            Name                 = "My group"
+            Members              = @(
                 "Domain\User1"
                 "Domain\User2"
             )
@@ -66,20 +68,22 @@ This example shows how to create a PWA group mapped to a group in AD
 ```powershell
 Configuration Example
 {
-    param(
+    param
+    (
         [Parameter(Mandatory = $true)]
         [PSCredential]
         $SetupAccount
     )
+
     Import-DscResource -ModuleName SharePointDsc
 
     node localhost
     {
         SPProjectServerGroup Group
         {
-            Url = "http://projects.contoso.com"
-            Name = "My group"
-            ADGroup = "Domain\Group"
+            Url                  = "http://projects.contoso.com"
+            Name                 = "My group"
+            ADGroup              = "Domain\Group"
             PSDscRunAsCredential = $SetupAccount
         }
     }

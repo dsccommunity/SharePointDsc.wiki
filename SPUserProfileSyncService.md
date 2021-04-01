@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **UserProfileServiceAppName** | Key | String | The name of the user profile service for this sync instance | |
-| **Ensure** | Write | String | Present to ensure the service is running, absent to ensure it is not | Present, Absent |
+| **Ensure** | Write | String | Present to ensure the service is running, absent to ensure it is not | `Present`, `Absent` |
 | **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
@@ -47,24 +47,27 @@ This example provisions the user profile sync service to the local server
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPUserProfileSyncService UserProfileSyncService
-            {
-                UserProfileServiceAppName = "User Profile Service Application"
-                Ensure                    = "Present"
-                RunOnlyWhenWriteable      = $true
-                PsDscRunAsCredential      = $SetupAccount
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPUserProfileSyncService UserProfileSyncService
+        {
+            UserProfileServiceAppName = "User Profile Service Application"
+            Ensure                    = "Present"
+            RunOnlyWhenWriteable      = $true
+            PsDscRunAsCredential      = $SetupAccount
         }
     }
+}
 ```
 

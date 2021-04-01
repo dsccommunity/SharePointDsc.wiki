@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of application pool | |
 | **ServiceAccount** | Required | String | The name of the managed account to run this service account as | |
-| **Ensure** | Write | String | Present if the service app pool should exist, absent if it should not | Present, Absent |
+| **Ensure** | Write | String | Present if the service app pool should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
@@ -30,24 +30,27 @@ This example creates a service application pool for service apps to run in.
 
 
 ```powershell
-    Configuration Example
-    {
-        param(
-            [Parameter(Mandatory = $true)]
-            [PSCredential]
-            $SetupAccount
-        )
-        Import-DscResource -ModuleName SharePointDsc
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
 
-        node localhost {
-            SPServiceAppPool MainServiceAppPool
-            {
-                Name                 = "SharePoint Service Applications"
-                ServiceAccount       = "Demo\ServiceAccount"
-                PsDscRunAsCredential = $SetupAccount
-                Ensure               = "Present"
-            }
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPServiceAppPool MainServiceAppPool
+        {
+            Name                 = "SharePoint Service Applications"
+            ServiceAccount       = "Demo\ServiceAccount"
+            PsDscRunAsCredential = $SetupAccount
+            Ensure               = "Present"
         }
     }
+}
 ```
 
