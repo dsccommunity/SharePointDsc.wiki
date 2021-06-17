@@ -10,6 +10,11 @@
 | **Internet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Internet zone. | |
 | **Extranet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Extranet zone. | |
 | **Custom** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Custom zone. | |
+| **DefaultSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Default zone. | |
+| **IntranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Intranet zone. | |
+| **InternetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Internet zone. | |
+| **ExtranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Extranet zone. | |
+| **CustomSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Custom zone. | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPWebAppAuthenticationMode
@@ -25,15 +30,27 @@
 | **MembershipProvider** | Write | String | Name of Membership Provider (only for FBA) | |
 | **RoleProvider** | Write | String | Name of the Role Manager (only for FBA) | |
 
+### MSFT_SPWebAppZoneSettings
+
+#### Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **AnonymousAuthentication** | Write | Boolean | Use Anonymous Authentication for the zone | |
+| **CustomSignInPage** | Write | String | Specifies the URL to the custom signin page for the zone | |
+| **EnableClientIntegration** | Write | Boolean | Enable the Client Integration features for the zone | |
+| **RequireUseRemoteInterfaces** | Write | Boolean | Enable the Require Use Remote Interfaces for the zone | |
+
 ## Description
 
 **Type:** Distributed
 **Requires CredSSP:** No
 
-This resource is responsible for configuring the authentication on a web
-application within the local SharePoint farm. The resource is able to
-configure the five available zones (if they exist) separately and each
-zone can have multiple authentication methods configured.
+This resource is responsible for configuring the authentication and
+authentication settings on a web application within the local SharePoint
+farm. The resource is able to configure the five available zones (if
+they exist) separately and each zone can have multiple authentication
+methods configured.
 
 NOTE:
 This resource cannot be used to convert a Classic web application
@@ -271,6 +288,42 @@ Configuration Example
                     UseBasicAuth         = $true
                 }
             )
+            PsDscRunAsCredential = $SetupAccount
+        }
+    }
+}
+```
+
+### Example 6
+
+
+This example shows how to configure the authentication settings of a web application
+in the local farm to allow anonymous authentication.
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPWebAppAuthentication ContosoAuthentication
+        {
+            WebAppUrl            = "http://sharepoint.contoso.com"
+            DefaultSettings      = MSFT_SPWebAppZoneSettings {
+                AnonymousAuthentication    = $true
+                CustomSignInPage           = "/signin"
+                EnableClientIntegration    = $false
+                RequireUseRemoteInterfaces = $false
+            }
             PsDscRunAsCredential = $SetupAccount
         }
     }

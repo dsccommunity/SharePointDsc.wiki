@@ -13,6 +13,7 @@
 | **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app | |
 | **CloudIndex** | Write | Boolean | Should this search service application be a cloud based service app | |
 | **AlertsEnabled** | Write | Boolean | Should alerts be enabled for this search service application | |
+| **FixFarmAccountPermissions** | Write | Boolean | Should the permissions for the Farm account on the Search databases be corrected | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
@@ -37,6 +38,12 @@ parameter, the service application is provisioned.
 NOTE: The WindowsServiceAccount parameter is deprecated and no longer does
 anything. The functionality for changing this account has been moved to
 SPSearchServiceSettings.
+
+NOTE2: The resource is also able to add the Farm account as db_owner to all
+Search databases, to prevent the issue described here:
+https://www.techmikael.com/2014/10/caution-if-you-have-used.html
+Use the FixFarmAccountPermissions parameter to implement this fix (default
+$true if not specified).
 
 ## Examples
 

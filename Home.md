@@ -140,6 +140,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPSecureStoreServiceApp](SPSecureStoreServiceApp) ** Distributed **
 - [SPSecurityTokenServiceConfig](SPSecurityTokenServiceConfig) ** Distributed **
 - [SPSelfServiceSiteCreation](SPSelfServiceSiteCreation) ** Distributed **
+- [SPService](SPService) ** Distributed **
 - [SPServiceAppPool](SPServiceAppPool) ** Distributed **
 - [SPServiceAppProxyGroup](SPServiceAppProxyGroup) ** Distributed **
 - [SPServiceAppSecurity](SPServiceAppSecurity) ** Distributed **
@@ -158,6 +159,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPTrustedRootAuthority](SPTrustedRootAuthority) ** Distributed **
 - [SPTrustedSecurityTokenIssuer](SPTrustedSecurityTokenIssuer) ** Distributed **
 - [SPUsageApplication](SPUsageApplication) ** Distributed **
+- [SPUsageDefinition](SPUsageDefinition) ** Distributed **
 - [SPUserProfileProperty](SPUserProfileProperty) ** Distributed **
 - [SPUserProfileSection](SPUserProfileSection) ** Distributed **
 - [SPUserProfileServiceApp](SPUserProfileServiceApp) ** Distributed ** Requires CredSSP **
