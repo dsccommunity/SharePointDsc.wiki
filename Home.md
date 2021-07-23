@@ -34,6 +34,10 @@ For SharePoint 2013 to ensure correct provisioning of the User Profile Service a
 
 SharePoint Foundation is not supported.
 
+#### Preview version with support for SharePoint Server Subscription Edition
+
+We have created a Preview version of SharePointDsc which has support for the new [SharePoint Server Subscription Edition](https://aka.ms/SharePoint/SPSE). This Preview module is not available via de PowerShell Gallery, but can be found [here](SharePointDsc_v5.0_SPSE-PublicPreview.zip).
+
 ### Multilingual support
 
 Where possible, resources in SharePointDsc have been written in a way that they should support working with multiple language packs for multilongual deployments. However due to constraints in how we set up and install the product, only English ISOs are supported for installing SharePoint.
