@@ -25,8 +25,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **AssemblyName** | Required | String | Name of the account | |
-| **SupportAppAuthentication** | Write | Boolean | Permission level of the account | |
+| **AssemblyName** | Required | String | Name of the assembly to be configured | |
+| **SupportAppAuthentication** | Write | Boolean | Specify if App Authentication should be supported | |
 
 ## Description
 

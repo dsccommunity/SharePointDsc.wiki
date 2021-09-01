@@ -176,6 +176,7 @@ The SharePointDsc module includes the following DSC resources
 - [SPWebAppBlockedFileTypes](SPWebAppBlockedFileTypes) ** Distributed **
 - [SPWebAppClientCallableSettings](SPWebAppClientCallableSettings) ** Distributed **
 - [SPWebAppGeneralSettings](SPWebAppGeneralSettings) ** Distributed **
+- [SPWebAppHttpThrottlingMonitor](SPWebAppHttpThrottlingMonitor) ** Distributed **
 - [SPWebApplication](SPWebApplication) ** Distributed **
 - [SPWebApplicationAppDomain](SPWebApplicationAppDomain) ** Distributed **
 - [SPWebApplicationExtension](SPWebApplicationExtension) ** Distributed **

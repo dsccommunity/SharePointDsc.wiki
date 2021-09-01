@@ -18,6 +18,7 @@
 | **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | `Application`, `ApplicationWithSearch`, `Custom`, `DistributedCache`, `Search`, `SingleServerFarm`, `WebFrontEnd`, `WebFrontEndWithDistributedCache` |
 | **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
 | **ApplicationCredentialKey** | Write | PSCredential | Specifies the application credential key on the local server. Only supported for SP2019. | |
+| **SkipRegisterAsDistributedCacheHost** | Write | Boolean | Set to true to not register the server computer as a distributed cache host | |
 | **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
@@ -80,6 +81,9 @@ local server, which is used by certain features to encrypt and decrypt passwords
 The application credential key will only be set during initial farm creation and
 when joining the farm. The ApplicationCredentialKey needs to be the same on each
 server in the farm. ApplicationCredentialKey is only supported for SharePoint 2019.
+
+If SkipRegisterAsDistributedCacheHost is set to true, the server is not registered
+as a distributed cache host.
 
 NOTE:
 When using SharePoint 2016 and later and enabling the Developer Dashboard,
