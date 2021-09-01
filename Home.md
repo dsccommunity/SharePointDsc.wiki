@@ -197,3 +197,4 @@ The SharePointDsc module includes the following DSC resources
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
 * [Error: Exceeded the configured MaxEnvelopeSize quota](Error-Exceeded-the-configured-MaxEnvelopeSize-quota)
 * [Setting up Central Administration on HTTPS](Setting-up-Central-Administration-on-HTTPS)
+* [Using CredSSP on a domain controller](Using-CredSSP-on-a-Domain-Controller)
