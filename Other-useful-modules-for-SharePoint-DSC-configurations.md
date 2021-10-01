@@ -2,7 +2,7 @@ When working with SharePoint servers with PowerShell DSC, there are a number of 
 
 ## xWebAdministration
 
-Available at: [https://github.com/PowerShell/xWebAdministration](https://github.com/PowerShell/xWebAdministration)
+Available at: [https://github.com/dsccommunity/xWebAdministration](https://github.com/dsccommunity/xWebAdministration)
 
 This module contains resources which are responsible for managing IIS, which obviously play a key role in the front end server role of a SharePoint farm.
 These resources can manage site configuring for tasks such as bindings, or remove the default IIS sites and app pools to reduce clutter.
@@ -17,7 +17,7 @@ These resources can manage site configuring for tasks such as bindings, or remov
 
 ## xCredSSP
 
-Available at [https://github.com/PowerShell/xCredSSP](https://github.com/PowerShell/xCredSSP)
+Available at [https://github.com/dsccommunity/xCredSSP](https://github.com/dsccommunity/xCredSSP)
 
 The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote%20sessions%20and%20the%20InstallAccount%20variable) for more information on this.
 

@@ -1,10 +1,17 @@
-## Welcome to the SharePointDsc wiki!
+# Welcome to the SharePointDsc wiki!
 
 Here you will find all the information you need to make use of the SharePoint DSC resources, including details of the resources that are available, current capabilities and known issues, and information to help plan a DSC based implementation of SharePoint.
 
 Please leave comments, feature requests, and bug reports in the [issues section](../issues) for this module.
 
-### Getting started
+## Topics
+
+- [Getting Started](#gettingstarted)
+- [Resources Structure](#resourcesstructure)
+- [Resources Overview](#resourcesoverview)
+
+<a name="gettingstarted"></a>
+## Getting started
 
 To get started, download SharePointDsc from the [PowerShell Gallery](http://www.powershellgallery.com/packages/SharePointDsc/) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules).
 To install from the PowerShell gallery using PowerShellGet (in PowerShell 5.0), run the following command:
@@ -15,7 +22,7 @@ To confirm installation, run the below command and ensure you see the SharePoint
 
     Get-DscResource -Module SharePointDsc
 
-#### DSC requirements
+### DSC requirements
 
 To run PowerShell DSC, you need to have PowerShell 4.0 or higher (which is included in Windows Management Framework 4.0 or higher).
 This version of PowerShell is shipped with Windows Server 2012 R2, and Windows 8.1 or higher.
@@ -23,7 +30,7 @@ To use DSC on earlier versions of Windows, install the Windows Management Framew
 It is strongly recommended that PowerShell 5.0 (or above) is used, however, as it adds support for the PsDscRunAsCredential parameter.
 The logic behind this is explained on the page "[Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)" page. [PowerShell 5.1](https://www.microsoft.com/en-us/download/details.aspx?id=54616) includes significant improvements in Desired State Configuration and PowerShell Script Debugging.
 
-#### Supported SharePoint versions
+### Supported SharePoint versions
 
 SharePointDsc currently supports:
 - SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2008 R2, Windows Server 2012 or Windows Server 2012 R2.
@@ -34,15 +41,16 @@ For SharePoint 2013 to ensure correct provisioning of the User Profile Service a
 
 SharePoint Foundation is not supported.
 
-#### Preview version with support for SharePoint Server Subscription Edition
+### Preview version with support for SharePoint Server Subscription Edition
 
 We have created a Preview version of SharePointDsc which has support for the new [SharePoint Server Subscription Edition](https://aka.ms/SharePoint/SPSE). This Preview module is not available via de PowerShell Gallery, but can be found [here](SharePointDsc_v5.0_SPSE-PublicPreview.zip).
 
-### Multilingual support
+## Multilingual support
 
 Where possible, resources in SharePointDsc have been written in a way that they should support working with multiple language packs for multilongual deployments. However due to constraints in how we set up and install the product, only English ISOs are supported for installing SharePoint.
 
-### Resources' structure
+<a name="resourcesstructure"></a>
+# Resources' structure
 
 Resources inside the SharePointDSC module are categorized into 4 main groups: Common Components, Specific Components, Distributed Components and Utility Components.
 
@@ -62,7 +70,8 @@ This category englobes the major part of the resources. Distributed Components s
 
 Utility Components are components that do not generate an artefact per say. Their sole purpose is to help you initiate a check or apply a patch. As an example, the SPMinRoleCompliance resource simply returns true or false (in its Test-TargetResource function) if the services running on a server correspond to the services that are associated with its assigned MinRole. It does not enable, disable or even create any service instances. Utility Components are identified in the list below with the mention ** Utility **.
 
-## Included resources
+<a name="resourcesoverview"></a>
+# Included resources
 
 The SharePointDsc module includes the following DSC resources
 
@@ -193,7 +202,8 @@ The SharePointDsc module includes the following DSC resources
 - [SPWorkflowService](SPWorkflowService) ** Distributed **
 - [SPWorkManagementServiceApp](SPWorkManagementServiceApp) ** Distributed **
 
-### Known issues
+<a name="knownissues"></a>
+# Known issues
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
 * [Error: Exceeded the configured MaxEnvelopeSize quota](Error-Exceeded-the-configured-MaxEnvelopeSize-quota)
 * [Setting up Central Administration on HTTPS](Setting-up-Central-Administration-on-HTTPS)
