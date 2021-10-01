@@ -214,8 +214,8 @@ The SharePointDsc module includes the following DSC resources
 Besides the DSC resource, the SharePointDsc module also publishes other cmdlets that offer
 additional functionalities:
 
-* [Export-SPConfiguration](ExportSPConfiguration) - Export a SharePoint configuration to a DSC config
-* [Export-DiagnosticData](ExportDiagnosticData) - Export various troubleshooting info of a server
+* [Export-SPConfiguration](Export-SharePoint-Configuration) - Export a SharePoint configuration to a DSC config
+* [Export-DiagnosticData](Export-Diagnostic-Data) - Export various troubleshooting info of a server
 
 <a name="knownissues"></a>
 
