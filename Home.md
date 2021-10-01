@@ -7,10 +7,13 @@ Please leave comments, feature requests, and bug reports in the [issues section]
 ## Topics
 
 - [Getting Started](#gettingstarted)
-- [Resources Structure](#resourcesstructure)
-- [Resources Overview](#resourcesoverview)
+- [Resource Structure](#resourcestructure)
+- [Resource Overview](#resourceoverview)
+- [Published Cmdlets](#publishedcmdlets)
+- [Known Issues](#knownissues)
 
 <a name="gettingstarted"></a>
+
 ## Getting started
 
 To get started, download SharePointDsc from the [PowerShell Gallery](http://www.powershellgallery.com/packages/SharePointDsc/) and then unzip it to one of your PowerShell modules folders (such as $env:ProgramFiles\WindowsPowerShell\Modules).
@@ -49,8 +52,9 @@ We have created a Preview version of SharePointDsc which has support for the new
 
 Where possible, resources in SharePointDsc have been written in a way that they should support working with multiple language packs for multilongual deployments. However due to constraints in how we set up and install the product, only English ISOs are supported for installing SharePoint.
 
-<a name="resourcesstructure"></a>
-# Resources' structure
+<a name="resourcestructure"></a>
+
+# Resource Structure
 
 Resources inside the SharePointDSC module are categorized into 4 main groups: Common Components, Specific Components, Distributed Components and Utility Components.
 
@@ -70,8 +74,9 @@ This category englobes the major part of the resources. Distributed Components s
 
 Utility Components are components that do not generate an artefact per say. Their sole purpose is to help you initiate a check or apply a patch. As an example, the SPMinRoleCompliance resource simply returns true or false (in its Test-TargetResource function) if the services running on a server correspond to the services that are associated with its assigned MinRole. It does not enable, disable or even create any service instances. Utility Components are identified in the list below with the mention ** Utility **.
 
-<a name="resourcesoverview"></a>
-# Included resources
+<a name="resourceoverview"></a>
+
+# Resource Overview
 
 The SharePointDsc module includes the following DSC resources
 
@@ -202,8 +207,20 @@ The SharePointDsc module includes the following DSC resources
 - [SPWorkflowService](SPWorkflowService) ** Distributed **
 - [SPWorkManagementServiceApp](SPWorkManagementServiceApp) ** Distributed **
 
+<a name="publishedcmdlets"></a>
+
+# Published Cmdlets
+
+Besides the DSC resource, the SharePointDsc module also publishes other cmdlets that offer
+additional functionalities:
+
+* [Export-SPConfiguration](ExportSPConfiguration.md) - Export a SharePoint configuration to a DSC config
+* [Export-DiagnosticData](ExportDiagnosticData.md) - Export various troubleshooting info of a server
+
 <a name="knownissues"></a>
-# Known issues
+
+# Known Issues
+
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
 * [Error: Exceeded the configured MaxEnvelopeSize quota](Error-Exceeded-the-configured-MaxEnvelopeSize-quota)
 * [Setting up Central Administration on HTTPS](Setting-up-Central-Administration-on-HTTPS)
