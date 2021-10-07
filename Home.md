@@ -56,4 +56,4 @@ Resources inside the SharePointDSC module are categorized into 4 main groups.
 - Distributed Resources
 - Utility Resources
 
-To understand how to use these resources in your Configuration to avoid Syntax and undesired results go to our [Understanding Resources](UnderstandingResources) section.
+To understand how to use these resources in your Configuration to avoid Syntax and undesired results go to our [Understanding Resources](Understanding-Resources) section.
