@@ -1,7 +1,7 @@
 # SharePointDsc Module
 
 - [Home](Home)
-- [Getting Started](GettingStarted)
+- [Getting Started](Getting-Started)
 - [Pre-requisites](Prerequisites)
 - [Installing the module](Installing-the-module)
 - [Exporting SharePoint Configuration](Export-SharePoint-Configuration)

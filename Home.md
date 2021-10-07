@@ -15,7 +15,7 @@ To confirm installation, run the below command and ensure you see the SharePoint
 
     Get-DscResource -Module SharePointDsc
 
-To view a more detailed explanation, view our [Getting Started](GettingStarted) page.
+To view a more detailed explanation, view our [Getting Started](Getting-Started) page.
 
 
 ## Supported SharePoint versions
