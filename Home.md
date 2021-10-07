@@ -15,7 +15,7 @@ To confirm installation, run the below command and ensure you see the SharePoint
 
     Get-DscResource -Module SharePointDsc
 
-To view a more detailed explanation, view our [Getting Started](GettingStarted.md) page.
+To view a more detailed explanation, view our [Getting Started](GettingStarted) page.
 
 
 ## Supported SharePoint versions
@@ -37,11 +37,11 @@ We have created a Preview version of SharePointDsc which has support for the new
 ## Known Issues
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
 
-[Error Exceeded the configured MaxEnvelopeSize quota](Error-Exceeded-the-configured-MaxEnvelopeSize-quota.md)
+[Error Exceeded the configured MaxEnvelopeSize quota](Error-Exceeded-the-configured-MaxEnvelopeSize-quota)
 
-[Setting up Central Administration on HTTPS](Setting-up-Central-Administration-on-HTTPS.md)
+[Setting up Central Administration on HTTPS](Setting-up-Central-Administration-on-HTTPS)
 
-[Using CredSSP on a domain controller / single server farm](Using-CredSSP-on-a-Domain-Controller.md)
+[Using CredSSP on a domain controller / single server farm](Using-CredSSP-on-a-Domain-Controller)
 
 ## Multilingual support
 
@@ -56,4 +56,4 @@ Resources inside the SharePointDSC module are categorized into 4 main groups.
 - Distributed Resources
 - Utility Resources
 
-To understand how to use these resources in your Configuration to avoid Syntax and undesired results go to our [Understanding Resources](UnderstandingResources.md) section.
+To understand how to use these resources in your Configuration to avoid Syntax and undesired results go to our [Understanding Resources](UnderstandingResources) section.

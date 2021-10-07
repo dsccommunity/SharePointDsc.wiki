@@ -19,7 +19,7 @@ For PowerShell 5 (which we recommend) you should use the PsDscRunAsCredential pr
 However for PowerShell 4 this is not an option, and the InstallAccount option is to be used in
 that situation, which relies on creating a local PowerShell session that uses CredSSP authentication.
 This means you are likely to want to use the xCredSSP resources also (see [Remote sessions and
-the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable.md)) for more information
+the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable)) for more information
 on this).
 There are also a limited number of scenario's in SharePointDsc that will always use this CredSSP
 approach (such as provisioning the user profile sync service) so it is recommended that even if
