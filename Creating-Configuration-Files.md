@@ -5,28 +5,27 @@ In the context of deploying a SharePoint farm this gives us a number of options 
 go about deploying the farm with a number of different configurations based on roles, with
 a number of components that are common across all deployments.
 
-### Things every configuration is likely to have
+## Things every configuration is likely to have
 
-When describing a configuration for a SharePoint server, there are a number of common
+When describing a configuration for a SharePoint Server, there are a number of common
 components that are likely to exist in every configuration.
 Namely the components related to the installation of the product -
 [SPInstallPreReqs](SPInstallPreReqs) and [SPInstall](SPInstall).
 
 It is also important to understand how the SharePointDsc resources impersonate and communicate
-with the SharePoint PowerShell cmdlets.
-For PowerShell 5 (which we recommend) you should use the PsDscRunAsCredential proeprty to specify
- the accoutn a resource should run as.
+with the SharePoint PowerShell cmdlet's.
+For PowerShell 5 (which we recommend) you should use the PsDscRunAsCredential property to specify
+ the account a resource should run as.
 However for PowerShell 4 this is not an option, and the InstallAccount option is to be used in
-that situation, which relies on creating
-a local PowerShell session that uses CredSSP authentication.
+that situation, which relies on creating a local PowerShell session that uses CredSSP authentication.
 This means you are likely to want to use the xCredSSP resources also (see [Remote sessions and
-the InstallAccount variable](Remote sessions and the InstallAccount variable) for more information
+the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable.md)) for more information
 on this).
-There are also a limited number of scenarions in SharePointDsc that will always use this CredSSP
-approach (such as provisioning the user profile sync service) so it is recommened that even if
+There are also a limited number of scenario's in SharePointDsc that will always use this CredSSP
+approach (such as provisioning the user profile sync service) so it is recommended that even if
 you use PowerShell 5 and PsDscRunAsCredential, you should still configure the CredSSP settings.
 
-### Creating a single server deployment
+## Creating a single server deployment
 
 The single server deployment is the most straightforward - you will have one configuration file
 that will describe all of the components that you want to have on that server.
@@ -38,7 +37,7 @@ in the farm.
 The rest can be as little or as detailed as you need it to be in order to achieve your desired
 configuration.
 
-### Expanding the model out to multiple servers
+## Expanding the model out to multiple servers
 
 When we begin to explore scenarios that include more than one server, the implementation of our
 configuration changes significantly.
@@ -51,8 +50,8 @@ configurations that you need to create.
 
 For example, consider a farm that has the following architecture:
 
- - 2x Web Front End Servers
- - 2x Application Servers
+- 2x Web Front End Servers
+- 2x Application Servers
 
 This is a typical "small" SharePoint deployment, as it separates out the services to the two layers to
 handle the different workloads, and still provides redundancy through having at least 2 servers in
@@ -65,7 +64,7 @@ application servers.
 Then if I decide I need to scale out to accommodate more load and add a new front end server, I would
 just apply the same configuration to it based on its role.
 
-### Understanding the need for a "farm server" configuration
+## Understanding the need for a "farm server" configuration
 
 Continuing with the above example of a small server farm, we have two configurations for each role.
 There is a need for a third configuration though, and this is referred to as a "farm" configuration.
@@ -73,8 +72,8 @@ This configuration is planned to be applied to one server only (and typically th
 application server, so its configuration will be very similar to the other application server).
 There are some differences though, the farm configuration will:
 
- - Be responsible for creating the farm
- - Also be responsible for provisioning and configuring logical components in the farm
+- Be responsible for creating the farm
+- Also be responsible for provisioning and configuring logical components in the farm
 
 It is important to understand the difference between a logical component and a physical component in
 our configurations.
@@ -95,7 +94,7 @@ This means that the farm server configuration will likely be much larger than an
 configuration, but it also provides more flexibility in the implementation as all logical components are
 in one spot on one server.
 
-### Examples
+## Examples
 
 In the module is an examples directory which demonstrates both a single server deployment, as well as the
 three configurations needed for the above mentioned multi-server example (so one "farm" configuration,

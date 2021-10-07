@@ -1,8 +1,15 @@
-### SharePointDsc Module
- - [Home](Home)
- - [Creating Configuration Files](Creating%20Configuration%20Files)
- - [Remote sessions and the InstallAccount variable](Remote%20sessions%20and%20the%20InstallAccount%20variable)
- - [Contributing to SharePointDsc](Contributing%20to%20SharePointDsc)
- - [Creating an Azure development environment](Creating%20an%20Azure%20development%20environment)
- - [Other useful modules for SharePoint DSC configurations](Other%20useful%20modules%20for%20SharePoint%20DSC%20configurations)
+# SharePointDsc Module
 
+- [Home](Home)
+- [Getting Started](GettingStarted.md)
+- [Pre-requisites](Prerequisites.md)
+- [Installing the module](Installing-the-module.md)
+- [Exporting SharePoint Configuration](Export-SharePoint-Configuration.md)
+- [Creating Configuration Files](Creating-Configuration-Files)
+- [Pre-created Examples](https://github.com/dsccommunity/SharePointDsc/tree/master/SharePointDsc/Examples)
+- [Creating an Azure development environment](Creating-an-Azure-development-environment.md)
+- [Managing IIS](Other-useful-modules-for-SharePoint-DSC-configurations.md)
+- [Understanding Resources & Syntax](UnderstandingResources.md)
+- [Remote PowerShell Authentication](Remote-sessions-and-the-InstallAccount-variable)
+- [Contributing to SharePointDsc](Contributing-to-SharePointDsc)
+- [Other useful modules for SharePoint DSC configurations](Other-useful-modules-for-SharePoint-DSC-configurations)

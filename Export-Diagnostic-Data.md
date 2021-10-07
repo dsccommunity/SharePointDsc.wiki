@@ -1,8 +1,8 @@
-## Exporting DSC Diagnostic Data
 If you want to troubleshoot an issue, having some logging or troubleshooting
 information available is very useful. Especially when you ask someone else for
 assistance. That is why SharePointDsc has a cmdlet available that is able to
 export several pieces of information:
+
 - DSC Verbose logs
 - SPDSC Event log
 - PowerShell version
@@ -23,6 +23,7 @@ export several pieces of information:
 ## Examples
 
 ### Example 1
+
 Export diagnostic info to C:\Output
 
 ```PowerShell
@@ -30,6 +31,7 @@ Export-SPDscDiagnosticData -ExportFilePath 'C:\Output'
 ```
 
 ### Example 2
+
 Export diagnostic info of the last 14 days to C:\Output
 
 ```PowerShell
@@ -37,6 +39,7 @@ Export-SPDscDiagnosticData -ExportFilePath 'C:\Output' -NumberOfDays 14
 ```
 
 ### Example 3
+
 Export anonymized diagnostic info to C:\Output
 
 ```PowerShell

@@ -1,11 +1,21 @@
-## Exporting SharePoint configuration using ReverseDsc
-PowerShell Desired State Configuration has the ability to make sure servers/farms are compliant
+SharePoint Farms have multiple components on every server which contain configuration.
+At a very high level this could be:
+
+- Web Applications
+- Databases
+- Servers
+- Services
+- Service Applications
+
+PowerShell Desired State Configuration has the ability to make sure these components are compliant
 with a desired state. Unfortunately it is not possible to create a desired state configuration
-based of an existing server/farm.
+based off an existing server/farm.
 
 That is why Nik Charlebois created [ReverseDsc](https://www.powershellgallery.com/packages/ReverseDSC).
-This module offers generic functionalities to generate DSC configurations and required a technology
+This module offers generic functionalities to generate DSC configurations and requires a technology
 specific orchestrator script to export the data.
+
+> For a [Full list](UnderstandingResources.md) of what can be extracted have a look at our Included Resources section.
 
 Since SharePointDsc v4.5, this orchestrator script (and therefore ReverseDsc support) has been
 natively integrated into SharePointDsc.
@@ -39,6 +49,7 @@ For more information and examples, check the info below.
 ## Examples
 
 ### Example 1
+
 Run an export by using the GUI
 
 ```PowerShell
@@ -46,6 +57,7 @@ Export-SPConfiguration
 ```
 
 ### Example 2
+
 Run an unattended export by specifying the resources
 
 ```PowerShell
@@ -54,6 +66,7 @@ Export-SPConfiguration -ComponentsToExport "SPInstall", "SPFarm", "SPManagedAcco
 ```
 
 ### Example 3
+
 Run a full export by specifying the export mode
 
 ```PowerShell

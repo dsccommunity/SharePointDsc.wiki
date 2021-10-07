@@ -2,7 +2,7 @@ When working with SharePoint servers with PowerShell DSC, there are a number of 
 
 ## xWebAdministration
 
-Available at: [https://github.com/dsccommunity/xWebAdministration](https://github.com/dsccommunity/xWebAdministration)
+Available at: [https://www.powershellgallery.com/packages/xWebAdministration](https://www.powershellgallery.com/packages/xWebAdministration)
 
 This module contains resources which are responsible for managing IIS, which obviously play a key role in the front end server role of a SharePoint farm.
 These resources can manage site configuring for tasks such as bindings, or remove the default IIS sites and app pools to reduce clutter.
@@ -17,7 +17,24 @@ These resources can manage site configuring for tasks such as bindings, or remov
 
 ## xCredSSP
 
-Available at [https://github.com/dsccommunity/xCredSSP](https://github.com/dsccommunity/xCredSSP)
+Available at [https://www.powershellgallery.com/packages/xCredSSP](https://www.powershellgallery.com/packages/xCredSSP)
 
-The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote%20sessions%20and%20the%20InstallAccount%20variable) for more information on this.
+The xCredSSP module is a simple way to automate CredSSP configuration. See [Remote sessions and the InstallAccount variable](Remote-sessions-and-the-InstallAccount-variable) for more information on this.
 
+## SchannelDsc
+
+Available at [https://www.powershellgallery.com/packages/SchannelDsc](https://www.powershellgallery.com/packages/SchannelDsc)
+
+This module can be used to configure Secure Channel (SSL/TLS) settings in Windows, like disabling SSLv3 and enabling TLSv1.2.
+
+## OfficeOnlineServerDsc
+
+Available at [https://www.powershellgallery.com/packages/OfficeOnlineServerDsc](https://www.powershellgallery.com/packages/OfficeOnlineServerDsc)
+
+This module can be used to install and manage [Office Online Server](https://docs.microsoft.com/en-us/officeonlineserver/office-online-server).
+
+## WorkflowManagerDsc
+
+Available at [https://www.powershellgallery.com/packages/WorkflowManagerDsc](https://www.powershellgallery.com/packages/WorkflowManagerDsc)
+
+This module can be used to install and manage [Workflow Manager](https://docs.microsoft.com/en-us/sharepoint/governance/install-and-configure-workflow-for-sharepoint-server#install-workflow-manager).

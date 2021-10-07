@@ -1,5 +1,3 @@
-# Creating a development environment
-
 To help speed up development with SharePointDsc, a set of scripts has been created that will deploy an environment that is ready to use for development purposes in to your own Azure subscription. This page outlines the requirements for using this script.
 
 ## Step One - Get an Azure subscription
