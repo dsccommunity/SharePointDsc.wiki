@@ -8,7 +8,6 @@
 - [Creating Configuration Files](Creating-Configuration-Files)
 - [Pre-created Examples](https://github.com/dsccommunity/SharePointDsc/tree/master/SharePointDsc/Examples)
 - [Creating an Azure development environment](Creating-an-Azure-development-environment)
-- [Managing IIS](Other-useful-modules-for-SharePoint-DSC-configurations)
 - [Understanding Resources & Syntax](Understanding-Resources)
 - [Remote PowerShell Authentication](Remote-sessions-and-the-InstallAccount-variable)
 - [Contributing to SharePointDsc](Contributing-to-SharePointDsc)
