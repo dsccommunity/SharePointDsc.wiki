@@ -178,15 +178,15 @@ Another debug option is to open the Pester file and the resource psm1 file. By p
 The following resources can be used to get familiar with several technologies used within SharePointDsc:
 
 * PowerShell Desired State Configuration and SharePointDsc
-  * [Channel9: "Getting Started with PowerShell Desired State Configuration"](https://channel9.msdn.com/Series/Getting-Started-with-PowerShell-Desired-State-Configuration-DSC)
-  * [Channel9: "Advanced PowerShell Desired State Configuration"](https://channel9.msdn.com/Series/Advanced-PowerShell-Desired-State-Configuration-DSC-and-Custom-Resources)
-  * [Channel9: "SharePoint Automation with DSC"](https://channel9.msdn.com/Series/SharePoint-Automation-with-DSC)
+  * [Microsoft Learn: "Getting Started with PowerShell Desired State Configuration"](https://docs.microsoft.com/en-us/shows/getting-started-with-powershell-dsc/)
+  * [Microsoft Learn: "Advanced PowerShell Desired State Configuration"](https://docs.microsoft.com/en-us/shows/advanced-powershell-dsc-and-custom-resources/)
+  * [Microsoft Learn: "SharePoint Automation with DSC"](https://docs.microsoft.com/en-us/shows/sharepoint-automation-with-dsc/)
 * Git
   * [Git manual](https://git-scm.com/book/en/v2)
   * [PluralSight: "How Git Works"](https://app.pluralsight.com/library/courses/how-git-works/table-of-contents) This is a very good training to get familiar with the Git concept.
   * [PluralSight: "Mastering Git"](https://app.pluralsight.com/library/courses/mastering-git/table-of-contents) This is a very good training to get familiar with the Git concept.
 * Pester
-  * [Channel9: "Testing PowerShell with Pester"](https://channel9.msdn.com/Series/Testing-PowerShell-with-Pester)
+  * [Microsoft Learn: "Testing PowerShell with Pester"](https://docs.microsoft.com/en-us/shows/testing-powershell-with-pester/)
   * [PluralSight: "Testing PowerShell with Pester"](https://www.pluralsight.com/courses/powershell-testing-pester)
 
 **NOTE:** A subscription is required for the PluralSight trainings
