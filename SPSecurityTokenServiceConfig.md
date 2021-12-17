@@ -14,7 +14,6 @@
 | **WindowsTokenLifetime** | Write | UInt32 | Timespan in minutes to set WindowsTokenLifetime | |
 | **LogonTokenCacheExpirationWindow** | Write | UInt32 | Timespan in minutes to set LogonTokenCacheExpirationWindow | |
 | **Ensure** | Write | String | Present ensures the configurations are applied | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

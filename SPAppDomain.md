@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **AppDomain** | Key | String | The domain name for apps to use in this farm | |
 | **Prefix** | Required | String | The prefix to go on to app URLs | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

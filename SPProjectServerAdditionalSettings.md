@@ -8,7 +8,6 @@
 | **ProjectProfessionalMinBuildNumber** | Write | String | What is the minimum build number for the Project Professional client that can connect? | |
 | **ServerCurrency** | Write | String | What is the default server currency? | |
 | **EnforceServerCurrency** | Write | Boolean | Should all projects be forced to use the server currency? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -8,7 +8,6 @@
 | **SuperUserAlias** | Required | String | The account name for the super user | |
 | **SuperReaderAlias** | Required | String | The account name for the super reader | |
 | **SetWebAppPolicy** | Write | Boolean | Should the web app policy be set for these accounts? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

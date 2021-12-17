@@ -19,7 +19,6 @@
 | **Template** | Write | String | The template to apply to the site collection | |
 | **CreateDefaultGroups** | Write | Boolean | Create the default site groups in the site collection | |
 | **AdministrationSiteType** | Write | String | Specifies the type of the site collection: Regular site or tenant administration site | `TenantAdministration`, `None` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

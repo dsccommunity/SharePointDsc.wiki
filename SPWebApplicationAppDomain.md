@@ -9,7 +9,6 @@
 | **AppDomain** | Required | String | The domain for apps in this web app zone | |
 | **Port** | Write | String | The port to run apps on | |
 | **SSL** | Write | Boolean | Should apps run under SSL | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

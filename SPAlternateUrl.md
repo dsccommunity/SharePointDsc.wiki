@@ -9,7 +9,6 @@
 | **Url** | Key | String | The new alternate URL | |
 | **Internal** | Write | Boolean | Specifies if the URL has to be configured as internal | |
 | **Ensure** | Write | String | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

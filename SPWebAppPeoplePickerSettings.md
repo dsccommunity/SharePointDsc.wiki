@@ -10,7 +10,6 @@
 | **ActiveDirectorySearchTimeout** | Write | UInt16 | Sets the time-out in seconds when a query is issued to Active Directory | |
 | **OnlySearchWithinSiteCollection** | Write | Boolean | Specifies whether to search only the current site collection | |
 | **SearchActiveDirectoryDomains** | Write | MSFT_SPWebAppPPSearchDomain[] | List of all domains/forests that must be searched | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPWebAppPPSearchDomain
 

@@ -26,7 +26,6 @@
 | **TermStore** | Write | String | The name of the term store to look up managed terms from | |
 | **TermGroup** | Write | String | The name of the term store group that terms are in for this field | |
 | **TermSet** | Write | String | The name of the term set to allow values to be selected from | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPUserProfilePropertyMapping
 

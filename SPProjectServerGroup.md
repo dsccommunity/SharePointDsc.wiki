@@ -12,7 +12,6 @@
 | **MembersToInclude** | Write | StringArray[] | A list of members to ensure are in this group, cannot be used with ADGroup or Members | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to ensure are not in this group, cannot be used with ADGroup or Members | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

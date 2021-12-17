@@ -25,7 +25,9 @@
 | **ODBC** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
 | **DotNetFx** | Write | String | The path to the installer for this prerequisite (SP2016 only) | |
 | **DotNet472** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
+| **DotNet48** | Write | String | The path to the installer for this prerequisite (SP Subscription Edition only) | |
 | **MSVCRT141** | Write | String | The path to the installer for this prerequisite (SP2019 only) | |
+| **MSVCRT142** | Write | String | The path to the installer for this prerequisite (SP Subscription Edition only) | |
 | **Ensure** | Write | String | Present to install the prerequisites. Absent is currently not supported | `Present`, `Absent` |
 
 ## Description
@@ -103,7 +105,7 @@ Configuration Example
 
     node localhost
     {
-        SPInstallPrereqs InstallPrerequisites
+        SPInstallPrereqs 'InstallPrerequisitesOnline'
         {
             IsSingleInstance = "Yes"
             InstallerPath    = "C:\SPInstall\Prerequisiteinstaller.exe"
@@ -134,7 +136,7 @@ Configuration Example
 
     node localhost
     {
-        SPInstallPrereqs InstallPrerequisites
+        SPInstallPrereqs 'InstallPrerequisites2013'
         {
             IsSingleInstance  = "Yes"
             InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
@@ -159,7 +161,7 @@ Configuration Example
 ### Example 3
 
 
-This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
+This module will install the prerequisites for SharePoint 2016. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
 
@@ -177,7 +179,7 @@ Configuration Example
 
     node localhost
     {
-        SPInstallPrereqs InstallPrerequisites
+        SPInstallPrereqs 'InstallPrerequisites2016'
         {
             IsSingleInstance  = "Yes"
             InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
@@ -194,6 +196,82 @@ Configuration Example
             KB3092423         = "C:\SPInstall\prerequisiteinstallerfiles\AppFabric-KB3092423-x64-ENU.exe"
             ODBC              = "C:\SPInstall\prerequisiteinstallerfiles\msodbcsql.msi"
             DotNetFx          = "C:\SPInstall\prerequisiteinstallerfiles\NDP46-KB3045557-x86-x64-AllOS-ENU.exe"
+        }
+    }
+}
+```
+
+### Example 4
+
+
+This module will install the prerequisites for SharePoint 2019. This resource will run in
+offline mode, running all prerequisite installations from the specified paths.
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallPrereqs 'InstallPrerequisites2019'
+        {
+            IsSingleInstance  = "Yes"
+            InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
+            OnlineMode        = $false
+            SXSpath           = "C:\SPInstall\Windows2012r2-SXS"
+            AppFabric         = 'C:\SPInstall\prerequisiteinstallerfiles\WindowsServerAppFabricSetup_x64.exe'
+            DotNet472         = 'C:\SPInstall\prerequisiteinstallerfiles\NDP472-KB4054530-x86-x64-AllOS-ENU.exe'
+            KB3092423         = 'C:\SPInstall\prerequisiteinstallerfiles\AppFabric-KB3092423-x64-ENU.exe'
+            IDFX11            = 'C:\SPInstall\prerequisiteinstallerfiles\MicrosoftIdentityExtensions-64.msi'
+            MSIPCClient       = 'C:\SPInstall\prerequisiteinstallerfiles\setup_msipc_x64.exe'
+            MSVCRT11          = 'C:\SPInstall\prerequisiteinstallerfiles\vcredist_x64.exe'
+            MSVCRT141         = 'C:\SPInstall\prerequisiteinstallerfiles\vc_redist.x64.exe'
+            SQLNCli           = 'C:\SPInstall\prerequisiteinstallerfiles\sqlncli.msi'
+            Sync              = 'C:\SPInstall\prerequisiteinstallerfiles\Synchronization.msi'
+            WCFDataServices56 = 'C:\SPInstall\prerequisiteinstallerfiles\WcfDataServices.exe'
+        }
+    }
+}
+```
+
+### Example 5
+
+
+This module will install the prerequisites for SharePoint Subscription Edition. This resource will run in
+offline mode, running all prerequisite installations from the specified paths.
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPInstallPrereqs 'InstallPrerequisitesSPSE'
+        {
+            IsSingleInstance  = "Yes"
+            InstallerPath     = "C:\SPInstall\Prerequisiteinstaller.exe"
+            OnlineMode        = $false
+            SXSpath           = "C:\SPInstall\Windows2012r2-SXS"
+            DotNet48          = 'C:\SPInstall\ndp48-x86-x64-allos-enu.exe'
+            MSVCRT142         = 'C:\SPInstall\VC_redist.x64.exe'
         }
     }
 }

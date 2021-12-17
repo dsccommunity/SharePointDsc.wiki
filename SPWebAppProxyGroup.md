@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | URL of the web application | |
 | **ServiceAppProxyGroup** | Required | String | Name of the Service Application Proxy Group | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

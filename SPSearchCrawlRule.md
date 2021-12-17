@@ -12,7 +12,6 @@
 | **AuthenticationCredentials** | Write | PSCredential | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) | |
 | **CertificateName** | Write | String | The certificate used for this crawl rule (used for type CertificateRuleAccess) | |
 | **Ensure** | Write | String | Present if the crawl rule should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

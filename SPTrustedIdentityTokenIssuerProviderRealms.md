@@ -9,7 +9,6 @@
 | **ProviderRealmsToInclude** | Write | MSFT_SPProviderRealm[] | Realms to add. Realms not in this list will be left | |
 | **ProviderRealmsToExclude** | Write | MSFT_SPProviderRealm[] | Realms to remove. Realms not in this list will be left | |
 | **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPProviderRealm
 

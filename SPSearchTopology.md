@@ -12,7 +12,6 @@
 | **QueryProcessing** | Required | StringArray[] | A list of servers that will run the query processing component | |
 | **IndexPartition** | Required | StringArray[] | A list of servers that will host the first (0) index partition | |
 | **FirstPartitionDirectory** | Required | String | The local directory servers will use to store the first index partition | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

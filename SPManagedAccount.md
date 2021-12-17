@@ -10,7 +10,6 @@
 | **PreExpireDays** | Write | UInt32 | How many days before a password expires should it be changed | |
 | **Schedule** | Write | String | What is the schedule for the password reset | |
 | **Ensure** | Write | String | Present ensures managed account exists, absent ensures it is removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

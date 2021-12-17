@@ -17,7 +17,6 @@
 | **Force** | Write | Boolean | Set to true to run the set method on every call to this resource. Only has effect on SharePoint 2013 | |
 | **ConnectionType** | Write | String | The type of the connection - currently only Active Directory is supported | `ActiveDirectory`, `BusinessDataCatalog` |
 | **Ensure** | Write | String | Present if the connection should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

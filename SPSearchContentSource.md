@@ -18,7 +18,6 @@
 | **LOBSystemSet** | Write | StringArray[] | Line of Business System and System Instance names | |
 | **Ensure** | Write | String | Present if the source should exist, absent if it should not | `Present`, `Absent` |
 | **Force** | Write | Boolean | Specify true if DSC is allowed to delete and recreate a content source to apply the correct settings, otherwise false will just report errors if a change can not be applied. | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPSearchCrawlSchedule
 

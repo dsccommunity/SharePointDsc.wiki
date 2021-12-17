@@ -14,7 +14,6 @@
 | **DistributionGroupsEnabled** | Write | Boolean | Allow creation of distribution groups from within SharePoint | |
 | **ServerDisplayAddress** | Write | String | Email server display address 'mylist@example.com' | |
 | **DropFolder** | Write | String | Path to email drop folder if not using Automatic Settings | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

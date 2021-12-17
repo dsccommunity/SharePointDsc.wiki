@@ -8,7 +8,6 @@
 | **SPSiteUrl** | Key | String | The URL of the Site Collection to associate with the Workflow Service Proxy | |
 | **ScopeName** | Write | String | Specify scope name. If not specified SharePoint will use the default scope name 'SharePoint' | |
 | **AllowOAuthHttp** | Write | Boolean | Specify whether or not to allow connection to the Workflow Service over Http | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -7,7 +7,6 @@
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Ensure** | Write | String | Should a Project Server license be enabled or disabled | `Present`, `Absent` |
 | **ProductKey** | Write | String | What is the product key for Project Server | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

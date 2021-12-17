@@ -10,7 +10,6 @@
 | **DiscoverNewProperties** | Write | Boolean | Specifies that if there are unknown properties in this category, these new properties are discovered during a crawl. | |
 | **MapToContents** | Write | Boolean | Specifies that all crawled properties of type string are mapped to corresponding managed properties of this category. | |
 | **Ensure** | Write | String | Present if the result source should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

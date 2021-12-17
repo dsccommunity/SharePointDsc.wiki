@@ -11,7 +11,6 @@
 | **WarningSiteCount** | Write | UInt16 | Specify the site collection warning limit for the content database | |
 | **MaximumSiteCount** | Write | UInt16 | Specify the site collection maximum limit for the content database | |
 | **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 

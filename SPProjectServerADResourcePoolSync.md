@@ -8,7 +8,6 @@
 | **GroupNames** | Write | StringArray[] | The names of groups in the current domain to sync resources from | |
 | **Ensure** | Write | String | Should the resource sync process be present or absent for this site? | `Present`, `Absent` |
 | **AutoReactivateUsers** | Write | Boolean | Should inactive users found in sync be automatically reactiviated? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

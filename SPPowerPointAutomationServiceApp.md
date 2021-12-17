@@ -13,7 +13,6 @@
 | **WorkerProcessCount** | Write | UInt32 | Specifies the number of active instances of the conversion worker process on each back-end. This value must be less than the Windows Communication Foundation (WCF) connection limit for this computer. The default value is 3. | |
 | **WorkerTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process is given for any single conversion. The default is 300 seconds (5 minutes). | |
 | **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

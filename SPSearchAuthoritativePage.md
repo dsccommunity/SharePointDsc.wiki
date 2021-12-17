@@ -9,7 +9,6 @@
 | **Level** | Write | Real32 | Level of Authoratitive Page, values between 0.0 and 2.0 | |
 | **Action** | Write | String | The resource will either make the page authoritative or demoted based on this value | `Authoratative`, `Demoted` |
 | **Ensure** | Write | String | Ensure the Authoritative is Present or Absent | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -11,7 +11,6 @@
 | **CharacterSet** | Required | String | The character set to use on messages | |
 | **UseTLS** | Write | Boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) | |
 | **SMTPPort** | Write | UInt32 | The port which is used to connect to the SMTP server (SharePoint 2016 and 2019 only) | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

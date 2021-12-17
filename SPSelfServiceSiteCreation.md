@@ -17,7 +17,6 @@
 | **ManagedPath** | Write | String | Specifies the managed path in which site collections have to be created (SP2019 only) | |
 | **AlternateUrl** | Write | String | Specifies the URL of the web application in which site collections have to be created (SP2019 only) | |
 | **UserExperienceVersion** | Write | String | Specifies the if the site collection has to be created as modern or classic site (SP2019 only) | `Modern`, `Classic`, `Latest` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

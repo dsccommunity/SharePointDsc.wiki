@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Friendly Name used to reference this collection of log level settings | |
 | **SPLogLevelSetting** | Required | MSFT_SPLogLevelItem[] | Collection of SPLogLevelItems to set | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPLogLevelItem
 

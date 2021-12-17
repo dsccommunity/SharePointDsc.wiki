@@ -8,7 +8,6 @@
 | **Url** | Key | String | Source URI for the crawl mapping | |
 | **Target** | Required | String | Target URI for the crawl mapping | |
 | **Ensure** | Write | String | Ensure the crawl mapping is Present or Absent | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

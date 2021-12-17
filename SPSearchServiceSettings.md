@@ -8,7 +8,6 @@
 | **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | `Reduced`, `PartlyReduced`, `Maximum` |
 | **ContactEmail** | Write | String | Specifies the contact email used by the crawler | |
 | **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -11,7 +11,6 @@
 | **MaxSizeInGB** | Write | UInt16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
 | **MaxAgeInSeconds** | Write | UInt32 | The maximum age (in seconds) that a browser caches a blob | |
 | **FileTypes** | Write | String | Specify the file types that must be stored by the blob cache | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

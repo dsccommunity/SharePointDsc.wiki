@@ -15,7 +15,6 @@
 | **InternetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Internet zone. | |
 | **ExtranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Extranet zone. | |
 | **CustomSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Custom zone. | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPWebAppAuthenticationMode
 

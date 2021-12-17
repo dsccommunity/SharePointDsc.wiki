@@ -20,7 +20,6 @@
 | **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | `Username_CollisionError`, `Username_CollisionDomain`, `Domain_Username` |
 | **UpdateProxyGroup** | Write | Boolean | Specifies if an issue with Service App Proxy Groups should be automatically corrected (see wiki for more info). Default value is true. | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
@@ -33,8 +32,8 @@ This resource will provision an instance of the user profile service to the
 farm. It creates the required databases using the parameters that are passed
 in to it (although these are only used during the initial provisioning).
 
-The specified InstallAccount or PSDSCRunAsCredential cannot be the Farm Account.
-The resource will throw an error when it is.
+The specified PSDSCRunAsCredential cannot be the Farm Account. The resource
+will throw an error when it is.
 
 To allow successful provisioning, the farm account must be in the local
 administrators group, however it is not best practice to leave this account in

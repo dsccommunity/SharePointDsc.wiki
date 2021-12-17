@@ -7,7 +7,6 @@
 | **Name** | Key | String | The name of the service application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
 | **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run thsi resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -20,6 +19,11 @@ configure the Access Services 2010 Service Application.
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.
+
+**NOTE:**
+Since SharePoint Server Subscription Edition the Access Services 2010 does no longer
+exists. See [What's deprecated or removed from SharePoint Server 2019](https://docs.microsoft.com/en-us/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-2019#access-services-2010)
+for more info.
 
 ## Examples
 

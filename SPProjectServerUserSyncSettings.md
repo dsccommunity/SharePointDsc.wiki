@@ -8,7 +8,6 @@
 | **EnableProjectWebAppSync** | Required | Boolean | Enable Project Web App Sync | |
 | **EnableProjectSiteSync** | Required | Boolean | Enable Project Site Sync | |
 | **EnableProjectSiteSyncForSPTaskLists** | Required | Boolean | Enable Project Site Sync for SharePoint Task List Projects | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

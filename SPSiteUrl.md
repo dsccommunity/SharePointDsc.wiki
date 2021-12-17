@@ -9,7 +9,6 @@
 | **Internet** | Write | String | The URL of the Internet zone | |
 | **Extranet** | Write | String | The URL of the Extranet zone | |
 | **Custom** | Write | String | The URL of the Custom zone | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

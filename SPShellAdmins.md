@@ -11,7 +11,6 @@
 | **Databases** | Write | MSFT_SPDatabasePermissions[] | Shell Admin configuration of Databases | |
 | **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config | |
 | **ExcludeDatabases** | Write | StringArray[] | Specify all databases that must be excluded from AllDatabases | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPDatabasePermissions
 

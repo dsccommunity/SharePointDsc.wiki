@@ -19,7 +19,6 @@
 | **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
 | **ApplicationCredentialKey** | Write | PSCredential | Specifies the application credential key on the local server. Only supported for SP2019. | |
 | **SkipRegisterAsDistributedCacheHost** | Write | Boolean | Set to true to not register the server computer as a distributed cache host | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
 

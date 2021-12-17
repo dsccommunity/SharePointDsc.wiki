@@ -15,7 +15,6 @@
 | **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
 | **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
 | **RequestAccessEmail** | Write | String | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

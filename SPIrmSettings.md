@@ -8,7 +8,6 @@
 | **Ensure** | Write | String | Enable or Disable IRM on this farm | `Present`, `Absent` |
 | **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
 | **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

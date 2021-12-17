@@ -8,7 +8,6 @@
 | **CertificateThumbprint** | Write | String | Specifies the X.509 certificate of the trusted root authority, as a certificate thumbprint. | |
 | **CertificateFilePath** | Write | String | Specify the file path to the certificate if it is not stored in the local certificate store already. Private key should not be present. | |
 | **Ensure** | Write | String | Present ensures the trusted root authority exists, absent ensures it is removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

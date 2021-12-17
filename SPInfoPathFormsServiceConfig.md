@@ -20,7 +20,6 @@
 | **MaxUserActionsPerPostback** | Write | UInt16 | Maximum number of actions that can be triggered per postback | |
 | **ActiveSessionsTimeout** | Write | UInt16 | Timeout in minutes for active sessions | |
 | **MaxSizeOfUserFormState** | Write | UInt16 | Maximum size of user session data | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

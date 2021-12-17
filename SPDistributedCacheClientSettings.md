@@ -50,7 +50,6 @@
 | **DHSCMaxConnectionsToServer** | Write | UInt32 | Maximum number of connections to the Distributed Health Score Cache (SP2016 and above) | |
 | **DHSCRequestTimeout** | Write | UInt32 | Request timeout for the Distributed Health Score Cache (SP2016 and above) | |
 | **DHSCChannelOpenTimeOut** | Write | UInt32 | Channel timeout for the Distributed Health Score Cache (SP2016 and above) | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -25,7 +25,6 @@
 | **SelfServiceSiteCreationEnabled** | Write | Boolean | Should Self Service Site Creation be enabled | |
 | **PresenceEnabled** | Write | Boolean | Is Skype for Business presence enabled for this web app | |
 | **DefaultQuotaTemplate** | Write | String | What is the default quota template for this web app | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

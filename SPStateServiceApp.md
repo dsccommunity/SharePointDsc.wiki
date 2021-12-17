@@ -10,7 +10,6 @@
 | **DatabaseName** | Required | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the database server | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database (unlikely, unless using an Azure SQL Managed Instance)? | |
 
 ## Description

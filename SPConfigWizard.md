@@ -8,7 +8,6 @@
 | **Ensure** | Write | String | Present to run the Configuration Wizard. Absent is currently not supported | `Present`, `Absent` |
 | **DatabaseUpgradeDays** | Write | StringArray[] | Specify on which dates running the Configuration Wizard is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

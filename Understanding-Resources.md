@@ -35,6 +35,8 @@ The SharePointDsc module includes the following DSC resources
 |[SPBCSServiceApp](SPBCSServiceApp) | Distributed | - |
 |[SPBlobCacheSettings](SPBlobCacheSettings) | Specific | - |
 |[SPCacheAccounts](SPCacheAccounts) | Distributed | - |
+|[SPCertificate](SPCertificate) | Distributed | - |
+|[SPCertificateSettings](SPCertificate) | Distributed | - |
 |[SPConfigWizard](SPConfigWizard) | Utility | - |
 |[SPContentDatabase](SPContentDatabase) | Distributed | - |
 |[SPDatabaseAAG](SPDatabaseAAG) | Distributed | - |
@@ -66,6 +68,7 @@ The SharePointDsc module includes the following DSC resources
 |[SPMinRoleCompliance](SPMinRoleCompliance) | Utility | - |
 |[SPOAppPrincipalMgmtServiceAppProxy](SPOAppPrincipalMgmtServiceAppProxy) | Distributed | - |
 |[SPOfficeOnlineServerBinding](SPOfficeOnlineServerBinding) | Distributed | - |
+|[SPOfficeOnlineServerSupressionSettings](SPOfficeOnlineServerSupressionSettings) | Distributed | - |
 |[SPOutgoingEmailSettings](SPOutgoingEmailSettings) | Distributed | - |
 |[SPPasswordChangeSettings](SPPasswordChangeSettings) | Distributed | - |
 |[SPPerformancePointServiceApp](SPPerformancePointServiceApp) | Distributed | - |

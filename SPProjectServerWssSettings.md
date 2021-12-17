@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set WSS settings for | |
 | **CreateProjectSiteMode** | Required | String | How should new SharePoint sites be created? | `AutoCreate`, `UserChoice`, `DontCreate` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -17,10 +16,10 @@ This resource is used to control settings that relate to the SharePoint sites
 that are linked to projects in Project Server.
 
 NOTE:
-The account you use to run this resource (through either the InstallAccount
-or PsDscRunAsCredential properties) needs to have elevated rights to execute
-this resource. It is recommended to use the SharePoint Farm Account for this
-purpose to avoid receiving a "GeneralSecurityAccessDenied" error.
+The account you use to run this resource (through PsDscRunAsCredential
+properties) needs to have elevated rights to execute this resource. It
+is recommended to use the SharePoint Farm Account for this purpose to
+avoid receiving a "GeneralSecurityAccessDenied" error.
 
 ## Examples
 

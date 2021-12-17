@@ -11,7 +11,6 @@
 | **Enabled** | Write | Boolean | True enables the Usage Definition | |
 | **UsageDatabaseEnabled** | Write | Boolean | True enables logging to the Usage database(SP2016 and above only) | |
 | **Ensure** | Write | String | Present to configure the diagnostics provider | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

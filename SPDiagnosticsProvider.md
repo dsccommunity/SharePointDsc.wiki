@@ -9,7 +9,6 @@
 | **MaxTotalSizeInBytes** | Write | UInt64 | Sets the maximum retention size in bytes | |
 | **Enabled** | Write | Boolean | True enables the Diagnostics Provider | |
 | **Ensure** | Write | String | Present to configure the diagnostics provider | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

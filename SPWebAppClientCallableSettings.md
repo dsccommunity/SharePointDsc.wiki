@@ -17,7 +17,6 @@
 | **RequestUsageExecutionTimeThreshold** | Write | UInt32 | Sets the threshold in milliseconds for logging csom request usage data  | |
 | **EnableRequestUsage** | Write | Boolean | Sets a Boolean value that specifies whether to log usage data or not | |
 | **LogActionsIfHasRequestException** | Write | Boolean | Sets a Boolean value that specifies whether to log usage data when request has an exception or not | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPProxyLibraryEntry
 

@@ -8,7 +8,6 @@
 | **AGName** | Required | String | Name of the AlwaysOn group on the SQL server - this must already exist | |
 | **FileShare** | Write | String | The fileshare to use for the SQL backup when adding to the group | |
 | **Ensure** | Write | String | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

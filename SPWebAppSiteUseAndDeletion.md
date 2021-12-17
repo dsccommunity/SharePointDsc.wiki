@@ -9,7 +9,6 @@
 | **UnusedSiteNotificationPeriod** | Write | UInt32 | How many days should pass before a site is flagged as unused | |
 | **AutomaticallyDeleteUnusedSiteCollections** | Write | Boolean | Should unused site collection be automatically deleted | |
 | **UnusedSiteNotificationsBeforeDeletion** | Write | UInt32 | How many days before an unused site is deleted should an email be sent to the owner | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

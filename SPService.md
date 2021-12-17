@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the service instance to manage | |
 | **Ensure** | Write | String | Present to ensure the service runs in the farm, or absent to ensure it is stopped | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

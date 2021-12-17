@@ -11,7 +11,6 @@
 | **CounterInstance** | Write | String | Specifies the instance of the performance counter | |
 | **IsDescending** | Write | Boolean | Specifies that this counter is interpreted in descending order | |
 | **Ensure** | Write | String | Present if the throttling monitor should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

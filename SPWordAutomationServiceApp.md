@@ -25,7 +25,6 @@
 | **AddToDefault** | Write | Boolean | Should the service application be added to the default proxy group? | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -39,8 +38,7 @@ Service Application administration page are configurable using this resource.
 Important:
 When you specify Ensure=Present, the Application Pool and DatabaseName
 parameters are required. When you specify Ensure=Absent, no other parameters
-are allowed (with the exception of Name, InstallAccount or
-PsDscRunAsCredential).
+are allowed (with the exception of Name and PsDscRunAsCredential).
 
 The default value for the Ensure parameter is Present. When not specifying this
 parameter, the service application is provisioned.

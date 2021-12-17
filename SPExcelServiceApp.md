@@ -24,7 +24,6 @@
 | **WorkbookCache** | Write | String | Specifies the local file system location of the cache that is used to store workbooks that are used by Excel Services Application. | |
 | **WorkbookCacheSizeMax** | Write | UInt32 | Specifies the maximum allowable size, in megabytes, of an individual session. | |
 | **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ### MSFT_SPExcelFileLocation
 

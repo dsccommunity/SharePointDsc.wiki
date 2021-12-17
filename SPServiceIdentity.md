@@ -6,7 +6,6 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the service instance to manage | |
 | **ManagedAccount** | Required | String | The user name of a managed account, LocalService, LocalSystem or NetworkService that will be used to run the service | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

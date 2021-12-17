@@ -10,7 +10,6 @@
 | **RequestLimit** | Write | UInt32 | The RequestLimit setting for the crawl impact rule | |
 | **WaitTime** | Write | UInt32 | The WaitTime setting for the crawl impact rule | |
 | **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

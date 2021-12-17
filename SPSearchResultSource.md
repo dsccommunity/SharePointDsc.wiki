@@ -12,7 +12,6 @@
 | **ProviderType** | Required | String | The provider type to use for the result source | |
 | **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
 | **Ensure** | Write | String | Present if the result source should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

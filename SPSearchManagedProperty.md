@@ -20,7 +20,6 @@
 | **IncludeAllCrawledProperties** | Write | Boolean | Should the property be mapped to all crawled properties | |
 | **CrawledProperties** | Write | StringArray[] | List of crawled properties that the property is mapped with | |
 | **Ensure** | Write | String | Present if the source should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

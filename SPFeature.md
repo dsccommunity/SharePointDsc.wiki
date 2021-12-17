@@ -9,7 +9,6 @@
 | **Url** | Key | String | The URL to change the feature at | |
 | **Ensure** | Write | String | Present if the feature is to be enabled, Absent if it is to be disabled | `Present`, `Absent` |
 | **Version** | Write | String | The version of the feature to check against | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

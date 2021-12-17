@@ -7,7 +7,6 @@
 | **Name** | Key | String | The name of the Azure Access Control service application proxy | |
 | **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 | **MetadataServiceEndpointUri** | Required | String | Specifies the URL of the Azure Access Control Service's metadata document. | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

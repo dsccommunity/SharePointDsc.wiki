@@ -7,7 +7,6 @@
 | **UserProfileServiceAppName** | Key | String | The name of the user profile service for this sync instance | |
 | **Ensure** | Write | String | Present to ensure the service is running, absent to ensure it is not | `Present`, `Absent` |
 | **RunOnlyWhenWriteable** | Write | Boolean | Should the sync service only run when the user profile database is in a writeable state? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -18,8 +17,8 @@ This resource is responsible for ensuring that the user profile sync service
 has been provisioned (Ensure = "Present") or is not running (Ensure =
 "Absent") on the current server.
 
-The specified InstallAccount or PSDSCRunAsCredential cannot be the Farm Account.
-The resource will throw an error when it is.
+The specified PSDSCRunAsCredential cannot be the Farm Account. The resource
+will throw an error when it is.
 
 To allow successful provisioning, the farm account must be in the local
 administrators group, however it is not best practice to leave this account in

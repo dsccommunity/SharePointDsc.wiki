@@ -10,7 +10,6 @@
 | **MimeType** | Write | String | The mime type of the file type | |
 | **Enabled** | Write | Boolean | The state of the file type | |
 | **Ensure** | Write | String | Present if the file type should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

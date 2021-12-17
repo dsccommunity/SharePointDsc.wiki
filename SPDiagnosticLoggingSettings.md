@@ -23,7 +23,6 @@
 | **ScriptErrorReportingDelay** | Write | UInt32 | What delay will be set before script error reporting is triggered | |
 | **ScriptErrorReportingEnabled** | Write | Boolean | Is script error reporting enabled in this farm | |
 | **ScriptErrorReportingRequireAuth** | Write | Boolean | Require users to be authenticated to allow script errors to be reported | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

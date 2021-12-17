@@ -7,7 +7,6 @@
 | **ServiceAppProxyGroup** | Key | String | Specifies the Service Application Proxy Group for which to configure the defaults. Use 'default' or the name of the proxy group. | |
 | **DefaultSiteCollectionProxyName** | Required | String | The name of the managed metadata service application proxy used as default column terms set | |
 | **DefaultKeywordProxyName** | Required | String | The name of the managed metadata service application proxy used as default keyword terms set | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

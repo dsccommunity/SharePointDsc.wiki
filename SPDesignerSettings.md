@@ -13,7 +13,6 @@
 | **AllowCreateDeclarativeWorkflow** | Write | Boolean | Allow users to create declarative workflows with SharePoint Designer | |
 | **AllowSavePublishDeclarativeWorkflow** | Write | Boolean | Allow users to save and re-publish declarative workflows with SharePoint Designer | |
 | **AllowSaveDeclarativeWorkflowAsTemplate** | Write | Boolean | Allow users to save declarative workflows as a template from SharePoint Designer | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
@@ -29,13 +28,6 @@ Designer to connect to the farm.
 Settings can be applied against an entire web application, or a specific site
 collection. Use the "SettingsScope" property to set it to either
 "WebApplication" or "SiteCollection" to define which you are targetting.
-
-Known issue:
-When using PowerShell v4 or PowerShell v5 with the InstallAccount switch
-(instead of PsDscRunAsCredential), you cannot use the SettingsScope
-"SiteCollection". Due to an issue with Remote PowerShell and SharePoint,
-changing the Site Collection settings results in an Access Denied error.
-Consider implementing PowerShell v5 and switching to the PsDscRunAsCredential
 
 ## Examples
 

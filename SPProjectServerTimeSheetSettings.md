@@ -24,7 +24,6 @@
 | **SingleEntryMode** | Write | Boolean | Enable single entry mode? | |
 | **DefaultTrackingMode** | Write | String | What is the default tracking mode for tasks? | `PercentComplete`, `ActualDoneAndRemaining`, `HoursPerPeriod`, `FreeForm` |
 | **ForceTrackingModeForAllProjects** | Write | Boolean | Force project managers to use the specified tracking mode for each project? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

@@ -9,7 +9,6 @@
 | **EntityType** | Key | String | What type of entity are you setting permissions for? | `User`, `Group` |
 | **AllowPermissions** | Write | StringArray[] | What permissions should be allowed for this entity? | |
 | **DenyPermissions** | Write | StringArray[] | What permissions should be denied for this entity? | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

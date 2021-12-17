@@ -16,7 +16,6 @@
 | **Languages** | Write | UInt32Array[] | The LCIDs of the working languages (only set when the app is provisioned) | |
 | **ContentTypePushdownEnabled** | Write | Boolean | Specifies that existing instances of changed content types in subsites and libraries will be updated. | |
 | **ContentTypeSyndicationEnabled** | Write | Boolean | Specifies that this connection will provide access to the content types that are associated with the managed metadata service application. | |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 

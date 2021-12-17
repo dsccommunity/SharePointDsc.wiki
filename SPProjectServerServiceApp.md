@@ -8,7 +8,6 @@
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
 | **ProxyName** | Write | String | The name of the Project Server Service Application Proxy | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

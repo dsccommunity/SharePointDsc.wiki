@@ -7,7 +7,6 @@
 | **Name** | Key | String | The name of application pool | |
 | **ServiceAccount** | Required | String | The name of the managed account to run this service account as | |
 | **Ensure** | Write | String | Present if the service app pool should exist, absent if it should not | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

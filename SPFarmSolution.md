@@ -11,7 +11,6 @@
 | **Version** | Write | String | The version of the package that is being modified | |
 | **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm | |
 | **SolutionLevel** | Write | String | What compatability level should the WSP be deployed as? | `14`, `15`, `All` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 

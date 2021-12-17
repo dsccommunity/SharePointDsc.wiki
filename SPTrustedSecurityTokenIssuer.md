@@ -13,7 +13,6 @@
 | **MetadataEndPoint** | Write | String | URL that SharePoint will reach to download the JSON metadata file of the issuer | |
 | **IsTrustBroker** | Write | Boolean | Specifies whether the trust is established with a self-issuer partner app | |
 | **Ensure** | Write | String | Present if the SPTrustedSecurityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
-| **InstallAccount** | Write | PSCredential | POWERSHELL 4 ONLY: The account to run this resource as, use PsDscRunAsCredential if using PowerShell 5 | |
 
 ## Description
 
