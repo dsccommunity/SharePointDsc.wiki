@@ -58,9 +58,9 @@ With over 100 resources in our module, we want to keep the documentation work li
 
 With these items in place, we can dynamically generate the help files for PowerShell as well as this wiki.
 
-## Testing against SharePoint Server 2013, SharePoint Server 2016 and SharePoint Server 2019
+## Testing against SharePoint Server 2013, 2016, 2019 and Subscription Edition
 
-SharePointDsc is designed to work correctly against the Server 2013, 2016 and 2019 versions of the product. The automated unit tests that are run in SharePointDsc will execute against all versions of the product using the stub modules we include in the unit tests directory.
+SharePointDsc is designed to work correctly against the Server 2013, 2016, 2019 and Subscription Edition versions of the product. The automated unit tests that are run in SharePointDsc will execute against all versions of the product using the stub modules we include in the unit tests directory.
 
 Where a resource applies to only a specific version (such as [SPUserProfileSyncService](https://github.com/dsccommunity/SharePointDsc/blob/master/SharePointDsc/DSCResources/MSFT_SPUserProfileSyncService/MSFT_SPUserProfileSyncService.psm1)) the code should throw meaningful errors to indicate that it should not be used with the installed version of the product.
 
@@ -93,6 +93,8 @@ Since the log is very big, a quick way to see which tests failed is to click "Vi
 
 All DSC Resource Kit modules are using [Pester](https://github.com/pester/Pester) to perform Unit tests on the code. Pester is also able to calculate the code coverage off all tests. Check out the training section below if you want to learn more about Pester.
 
+**_IMPORTANT: Make sure you run the below commands using Windows PowerShell v5.1. Running unit tests might work on PowerShell v7, but this hasn't been tested yet (because SharePoint itself requires Windows PowerShell v5.1, but testing PowerShell v7 is on the roadmap)._**
+
 You can run all tests by performing these steps:
 * Open PowerShell
 * Browse to the local clone folder (e.g. c:\src\SharePointDsc)
@@ -108,6 +110,10 @@ This executes all tests for SharePoint 2013 on the code. This can take several h
 **SharePoint 2019**
 ```PowerShell
  .\build.ps1 -Tasks test -PesterScript @(@{ Path = '<module_path>/Tests/Unit'; Parameters = @{SharePointCmdletModule = '<module_path>/Tests/Unit/Stubs/SharePoint/16.0.10337.12109/Microsoft.SharePoint.PowerShell.psm1' }})
+```
+**SharePoint Subscription Edition**
+```PowerShell
+ .\build.ps1 -Tasks test -PesterScript @(@{ Path = '<module_path>/Tests/Unit'; Parameters = @{SharePointCmdletModule = '<module_path>/Tests/Unit/Stubs/SharePoint/16.0.14326.20450/SharePointServer.psm1' }})
 ```
 
 We are also checking for compliance to the [coding style guide and other generic tests](https://github.com/PowerShell/DscResource.Tests#dsc-resource-common-meta-tests). You can run these tests locally by executing the following steps:
@@ -125,28 +131,53 @@ To run an individual Pester test, run the ps1 file of the resource. That will ru
 * Run the following commands:
   ```PowerShell
   $resource = "SPSite"
-  .\Tests\Unit\SharePointDsc.$resource.Tests.ps1
+  .\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1
   ```
 
 * If you want to run the tests for SharePoint 2016, run the following commands (Replace the module_path tag with the correct value for your environment):
   ```PowerShell
   $resource = "SPSite"
   $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  .\Tests\Unit\SharePointDsc.$resource.Tests.ps1 -SharePointCmdletModule $path16
+  .\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1 -SharePointCmdletModule $path16
   ```
+  **Change the $path16 variable to the correct path for SharePoint 2019 or Subscription Edition**
 
 * If you want to check the code coverage and see which lines are not yet covered, run the following commands for SharePoint 2013:
   ```PowerShell
-  $resource = "SPSite"
-  Invoke-Pester .\Tests\Unit\SharePointDsc.$resource.Tests.ps1 -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
+  $modulePath = '<module_path>' # e.g. C:\src\SharePointDsc
+  $resource = '<resource_name>' # e.g. SPSite
+  
+  cd $modulePath
+  .\build.ps1 -Tasks Build
+
+  $testPath = Join-Path -Path $modulePath -ChildPath ".\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1"
+  $compiledModulePath = Split-Path -Path (Get-Module SharePointDsc).Path
+  $resourcePath = Join-Path -Path $compiledModulePath -ChildPath "\DSCResources\MSFT_$resource\MSFT_$resource.psm1"
+  Invoke-Pester $testPath -CodeCoverage $resourcePath
   ```
 
 * If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your environment):
   ```PowerShell
-  $resource = "SPSite"
-  $path15 = "<module_path>\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1"
-  $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  Invoke-Pester -Script @(@{ Path =  ".\Tests\Unit\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path15 } },@{ Path =  ".\SharePointDsc.$resource.Tests.ps1"; Parameters = @{SharePointCmdletModule = $path16 } }) -CodeCoverage <module_path>\Modules\SharePointDsc\DSCResources\MSFT_$resource\MSFT_$resource.psm1
+  $modulePath = '<module_path>' # e.g. C:\src\SharePointDsc
+  $resource = '<resource_name>' # e.g. SPSite
+  
+  cd $modulePath
+  .\build.ps1 -Tasks Build
+  
+  $path15 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1'
+  $path16 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1'
+  $path19 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.10337.12109\Microsoft.SharePoint.PowerShell.psm1'
+  $pathSE = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.14326.20450\SharePointServer.psm1'
+  
+  $testPath = Join-Path -Path $modulePath -ChildPath ".\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1"
+  $compiledModulePath = Split-Path -Path (Get-Module SharePointDsc).Path
+  $resourcePath = Join-Path -Path $compiledModulePath -ChildPath "\DSCResources\MSFT_$resource\MSFT_$resource.psm1"
+  Invoke-Pester -Script @(
+      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path15 } },
+      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path16 } },
+      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path19 } },
+      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $pathSE } }
+  ) -CodeCoverage $resourcePath
   ```
 
 **NOTE:** Make sure you have version 4.10.1 of Pester. Update the module from the PowerShell Gallery by running the command `Install-Module Pester -RequiredVersion 4.10.1 -Force`
