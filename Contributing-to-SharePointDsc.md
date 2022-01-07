@@ -93,7 +93,9 @@ Since the log is very big, a quick way to see which tests failed is to click "Vi
 
 All DSC Resource Kit modules are using [Pester](https://github.com/pester/Pester) to perform Unit tests on the code. Pester is also able to calculate the code coverage off all tests. Check out the training section below if you want to learn more about Pester.
 
-**_IMPORTANT: Make sure you run the below commands using Windows PowerShell v5.1. Running unit tests might work on PowerShell v7, but this hasn't been tested yet (because SharePoint itself requires Windows PowerShell v5.1, but testing PowerShell v7 is on the roadmap)._**
+> _**IMPORTANT**: Make sure you run the below commands:_
+> * _Using Windows PowerShell v5.1. Running unit tests might work on PowerShell v7, but this hasn't been tested yet (because SharePoint itself requires Windows PowerShell v5.1). Testing running unit tests with PowerShell v7 is on the roadmap._
+> * _In an elevated PowerShell session. The code will throw a lot of errors when you don't!_
 
 You can run all tests by performing these steps:
 * Open PowerShell
@@ -124,61 +126,30 @@ We are also checking for compliance to the [coding style guide and other generic
 This executes all HQRM tests on the code.
 
 ## Test single resource
-To run an individual Pester test, run the ps1 file of the resource. That will run the tests for SP2013:
-* Open PowerShell
-* Browse to the local clone folder
-* Build the module by running `.\build.ps1 -Tasks Build`
-* Run the following commands:
-  ```PowerShell
-  $resource = "SPSite"
-  .\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1
-  ```
+To run an individual Pester test, run the following script (update the first two lines with the correct values):
+```PowerShell
+$modulePath = '<module_path>' # e.g. C:\src\SharePointDsc
+$resource = '<resource_name>' # e.g. SPSite
 
-* If you want to run the tests for SharePoint 2016, run the following commands (Replace the module_path tag with the correct value for your environment):
-  ```PowerShell
-  $resource = "SPSite"
-  $path16 = "<module_path>\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1"
-  .\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1 -SharePointCmdletModule $path16
-  ```
-  **Change the $path16 variable to the correct path for SharePoint 2019 or Subscription Edition**
+cd $modulePath
+.\build.ps1 -Tasks Build
 
-* If you want to check the code coverage and see which lines are not yet covered, run the following commands for SharePoint 2013:
-  ```PowerShell
-  $modulePath = '<module_path>' # e.g. C:\src\SharePointDsc
-  $resource = '<resource_name>' # e.g. SPSite
-  
-  cd $modulePath
-  .\build.ps1 -Tasks Build
+$path15 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1'
+$path16 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1'
+$path19 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.10337.12109\Microsoft.SharePoint.PowerShell.psm1'
+$pathSE = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.14326.20450\SharePointServer.psm1'
 
-  $testPath = Join-Path -Path $modulePath -ChildPath ".\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1"
-  $compiledModulePath = Split-Path -Path (Get-Module SharePointDsc).Path
-  $resourcePath = Join-Path -Path $compiledModulePath -ChildPath "\DSCResources\MSFT_$resource\MSFT_$resource.psm1"
-  Invoke-Pester $testPath -CodeCoverage $resourcePath
-  ```
-
-* If you want to check the code coverage and see which lines are not yet covered for all versions of SharePoint, run the following commands (Replace the module_path tag with the correct value for your environment):
-  ```PowerShell
-  $modulePath = '<module_path>' # e.g. C:\src\SharePointDsc
-  $resource = '<resource_name>' # e.g. SPSite
-  
-  cd $modulePath
-  .\build.ps1 -Tasks Build
-  
-  $path15 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\15.0.4805.1000\Microsoft.SharePoint.PowerShell.psm1'
-  $path16 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.4456.1000\Microsoft.SharePoint.PowerShell.psm1'
-  $path19 = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.10337.12109\Microsoft.SharePoint.PowerShell.psm1'
-  $pathSE = Join-Path -Path $modulePath -ChildPath '\Tests\Unit\Stubs\SharePoint\16.0.14326.20450\SharePointServer.psm1'
-  
-  $testPath = Join-Path -Path $modulePath -ChildPath ".\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1"
-  $compiledModulePath = Split-Path -Path (Get-Module SharePointDsc).Path
-  $resourcePath = Join-Path -Path $compiledModulePath -ChildPath "\DSCResources\MSFT_$resource\MSFT_$resource.psm1"
-  Invoke-Pester -Script @(
-      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path15 } },
-      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path16 } },
-      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path19 } },
-      @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $pathSE } }
-  ) -CodeCoverage $resourcePath
-  ```
+$testPath = Join-Path -Path $modulePath -ChildPath ".\Tests\Unit\SharePointDsc\SharePointDsc.$resource.Tests.ps1"
+$compiledModulePath = Split-Path -Path (Get-Module SharePointDsc).Path
+$resourcePath = Join-Path -Path $compiledModulePath -ChildPath "\DSCResources\MSFT_$resource\MSFT_$resource.psm1"
+Invoke-Pester -Script @(
+    @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path15 } },
+    @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path16 } },
+    @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $path19 } },
+    @{ Path = $testPath; Parameters = @{SharePointCmdletModule = $pathSE } }
+) -CodeCoverage $resourcePath
+```
+This will run the unit tests for all four SharePoint versions **and** will calculate code coverage of the unit tests across these versions.
 
 **NOTE:** Make sure you have version 4.10.1 of Pester. Update the module from the PowerShell Gallery by running the command `Install-Module Pester -RequiredVersion 4.10.1 -Force`
 
