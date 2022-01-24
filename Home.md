@@ -25,14 +25,11 @@ SharePointDsc currently supports:
 - SharePoint Server 2013 with Service Pack 1 (or a higher update level) installed, running on Windows Server 2008 R2, Windows Server 2012 or Windows Server 2012 R2.
 - SharePoint Server 2016 RTM (or higher) running on either Windows Server 2012 R2 or Windows Server 2019.
 - SharePoint Server 2019 RTM (or higher) running on either Windows Server 2016 or Windows Server 2019.
+- SharePoint Server Subscription Edition RTM (or higher) running on either Windows Server 2019 or Windows Server 2022.
 
  > For SharePoint 2013 to ensure correct provisioning of the User Profile Service and the User Profile Sync Service, the [February 2015 Cumulative Update](https://support.microsoft.com/en-us/kb/2920804) is also required. If you are installing SharePoint via the DSC resources, you can [slipstream it in to the update directory](http://www.toddklindt.com/blog/Lists/Posts/Post.aspx?ID=403) so it is applied during the initial installation.
 
 > SharePoint Foundation is not supported.
-
-### Preview version with support for SharePoint Server Subscription Edition
-
-We have created a Preview version of SharePointDsc which has support for the new [SharePoint Server Subscription Edition](https://aka.ms/SharePoint/SPSE). This Preview module is not available via the PowerShell Gallery, but can be found [here](SharePointDsc_v5.0_SPSE-PublicPreview.zip).
 
 ## Known Issues
 There are some known issues (and their solutions/workarounds) with SharePointDsc or PowerShell:
