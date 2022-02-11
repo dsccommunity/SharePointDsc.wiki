@@ -9,6 +9,7 @@
 | **ActiveDirectoryCustomQuery** | Write | String | Sets the custom query that is sent to Active Directory | |
 | **ActiveDirectorySearchTimeout** | Write | UInt16 | Sets the time-out in seconds when a query is issued to Active Directory | |
 | **OnlySearchWithinSiteCollection** | Write | Boolean | Specifies whether to search only the current site collection | |
+| **PeopleEditorOnlyResolveWithinSiteCollection** | Write | Boolean | Specifies whether to check the user against the existing site collection users | |
 | **SearchActiveDirectoryDomains** | Write | MSFT_SPWebAppPPSearchDomain[] | List of all domains/forests that must be searched | |
 
 ### MSFT_SPWebAppPPSearchDomain

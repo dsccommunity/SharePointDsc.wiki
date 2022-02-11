@@ -161,7 +161,7 @@ Configuration Example
 ### Example 3
 
 
-This module will install the prerequisites for SharePoint 2016. This resource will run in
+This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
 
@@ -204,7 +204,7 @@ Configuration Example
 ### Example 4
 
 
-This module will install the prerequisites for SharePoint 2019. This resource will run in
+This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
 
@@ -246,7 +246,7 @@ Configuration Example
 ### Example 5
 
 
-This module will install the prerequisites for SharePoint Subscription Edition. This resource will run in
+This module will install the prerequisites for SharePoint 2016/2019. This resource will run in
 offline mode, running all prerequisite installations from the specified paths.
 
 

@@ -6,8 +6,12 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
 | **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
-| **Realm** | Required | String | Default Realm that is passed to identity provider | |
-| **SignInUrl** | Required | String | URL of the identity provider where user is redirected to for authentication | |
+| **Realm** | Write | String | Default Realm that is passed to identity provider | |
+| **SignInUrl** | Write | String | URL of the identity provider where user is redirected to for authentication | |
+| **RegisteredIssuerName** | Write | String | Required for OIDC trust: Specify the identity of the issuer | |
+| **AuthorizationEndPointUri** | Write | String | Required for OIDC trust: specify the sign-in URL of the issuer | |
+| **DefaultClientIdentifier** | Write | String | Required for OIDC trust: specify the client identifier of the issuer | |
+| **SignOutUrl** | Write | String | Required for OIDC trust: specify the sign-out URL of the issuer | |
 | **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
 | **ClaimsMappings** | Required | MSFT_SPClaimTypeMapping[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping | |
 | **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
@@ -35,6 +39,12 @@
 This resource is used to create or remove SPTrustedIdentityTokenIssuer in a
 SharePoint farm.
 
+In SharePoint 2013 / 2016 / 2019, it can only be a SAML trust.
+In SharePoint Subscription, it can be a SAML trust or an OIDC trust.
+
+For a SAML trust, the specific mandatory parameters are Realm, SignInUrl, 
+and either SigningCertificateThumbPrint or SigningCertificateFilePath.
+
 Either parameter SigningCertificateThumbPrint or SigningCertificateFilePath
 must be set. If specifying both SigningCertificateThumbPrint and
 SigningCertificateFilePath, the certificate thumbprint will be verified
@@ -49,6 +59,9 @@ certiificate store because SharePoint does not accept it.
 
 The SigningCertificateFilePath must be the file path to the public key of
 the signing certificate.
+
+For an OIDC trust, the specific mandatory parameters are RegisteredIssuerName, 
+AuthorizationEndPointUri, DefaultClientIdentifier and SignOutUrl.
 
 The ClaimsMappings property is an array of MSFT_SPClaimTypeMapping to use
 with cmdlet New-SPClaimTypeMapping. Each MSFT_SPClaimTypeMapping requires
