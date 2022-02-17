@@ -1,6 +1,6 @@
 # Welcome to the SharePointDsc wiki
 
-SharePointDsc v5.1.0-preview0004
+SharePointDsc v5.1.0-preview0005
 
 Here you will find all the information you need to make use of the SharePoint DSC resources, including details of the resources that are available, current capabilities and known issues, and information to help plan a DSC based implementation of SharePoint.
 
