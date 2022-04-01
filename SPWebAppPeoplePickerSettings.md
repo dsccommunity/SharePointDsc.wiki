@@ -21,6 +21,8 @@
 | **FQDN** | Required | String | FQDN of the domain or forest | |
 | **IsForest** | Required | Boolean | Is the FQDN a forest? | |
 | **AccessAccount** | Write | PSCredential | Specifies the credentials to use to connect to the specified domain or forest | |
+| **CustomFilter** | Write | String | Sets a customized query filter to send to Active Directory | |
+| **ShortDomainName** | Write | String | NetBIOS name of the domain or forest | |
 
 ## Description
 
@@ -39,6 +41,11 @@ queried before you can configure the SearchActiveDirectoryDomains.
 The encryption key must be set on every front-end web server in the farm
 on which SharePoint is installed:
 https://technet.microsoft.com/en-us/library/gg602075(v=office.15).aspx#section3
+
+Due to a SharePoint API limitation a password missmatch cannot be detected. 
+To update the password after the initial add to the SearchActiveDirectoryDomains 
+the `SPPeoplePickerSearchActiveDirectoryDomain` has to be removed from the SearchActiveDirectoryDomains or
+the the password needs to be updated with the `SetPassword(SecureString)` Method directly.
 
 ## Examples
 
@@ -74,10 +81,13 @@ Configuration Example
             ActiveDirectorySearchTimeout   = 30
             OnlySearchWithinSiteCollection = $false
             SearchActiveDirectoryDomains   = @(
-                MSFT_SPWebAppPPSearchDomain {
-                    FQDN          = "contoso.com"
-                    IsForest      = $false
-                    AccessAccount = $AccessAccount
+                MSFT_SPWebAppPPSearchDomain
+                {
+                    FQDN            = "contoso.com"
+                    IsForest        = $false
+                    AccessAccount   = $AccessAccount
+                    CustomFilter    = '(company=Contoso)'
+                    ShortDomainName = 'CONTOSO'
                 }
             )
             PsDscRunAsCredential           = $SetupAccount
