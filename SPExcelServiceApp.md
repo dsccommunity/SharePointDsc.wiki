@@ -18,7 +18,7 @@
 | **SessionsPerUserMax** | Write | UInt32 | Specifies the maximum number of sessions allowed for a user. | |
 | **SiteCollectionAnonymousSessionsMax** | Write | UInt32 | Specifies the maximum number of anonymous sessions allowed per site collection. | |
 | **TerminateProcessOnAccessViolation** | Write | Boolean | Terminates Excel Services Application when an access violation occurs in the process. | |
-| **ThrottleAccessViolationsPerSiteCollection** | Write | UInt32 | Specifies that if a workbook causes an access violation error on Excel Services Application, all files originating from that workbook’s site collection are blocked from loading for the specified period (in seconds). | |
+| **ThrottleAccessViolationsPerSiteCollection** | Write | UInt32 | Specifies that if a workbook causes an access violation error on Excel Services Application, all files originating from that workbookâs site collection are blocked from loading for the specified period (in seconds). | |
 | **UnattendedAccountApplicationId** | Write | String | Specifies that the application ID that is used to look up the unattended service account credentials from the secure storage service that is specified by the UnattendedAccountSecureServiceAppName parameter. | |
 | **UnusedObjectAgeMax** | Write | SInt32 | Specifies the maximum amount of time, in minutes, that objects not currently used in a session are kept in the memory cache. | |
 | **WorkbookCache** | Write | String | Specifies the local file system location of the cache that is used to store workbooks that are used by Excel Services Application. | |
