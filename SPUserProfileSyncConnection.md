@@ -1,22 +1,20 @@
-# SPUserProfileSyncConnection
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the connection | |
-| **Forest** | Required | String | The name of the AD forest to read from | |
-| **UserProfileService** | Required | String | The name of the user profile service that this connection is attached to | |
 | **ConnectionCredentials** | Required | PSCredential | The credentials to connect to Active Directory with | |
+| **Forest** | Required | String | The name of the AD forest to read from | |
 | **IncludedOUs** | Required | StringArray[] | A list of the OUs to import users from. For SharePoint 2016/2019 existing OUs will not be removed if not included in this list. Use ExludedOUs for removing OUs in SharePoint 2016/2019 | |
-| **ExcludedOUs** | Write | StringArray[] | A list of the OUs to ignore users from. For SharePoint 2016/2019 matching existing OUs to include are removed. | |
-| **Server** | Write | String | The specific AD server to connect to | |
-| **Port** | Write | UInt32 | The specific port to connect to | |
-| **UseSSL** | Write | Boolean | Should SSL be used for the connection | |
-| **UseDisabledFilter** | Write | Boolean | Should disabled accounts be filtered | |
-| **Force** | Write | Boolean | Set to true to run the set method on every call to this resource. Only has effect on SharePoint 2013 | |
+| **UserProfileService** | Required | String | The name of the user profile service that this connection is attached to | |
 | **ConnectionType** | Write | String | The type of the connection - currently only Active Directory is supported | `ActiveDirectory`, `BusinessDataCatalog` |
 | **Ensure** | Write | String | Present if the connection should exist, absent if it should not | `Present`, `Absent` |
+| **ExcludedOUs** | Write | StringArray[] | A list of the OUs to ignore users from. For SharePoint 2016/2019 matching existing OUs to include are removed. | |
+| **Force** | Write | Boolean | Set to true to run the set method on every call to this resource. Only has effect on SharePoint 2013 | |
+| **Port** | Write | UInt32 | The specific port to connect to | |
+| **Server** | Write | String | The specific AD server to connect to | |
+| **UseDisabledFilter** | Write | Boolean | Should disabled accounts be filtered | |
+| **UseSSL** | Write | Boolean | Should SSL be used for the connection | |
 
 ## Description
 
@@ -79,4 +77,5 @@ Configuration Example
     }
 }
 ```
+
 

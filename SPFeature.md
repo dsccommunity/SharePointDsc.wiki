@@ -1,12 +1,10 @@
-# SPFeature
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the feature | |
-| **FeatureScope** | Required | String | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site | `Farm`, `WebApplication`, `Site`, `Web` |
 | **Url** | Key | String | The URL to change the feature at | |
+| **FeatureScope** | Required | String | The scope to change the feature at - Farm, WebApplication, SiteCollection or Site | `Farm`, `WebApplication`, `Site`, `Web` |
 | **Ensure** | Write | String | Present if the feature is to be enabled, Absent if it is to be disabled | `Present`, `Absent` |
 | **Version** | Write | String | The version of the feature to check against | |
 
@@ -89,4 +87,5 @@ This example shows how to disable a site collection scoped feature
         }
     }
 ```
+
 

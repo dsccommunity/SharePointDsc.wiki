@@ -1,13 +1,11 @@
-# SPIrmSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Ensure** | Write | String | Enable or Disable IRM on this farm | `Present`, `Absent` |
-| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
 | **RMSserver** | Write | String | Use the specified RMS server, must provide in URL format | |
+| **UseADRMS** | Write | Boolean | Use the RMS server published in this farm's Active Directory | |
 
 ## Description
 
@@ -52,4 +50,5 @@ Configuration Example
     }
 }
 ```
+
 

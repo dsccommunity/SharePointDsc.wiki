@@ -1,5 +1,3 @@
-# SPPasswordChangeSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,8 +5,8 @@
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **MailAddress** | Required | String | The email address to send notifications of password changes to | |
 | **DaysBeforeExpiry** | Write | UInt32 | The number of days before password expiry to send send emails | |
-| **PasswordChangeWaitTimeSeconds** | Write | UInt32 | The duration that a password reset will wait for before it times out | |
 | **NumberOfRetries** | Write | UInt32 | How many retries if the password change fails | |
+| **PasswordChangeWaitTimeSeconds** | Write | UInt32 | The duration that a password reset will wait for before it times out | |
 
 ## Description
 
@@ -55,4 +53,5 @@ Configuration Example
     }
 }
 ```
+
 

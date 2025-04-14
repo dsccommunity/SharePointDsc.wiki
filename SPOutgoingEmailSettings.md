@@ -1,16 +1,14 @@
-# SPOutgoingEmailSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application. If you want to set the global settings use the Central Admin URL | |
-| **SMTPServer** | Required | String | The SMTP server for outgoing mail | |
+| **CharacterSet** | Required | String | The character set to use on messages | |
 | **FromAddress** | Required | String | The from address to put on messages | |
 | **ReplyToAddress** | Required | String | The email address that replies should be directed to | |
-| **CharacterSet** | Required | String | The character set to use on messages | |
-| **UseTLS** | Write | Boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) | |
+| **SMTPServer** | Required | String | The SMTP server for outgoing mail | |
 | **SMTPPort** | Write | UInt32 | The port which is used to connect to the SMTP server (SharePoint 2016 and 2019 only) | |
+| **UseTLS** | Write | Boolean | Use TLS when connecting to the SMTP server (SharePoint 2016 and 2019 only) | |
 
 ## Description
 
@@ -92,4 +90,5 @@ Configuration Example
     }
 }
 ```
+
 

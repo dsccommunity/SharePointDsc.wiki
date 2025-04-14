@@ -1,13 +1,11 @@
-# SPSitePropertyBag
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | String | The URL of the site collection | |
 | **Key** | Key | String | The key of the SPSite property | |
-| **Value** | Write | String | Value of the SPSite property | |
+| **Url** | Key | String | The URL of the site collection | |
 | **Ensure** | Write | String | Set to present to ensure the SPSite property exists, or absent to ensure it is removed | `Present`, `Absent` |
+| **Value** | Write | String | Value of the SPSite property | |
 
 ## Description
 
@@ -85,4 +83,5 @@ Configuration Example
     }
 }
 ```
+
 

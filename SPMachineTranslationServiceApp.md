@@ -1,17 +1,15 @@
-# SPMachineTranslationServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Specifies the name of the service application. | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **ApplicationPool** | Required | String | Specifies the application pool to use with the service application. | |
 | **DatabaseName** | Required | String | Specifies the name of the database for the service application. | |
 | **DatabaseServer** | Required | String | Specifies the name of the database server for the service application. | |
-| **ApplicationPool** | Required | String | Specifies the application pool to use with the service application. | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ## Description
 
@@ -95,4 +93,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,12 +1,10 @@
-# SPManagedMetaDataServiceAppDefault
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ServiceAppProxyGroup** | Key | String | Specifies the Service Application Proxy Group for which to configure the defaults. Use 'default' or the name of the proxy group. | |
-| **DefaultSiteCollectionProxyName** | Required | String | The name of the managed metadata service application proxy used as default column terms set | |
 | **DefaultKeywordProxyName** | Required | String | The name of the managed metadata service application proxy used as default keyword terms set | |
+| **DefaultSiteCollectionProxyName** | Required | String | The name of the managed metadata service application proxy used as default column terms set | |
 
 ## Description
 
@@ -95,4 +93,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,22 +1,20 @@
-# SPWebAppClientCallableSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application to set blocked file types for | |
-| **ProxyLibraries** | Write | MSFT_SPProxyLibraryEntry[] | A list of proxy libraries to set. Those not in this list will be removed | |
-| **ProxyLibrariesToInclude** | Write | MSFT_SPProxyLibraryEntry[] | A list of proxy libraries to add. Proxy libraries not in this list will be kept | |
-| **ProxyLibrariesToExclude** | Write | StringArray[] | A list of proxy libraries to remove. Proxy libraries not in this list will be kept | |
-| **MaxResourcesPerRequest** | Write | UInt32 | Sets the maximum number of internal SPRequest objects that can be included in one request | |
-| **MaxObjectPaths** | Write | UInt32 | Sets the maximum number of object paths that can be used within one request | |
-| **ExecutionTimeout** | Write | UInt32 | Sets the execution timeout for the client request in minutes | |
-| **RequestXmlMaxDepth** | Write | UInt32 | Sets the maximum depth of the request XML that is sent by the client measured in 'tag' count | |
-| **EnableXsdValidation** | Write | Boolean | Sets a Boolean value that specifies whether to enable XSD validation against an XML request or not | |
-| **EnableStackTrace** | Write | Boolean | Sets a Boolean value that specifies whether the server can send stack trace data to the client | |
-| **RequestUsageExecutionTimeThreshold** | Write | UInt32 | Sets the threshold in milliseconds for logging csom request usage data  | |
 | **EnableRequestUsage** | Write | Boolean | Sets a Boolean value that specifies whether to log usage data or not | |
+| **EnableStackTrace** | Write | Boolean | Sets a Boolean value that specifies whether the server can send stack trace data to the client | |
+| **EnableXsdValidation** | Write | Boolean | Sets a Boolean value that specifies whether to enable XSD validation against an XML request or not | |
+| **ExecutionTimeout** | Write | UInt32 | Sets the execution timeout for the client request in minutes | |
 | **LogActionsIfHasRequestException** | Write | Boolean | Sets a Boolean value that specifies whether to log usage data when request has an exception or not | |
+| **MaxObjectPaths** | Write | UInt32 | Sets the maximum number of object paths that can be used within one request | |
+| **MaxResourcesPerRequest** | Write | UInt32 | Sets the maximum number of internal SPRequest objects that can be included in one request | |
+| **ProxyLibraries** | Write | MSFT_SPProxyLibraryEntry[] | A list of proxy libraries to set. Those not in this list will be removed | |
+| **ProxyLibrariesToExclude** | Write | StringArray[] | A list of proxy libraries to remove. Proxy libraries not in this list will be kept | |
+| **ProxyLibrariesToInclude** | Write | MSFT_SPProxyLibraryEntry[] | A list of proxy libraries to add. Proxy libraries not in this list will be kept | |
+| **RequestUsageExecutionTimeThreshold** | Write | UInt32 | Sets the threshold in milliseconds for logging csom request usage data  | |
+| **RequestXmlMaxDepth** | Write | UInt32 | Sets the maximum depth of the request XML that is sent by the client measured in 'tag' count | |
 
 ### MSFT_SPProxyLibraryEntry
 
@@ -149,4 +147,5 @@ Configuration Example
     }
 }
 ```
+
 

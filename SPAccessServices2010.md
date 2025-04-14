@@ -1,5 +1,3 @@
-# SPAccessServices2010
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -90,4 +88,5 @@ Configuration Example
     }
 }
 ```
+
 

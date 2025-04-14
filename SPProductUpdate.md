@@ -1,14 +1,12 @@
-# SPProductUpdate
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **SetupFile** | Key | String | The name of the update setup file | |
-| **ShutdownServices** | Write | Boolean | Shutdown SharePoint services to speed up installation | |
 | **BinaryInstallDays** | Write | StringArray[] | Specify on which dates the installation is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **BinaryInstallTime** | Write | String | Specify in which time frame the installation is allowed | |
 | **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | `Present`, `Absent` |
+| **ShutdownServices** | Write | Boolean | Shutdown SharePoint services to speed up installation | |
 
 ## Description
 
@@ -151,4 +149,5 @@ Configuration Example
     }
 }
 ```
+
 

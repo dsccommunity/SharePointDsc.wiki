@@ -1,26 +1,24 @@
-# SPFarm
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | `Present`, `Absent` |
-| **FarmConfigDatabaseName** | Required | String | Name of the configuration database | |
+| **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
 | **DatabaseServer** | Required | String | Server that will host the configuration and admin content databases | |
 | **FarmAccount** | Required | PSCredential | The account to use as the main farm account | |
+| **FarmConfigDatabaseName** | Required | String | Name of the configuration database | |
 | **Passphrase** | Required | PSCredential | The passphrase to use to allow servers to join this farm | |
-| **AdminContentDatabaseName** | Required | String | The name of the admin content database | |
 | **RunCentralAdmin** | Required | Boolean | Should the central admin site run on this specific server? | |
-| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration | |
-| **CentralAdministrationPort** | Write | UInt32 | What port will Central Admin be provisioned to - default is 9999 | |
-| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | `NTLM`, `Kerberos` |
-| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | `Application`, `ApplicationWithSearch`, `Custom`, `DistributedCache`, `Search`, `SingleServerFarm`, `WebFrontEnd`, `WebFrontEndWithDistributedCache` |
-| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
 | **ApplicationCredentialKey** | Write | PSCredential | Specifies the application credential key on the local server. Only supported for SP2019. | |
+| **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | `NTLM`, `Kerberos` |
+| **CentralAdministrationPort** | Write | UInt32 | What port will Central Admin be provisioned to - default is 9999 | |
+| **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
+| **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
+| **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | `Present`, `Absent` |
+| **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | `Application`, `ApplicationWithSearch`, `Custom`, `DistributedCache`, `Search`, `SingleServerFarm`, `WebFrontEnd`, `WebFrontEndWithDistributedCache` |
 | **SkipRegisterAsDistributedCacheHost** | Write | Boolean | Set to true to not register the server computer as a distributed cache host | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
 
 ## Description
 
@@ -289,4 +287,5 @@ Configuration Example
     }
 }
 ```
+
 

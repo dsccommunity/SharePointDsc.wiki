@@ -1,14 +1,12 @@
-# SPCertificate
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **CertificateFilePath** | Key | String | Specifies path to the certificate file (PFX or CER) | |
 | **CertificatePassword** | Write | PSCredential | The password of the PFX file | |
-| **Store** | Write | String | Specifies the store in which the certificate should be placed | `EndEntity`, `Intermediate`, `Pending`, `Root` |
-| **Exportable** | Write | Boolean | Specifies if the certificate should be exportable after import | |
 | **Ensure** | Write | String | Present ensures certificate exists, absent ensures it is removed | `Present`, `Absent` |
+| **Exportable** | Write | Boolean | Specifies if the certificate should be exportable after import | |
+| **Store** | Write | String | Specifies the store in which the certificate should be placed | `EndEntity`, `Intermediate`, `Pending`, `Root` |
 
 ## Description
 
@@ -142,4 +140,5 @@ Configuration Example
     }
 }
 ```
+
 

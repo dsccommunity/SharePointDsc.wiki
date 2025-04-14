@@ -1,13 +1,11 @@
-# SPProjectServerAdditionalSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to manage settings at | |
+| **EnforceServerCurrency** | Write | Boolean | Should all projects be forced to use the server currency? | |
 | **ProjectProfessionalMinBuildNumber** | Write | String | What is the minimum build number for the Project Professional client that can connect? | |
 | **ServerCurrency** | Write | String | What is the default server currency? | |
-| **EnforceServerCurrency** | Write | Boolean | Should all projects be forced to use the server currency? | |
 
 ## Description
 
@@ -49,4 +47,5 @@ Configuration Example
     }
 }
 ```
+
 

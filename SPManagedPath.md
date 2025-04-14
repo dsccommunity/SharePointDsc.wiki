@@ -1,11 +1,9 @@
-# SPManagedPath
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | String | The URL of the web application to apply the managed path to - this is ignored for host header web applications | |
 | **RelativeUrl** | Key | String | The relative URL of the managed path | |
+| **WebAppUrl** | Key | String | The URL of the web application to apply the managed path to - this is ignored for host header web applications | |
 | **Explicit** | Required | Boolean | Should the host header be explicit? If false then it is a wildcard | |
 | **HostHeader** | Required | Boolean | Is this a host header web application? | |
 | **Ensure** | Write | String | Present ensures managed path exists, absent ensures it is removed | `Present`, `Absent` |
@@ -124,4 +122,5 @@ Configuration Example
     }
 }
 ```
+
 

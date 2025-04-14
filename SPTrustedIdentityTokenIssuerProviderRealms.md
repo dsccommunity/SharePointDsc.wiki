@@ -1,14 +1,12 @@
-# SPTrustedIdentityTokenIssuerProviderRealms
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IssuerName** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
-| **ProviderRealms** | Write | MSFT_SPProviderRealm[] | Realms to set. Those not in this list will be removed | |
-| **ProviderRealmsToInclude** | Write | MSFT_SPProviderRealm[] | Realms to add. Realms not in this list will be left | |
-| **ProviderRealmsToExclude** | Write | MSFT_SPProviderRealm[] | Realms to remove. Realms not in this list will be left | |
 | **Ensure** | Write | String | Present if the ProviderRealms should be created, or Absent if it should be removed | `Present`, `Absent` |
+| **ProviderRealms** | Write | MSFT_SPProviderRealm[] | Realms to set. Those not in this list will be removed | |
+| **ProviderRealmsToExclude** | Write | MSFT_SPProviderRealm[] | Realms to remove. Realms not in this list will be left | |
+| **ProviderRealmsToInclude** | Write | MSFT_SPProviderRealm[] | Realms to add. Realms not in this list will be left | |
 
 ### MSFT_SPProviderRealm
 
@@ -222,4 +220,5 @@ Configuration Example
     }
 }
 ```
+
 

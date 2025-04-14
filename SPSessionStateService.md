@@ -1,15 +1,13 @@
-# SPSessionStateService
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | String | The name of the database for the service | |
 | **DatabaseServer** | Key | String | The name of the database server for the database | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **Ensure** | Write | String | Present is the state service should be enabled, absent if it should be disabled | `Present`, `Absent` |
 | **SessionTimeout** | Write | UInt32 | What is the timeout on sessions | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -55,4 +53,5 @@ Configuration Example
     }
 }
 ```
+
 

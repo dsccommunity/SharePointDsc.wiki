@@ -1,12 +1,10 @@
-# SPProjectServerGlobalPermissions
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Url** | Key | String | The default zone URL of the Project site to manage the group at | |
 | **EntityName** | Key | String | The name of the user or group | |
 | **EntityType** | Key | String | What type of entity are you setting permissions for? | `User`, `Group` |
+| **Url** | Key | String | The default zone URL of the Project site to manage the group at | |
 | **AllowPermissions** | Write | StringArray[] | What permissions should be allowed for this entity? | |
 | **DenyPermissions** | Write | StringArray[] | What permissions should be denied for this entity? | |
 
@@ -149,4 +147,5 @@ Configuration Example
     }
 }
 ```
+
 

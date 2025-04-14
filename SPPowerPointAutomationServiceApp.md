@@ -1,18 +1,16 @@
-# SPPowerPointAutomationServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the service application | |
-| **ProxyName** | Write | String | The name of the service application proxy | |
 | **ApplicationPool** | Write | String | The name of the application pool to run the service app in | |
 | **CacheExpirationPeriodInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that items remain in the back-end server cache. The default value is 600 seconds (10 minutes). | |
+| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
 | **MaximumConversionsPerWorker** | Write | UInt32 | Specifies the maximum number of presentations that a conversion worker process can convert before recycling. The default value is 5. | |
+| **ProxyName** | Write | String | The name of the service application proxy | |
 | **WorkerKeepAliveTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process can be unresponsive before being terminated. The default value is 120 seconds. | |
 | **WorkerProcessCount** | Write | UInt32 | Specifies the number of active instances of the conversion worker process on each back-end. This value must be less than the Windows Communication Foundation (WCF) connection limit for this computer. The default value is 3. | |
 | **WorkerTimeoutInSeconds** | Write | UInt32 | Specifies the maximum time, in seconds, that a conversion worker process is given for any single conversion. The default is 300 seconds (5 minutes). | |
-| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
 
 ## Description
 
@@ -94,4 +92,5 @@ Configuration Example
     }
 }
 ```
+
 

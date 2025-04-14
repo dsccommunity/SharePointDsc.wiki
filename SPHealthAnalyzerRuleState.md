@@ -1,14 +1,12 @@
-# SPHealthAnalyzerRuleState
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the rule exactly as it appears in central admin | |
 | **Enabled** | Required | Boolean | Should the rule be enabled? | |
+| **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically | |
 | **RuleScope** | Write | String | What is the scope of this rule | `All Servers`, `Any Server` |
 | **Schedule** | Write | String | How often should the rule check | `Hourly`, `Daily`, `Weekly`, `Monthly`, `OnDemandOnly` |
-| **FixAutomatically** | Write | Boolean | Should the rule fix itself automatically | |
 
 ## Description
 
@@ -52,4 +50,5 @@ Configuration Example
     }
 }
 ```
+
 

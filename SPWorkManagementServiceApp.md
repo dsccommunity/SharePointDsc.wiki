@@ -1,19 +1,17 @@
-# SPWorkManagementServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the work management service application | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
-| **Ensure** | Write | String | Present to ensure the app exists, Absent to ensure it is removed | `Present`, `Absent` |
 | **ApplicationPool** | Write | String | The name of the application pool this will run in | |
+| **Ensure** | Write | String | Present to ensure the app exists, Absent to ensure it is removed | `Present`, `Absent` |
 | **MinimumTimeBetweenEwsSyncSubscriptionSearches** | Write | UInt32 | The minimum amount of time bween EWS sync subscription searches | |
 | **MinimumTimeBetweenProviderRefreshes** | Write | UInt32 | The minimum time between provider refreshes | |
 | **MinimumTimeBetweenSearchQueries** | Write | UInt32 | The minimum time between search queries | |
 | **NumberOfSubscriptionSyncsPerEwsSyncRun** | Write | UInt32 | The number of subscription syncronisations per EWS sync run | |
 | **NumberOfUsersEwsSyncWillProcessAtOnce** | Write | UInt32 | How many users will EWS calls include at once | |
 | **NumberOfUsersPerEwsSyncBatch** | Write | UInt32 | How many users are included in a batch for EWS | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 
 ## Description
 
@@ -74,4 +72,5 @@ Configuration Example
     }
 }
 ```
+
 

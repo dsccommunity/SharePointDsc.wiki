@@ -1,27 +1,25 @@
-# SPUserProfileServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the user profile service | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **EnableNetBIOS** | Write | Boolean | Whether Farm should resolve NetBIOS domain names | |
+| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **MySiteHostLocation** | Write | String | The URL of the my site host collection | |
 | **MySiteManagedPath** | Write | String | The Managed Path of the my site sites | |
+| **NoILMUsed** | Write | Boolean | Specifies if the service application should be configured to use AD Import | |
 | **ProfileDBName** | Write | String | The name of the profile database | |
 | **ProfileDBServer** | Write | String | The name of the server to host the profile database | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | `Username_CollisionError`, `Username_CollisionDomain`, `Domain_Username` |
 | **SocialDBName** | Write | String | The name of the social database | |
 | **SocialDBServer** | Write | String | The name of the database server to host the social database | |
 | **SyncDBName** | Write | String | The name of the sync database | |
 | **SyncDBServer** | Write | String | The name of the database server to host the sync database | |
-| **EnableNetBIOS** | Write | Boolean | Whether Farm should resolve NetBIOS domain names | |
-| **NoILMUsed** | Write | Boolean | Specifies if the service application should be configured to use AD Import | |
-| **SiteNamingConflictResolution** | Write | String | Specifies which SiteNamingConflictResolution should be used | `Username_CollisionError`, `Username_CollisionDomain`, `Domain_Username` |
 | **UpdateProxyGroup** | Write | Boolean | Specifies if an issue with Service App Proxy Groups should be automatically corrected (see wiki for more info). Default value is true. | |
-| **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -189,4 +187,5 @@ Configuration Example
     }
 }
 ```
+
 

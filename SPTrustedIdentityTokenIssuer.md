@@ -1,25 +1,23 @@
-# SPTrustedIdentityTokenIssuer
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the SPTrustedIdentityTokenIssuer | |
-| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
-| **Realm** | Write | String | Default Realm that is passed to identity provider | |
-| **SignInUrl** | Write | String | URL of the identity provider where user is redirected to for authentication | |
-| **RegisteredIssuerName** | Write | String | Required for OIDC trust: Specify the identity of the issuer | |
-| **AuthorizationEndPointUri** | Write | String | Required for OIDC trust: specify the sign-in URL of the issuer | |
-| **DefaultClientIdentifier** | Write | String | Required for OIDC trust: specify the client identifier of the issuer | |
-| **SignOutUrl** | Write | String | Required for OIDC trust: specify the sign-out URL of the issuer | |
-| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
 | **ClaimsMappings** | Required | MSFT_SPClaimTypeMapping[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping | |
-| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
-| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
+| **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
+| **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
+| **AuthorizationEndPointUri** | Write | String | Required for OIDC trust: specify the sign-in URL of the issuer | |
 | **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer | |
-| **ProviderSignOutUri** | Write | String | Sign-out URL | |
-| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
+| **DefaultClientIdentifier** | Write | String | Required for OIDC trust: specify the client identifier of the issuer | |
 | **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
+| **ProviderSignOutUri** | Write | String | Sign-out URL | |
+| **Realm** | Write | String | Default Realm that is passed to identity provider | |
+| **RegisteredIssuerName** | Write | String | Required for OIDC trust: Specify the identity of the issuer | |
+| **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
+| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
+| **SignInUrl** | Write | String | URL of the identity provider where user is redirected to for authentication | |
+| **SignOutUrl** | Write | String | Required for OIDC trust: specify the sign-out URL of the issuer | |
+| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
 
 ### MSFT_SPClaimTypeMapping
 
@@ -176,4 +174,5 @@ Configuration Example
     }
 }
 ```
+
 

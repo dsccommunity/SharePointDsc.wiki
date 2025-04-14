@@ -1,13 +1,11 @@
-# SPWorkflowService
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WorkflowHostUri** | Key | String | The URL of the Workflow Service | |
 | **SPSiteUrl** | Key | String | The URL of the Site Collection to associate with the Workflow Service Proxy | |
-| **ScopeName** | Write | String | Specify scope name. If not specified SharePoint will use the default scope name 'SharePoint' | |
+| **WorkflowHostUri** | Key | String | The URL of the Workflow Service | |
 | **AllowOAuthHttp** | Write | Boolean | Specify whether or not to allow connection to the Workflow Service over Http | |
+| **ScopeName** | Write | String | Specify scope name. If not specified SharePoint will use the default scope name 'SharePoint' | |
 
 ## Description
 
@@ -93,4 +91,5 @@ Configuration Example
     }
 }
 ```
+
 

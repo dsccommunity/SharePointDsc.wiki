@@ -1,12 +1,10 @@
-# SPCacheAccounts
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application to set the accounts for | |
-| **SuperUserAlias** | Required | String | The account name for the super user | |
 | **SuperReaderAlias** | Required | String | The account name for the super reader | |
+| **SuperUserAlias** | Required | String | The account name for the super user | |
 | **SetWebAppPolicy** | Write | Boolean | Should the web app policy be set for these accounts? | |
 
 ## Description
@@ -85,4 +83,5 @@ Configuration Example
     }
 }
 ```
+
 

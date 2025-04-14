@@ -1,29 +1,27 @@
-# SPSearchServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the search service application | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | String | The application pool that it should run in | |
-| **SearchCenterUrl** | Write | String | The URL of the enterprise search center site collection | |
+| **AlertsEnabled** | Write | Boolean | Should alerts be enabled for this search service application | |
+| **CloudIndex** | Write | Boolean | Should this search service application be a cloud based service app | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | The name of the database (noting that some search databases will use this as a prefix) | |
 | **DatabaseServer** | Write | String | The server that host the databases for this service application | |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DefaultContentAccessAccount** | Write | PSCredential | The default content access account for this search service app | |
-| **CloudIndex** | Write | Boolean | Should this search service application be a cloud based service app | |
-| **AlertsEnabled** | Write | Boolean | Should alerts be enabled for this search service application | |
-| **FixFarmAccountPermissions** | Write | Boolean | Should the permissions for the Farm account on the Search databases be corrected | |
+| **DeleteUnvisitedMethod** | Write | UInt16 | Specifies what items get deleted: 0 - All unvisited items, 1 - (Default) All unvisited items that have the same host as the start address, 2 - None of the unvisited items. You can specify the following three values: | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
+| **ErrorCountAllowed** | Write | UInt16 | Specifies the number of consecutive crawls where other errors were encountered before the item is deleted from the index | |
 | **ErrorDeleteCountAllowed** | Write | UInt16 | Specifies the number of consecutive crawls where Access Denied or File Not Found errors were encountered before the item is deleted from the index | |
 | **ErrorDeleteIntervalAllowed** | Write | UInt16 | Specifies the number of hours since the first Access Denied or File Not Found errors were encountered in a crawl before the item is deleted from the index | |
-| **ErrorCountAllowed** | Write | UInt16 | Specifies the number of consecutive crawls where other errors were encountered before the item is deleted from the index | |
 | **ErrorIntervalAllowed** | Write | UInt16 | Specifies the number of hours since the first other errors were encountered in a crawl before the item is deleted from the index | |
-| **DeleteUnvisitedMethod** | Write | UInt16 | Specifies what items get deleted: 0 - All unvisited items, 1 - (Default) All unvisited items that have the same host as the start address, 2 - None of the unvisited items. You can specify the following three values: | |
+| **FixFarmAccountPermissions** | Write | Boolean | Should the permissions for the Farm account on the Search databases be corrected | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **RecrawlErrorCount** | Write | UInt16 | Specifies the number of consecutive crawls in which errors were encountered while fetching changes from the SharePoint content database | |
 | **RecrawlErrorInterval** | Write | UInt16 | Specifies the number of hours since the first error were encountered while fetching changes from the SharePoint content database | |
+| **SearchCenterUrl** | Write | String | The URL of the enterprise search center site collection | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ## Description
 
@@ -160,4 +158,5 @@ Configuration Example
     }
 }
 ```
+
 

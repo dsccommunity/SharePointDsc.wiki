@@ -1,5 +1,3 @@
-# SPSearchManagedProperty
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,19 +5,19 @@
 | **Name** | Key | String | The name of the managed property | |
 | **ServiceAppName** | Key | String | The name of the search service app that this managed property exists within | |
 | **PropertyType** | Required | String | The type of managed property - choose between Binary, DateTime, Decimal, Double, Integer, Text, and YesNo | `Binary`, `DateTime`, `Decimal`, `Double`, `Integer`, `Text`, `YesNo` |
-| **Searchable** | Write | Boolean | Should the property be Searchable | |
-| **Queryable** | Write | Boolean | Should the property be Queryable | |
-| **Retrievable** | Write | Boolean | Should the property be Retrievable | |
-| **HasMultipleValues** | Write | Boolean | Should the property allow for multiple values to be selected | |
-| **Refinable** | Write | Boolean | Should the property be Refinable | |
-| **Sortable** | Write | Boolean | Should the property be Sortable | |
-| **SafeForAnonymous** | Write | Boolean | Should the property be marked as safe for anonymous access | |
 | **Aliases** | Write | StringArray[] | Aliases of the managed property | |
-| **TokenNormalization** | Write | Boolean | Should the property be case sensitive | |
-| **NoWordBreaker** | Write | Boolean | Should the property only match exact content | |
-| **IncludeAllCrawledProperties** | Write | Boolean | Should the property be mapped to all crawled properties | |
 | **CrawledProperties** | Write | StringArray[] | List of crawled properties that the property is mapped with | |
 | **Ensure** | Write | String | Present if the source should exist, absent if it should not | `Present`, `Absent` |
+| **HasMultipleValues** | Write | Boolean | Should the property allow for multiple values to be selected | |
+| **IncludeAllCrawledProperties** | Write | Boolean | Should the property be mapped to all crawled properties | |
+| **NoWordBreaker** | Write | Boolean | Should the property only match exact content | |
+| **Queryable** | Write | Boolean | Should the property be Queryable | |
+| **Refinable** | Write | Boolean | Should the property be Refinable | |
+| **Retrievable** | Write | Boolean | Should the property be Retrievable | |
+| **SafeForAnonymous** | Write | Boolean | Should the property be marked as safe for anonymous access | |
+| **Searchable** | Write | Boolean | Should the property be Searchable | |
+| **Sortable** | Write | Boolean | Should the property be Sortable | |
+| **TokenNormalization** | Write | Boolean | Should the property be case sensitive | |
 
 ## Description
 
@@ -67,4 +65,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,23 +1,21 @@
-# SPManagedMetaDataServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the managed metadata service application | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | String | The application pool that the service app will use | |
-| **DatabaseServer** | Write | String | The name of the database server which will host the application | |
-| **DatabaseName** | Write | String | The name of the database for the service application | |
-| **TermStoreAdministrators** | Write | StringArray[] | A list of the users/groups who are administrators of the term store | |
-| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
 | **ContentTypeHubUrl** | Write | String | The URL of the content type hub for this app (only set when the app is provisioned) | |
-| **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) | |
-| **Languages** | Write | UInt32Array[] | The LCIDs of the working languages (only set when the app is provisioned) | |
 | **ContentTypePushdownEnabled** | Write | Boolean | Specifies that existing instances of changed content types in subsites and libraries will be updated. | |
 | **ContentTypeSyndicationEnabled** | Write | Boolean | Specifies that this connection will provide access to the content types that are associated with the managed metadata service application. | |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **DatabaseName** | Write | String | The name of the database for the service application | |
+| **DatabaseServer** | Write | String | The name of the database server which will host the application | |
+| **DefaultLanguage** | Write | UInt32 | The LCID of the default language (only set when the app is provisioned) | |
+| **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
+| **Languages** | Write | UInt32Array[] | The LCIDs of the working languages (only set when the app is provisioned) | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **TermStoreAdministrators** | Write | StringArray[] | A list of the users/groups who are administrators of the term store | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ## Description
 
@@ -255,4 +253,5 @@ Configuration Example
     }
 }
 ```
+
 

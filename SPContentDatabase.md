@@ -1,18 +1,16 @@
-# SPContentDatabase
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Specifies the name of the content database | |
-| **DatabaseServer** | Write | String | The name of the database server to host the content DB | |
 | **WebAppUrl** | Required | String | The URL of the web application | |
-| **Enabled** | Write | Boolean | Should the database be enabled | |
-| **WarningSiteCount** | Write | UInt16 | Specify the site collection warning limit for the content database | |
-| **MaximumSiteCount** | Write | UInt16 | Specify the site collection maximum limit for the content database | |
-| **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | `Present`, `Absent` |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **DatabaseServer** | Write | String | The name of the database server to host the content DB | |
+| **Enabled** | Write | Boolean | Should the database be enabled | |
+| **Ensure** | Write | String | Present to create this database, absent to ensure it does not exist | `Present`, `Absent` |
+| **MaximumSiteCount** | Write | UInt16 | Specify the site collection maximum limit for the content database | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
+| **WarningSiteCount** | Write | UInt16 | Specify the site collection warning limit for the content database | |
 
 ## Description
 
@@ -100,4 +98,5 @@ Configuration Example
     }
 }
 ```
+
 

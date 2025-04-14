@@ -1,13 +1,13 @@
-# SPSite
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The URL of the site collection | |
 | **OwnerAlias** | Required | String | The username of the site collection administrator | |
+| **AdministrationSiteType** | Write | String | Specifies the type of the site collection: Regular site or tenant administration site | `TenantAdministration`, `None` |
 | **CompatibilityLevel** | Write | UInt32 | The compatibility level of the site | |
 | **ContentDatabase** | Write | String | The name of the content database to create the site in | |
+| **CreateDefaultGroups** | Write | Boolean | Create the default site groups in the site collection | |
 | **Description** | Write | String | The description to apply to the site collection | |
 | **HostHeaderWebApplication** | Write | String | The URL of the host header web application to create this site in | |
 | **Language** | Write | UInt32 | The language code of the site | |
@@ -17,8 +17,6 @@
 | **SecondaryEmail** | Write | String | The secondary site collection admin email address | |
 | **SecondaryOwnerAlias** | Write | String | The secondary site collection admin username | |
 | **Template** | Write | String | The template to apply to the site collection | |
-| **CreateDefaultGroups** | Write | Boolean | Create the default site groups in the site collection | |
-| **AdministrationSiteType** | Write | String | Specifies the type of the site collection: Regular site or tenant administration site | `TenantAdministration`, `None` |
 
 ## Description
 
@@ -156,4 +154,5 @@ Configuration Example
     }
 }
 ```
+
 

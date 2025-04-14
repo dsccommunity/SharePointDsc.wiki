@@ -1,13 +1,11 @@
-# SPWebAppBlockedFileTypes
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application to set blocked file types for | |
 | **Blocked** | Write | StringArray[] | This is a fixed list to use for blocked file types in this web app | |
-| **EnsureBlocked** | Write | StringArray[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list | |
 | **EnsureAllowed** | Write | StringArray[] | This list of file types that will always be removedfrom the list for this web app. Types not in this list will be left in the list | |
+| **EnsureBlocked** | Write | StringArray[] | This list of file types that will always be added to the list for this web app. Types not in this list will be left in the list | |
 
 ## Description
 
@@ -91,4 +89,5 @@ Configuration Example
     }
 }
 ```
+
 

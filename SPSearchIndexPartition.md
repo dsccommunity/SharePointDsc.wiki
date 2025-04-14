@@ -1,13 +1,11 @@
-# SPSearchIndexPartition
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Index** | Key | UInt32 | The number of the partition in this farm | |
+| **ServiceAppName** | Key | String | The name of the search service application | |
 | **Servers** | Required | StringArray[] | A list of the servers that this partition should exist on | |
 | **RootDirectory** | Write | String | The directory that the index should use locally on each server to store data | |
-| **ServiceAppName** | Key | String | The name of the search service application | |
 
 ## Description
 
@@ -68,4 +66,5 @@ Configuration Example
     }
 }
 ```
+
 

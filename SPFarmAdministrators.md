@@ -1,13 +1,11 @@
-# SPFarmAdministrators
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Members** | Write | StringArray[] | A list of members to set the group to. Those not in this list will be removed | |
-| **MembersToInclude** | Write | StringArray[] | A list of members to add. Members not in this list will be left in the group | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
+| **MembersToInclude** | Write | StringArray[] | A list of members to add. Members not in this list will be left in the group | |
 
 ## Description
 
@@ -90,4 +88,5 @@ Configuration Example
     }
 }
 ```
+
 

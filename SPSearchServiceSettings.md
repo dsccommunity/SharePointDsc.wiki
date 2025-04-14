@@ -1,12 +1,10 @@
-# SPSearchServiceSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | `Reduced`, `PartlyReduced`, `Maximum` |
 | **ContactEmail** | Write | String | Specifies the contact email used by the crawler | |
+| **PerformanceLevel** | Write | String | Specifies the performance level of the crawler | `Reduced`, `PartlyReduced`, `Maximum` |
 | **WindowsServiceAccount** | Write | PSCredential | Sets the windows services for search to run as this account | |
 
 ## Description
@@ -56,4 +54,5 @@ Configuration Example
     }
 }
 ```
+
 

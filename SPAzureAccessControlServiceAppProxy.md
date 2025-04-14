@@ -1,12 +1,10 @@
-# SPAzureAccessControlServiceAppProxy
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the Azure Access Control service application proxy | |
-| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 | **MetadataServiceEndpointUri** | Required | String | Specifies the URL of the Azure Access Control Service's metadata document. | |
+| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 
 ## Description
 
@@ -55,4 +53,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,14 +1,12 @@
-# SPUserProfileSection
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The internal name of the user profile section | |
-| **Ensure** | Write | String | Present if the section should exist, absent if it should be removed | `Present`, `Absent` |
 | **UserProfileService** | Required | String | The name of the user profile service application this section exists in | |
 | **DisplayName** | Write | String | The display name of the section | |
 | **DisplayOrder** | Write | UInt32 | A number used to sort sections by | |
+| **Ensure** | Write | String | Present if the section should exist, absent if it should be removed | `Present`, `Absent` |
 
 ## Description
 
@@ -59,4 +57,5 @@ Configuration Example
     }
 }
 ```
+
 

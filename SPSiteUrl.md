@@ -1,14 +1,12 @@
-# SPSiteUrl
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The URL of the site collection | |
-| **Intranet** | Write | String | The URL of the Intranet zone | |
-| **Internet** | Write | String | The URL of the Internet zone | |
-| **Extranet** | Write | String | The URL of the Extranet zone | |
 | **Custom** | Write | String | The URL of the Custom zone | |
+| **Extranet** | Write | String | The URL of the Extranet zone | |
+| **Internet** | Write | String | The URL of the Internet zone | |
+| **Intranet** | Write | String | The URL of the Intranet zone | |
 
 ## Description
 
@@ -60,4 +58,5 @@ Configuration Example
     }
 }
 ```
+
 

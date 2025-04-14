@@ -1,5 +1,3 @@
-# SPUsageDefinition
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,10 +5,10 @@
 | **Name** | Key | String | Name of the Usage Definition to configure | |
 | **DaysRetained** | Write | UInt32 | The number of days that usage is retained | |
 | **DaysToKeepUsageFiles** | Write | UInt32 | The number of days to keep usage file retention | |
-| **MaxTotalSizeInBytes** | Write | UInt64 | Sets the maximum retention size in bytes | |
 | **Enabled** | Write | Boolean | True enables the Usage Definition | |
-| **UsageDatabaseEnabled** | Write | Boolean | True enables logging to the Usage database(SP2016 and above only) | |
 | **Ensure** | Write | String | Present to configure the diagnostics provider | `Present`, `Absent` |
+| **MaxTotalSizeInBytes** | Write | UInt64 | Sets the maximum retention size in bytes | |
+| **UsageDatabaseEnabled** | Write | Boolean | True enables logging to the Usage database(SP2016 and above only) | |
 
 ## Description
 
@@ -59,4 +57,5 @@ Configuration Example
     }
 }
 ```
+
 

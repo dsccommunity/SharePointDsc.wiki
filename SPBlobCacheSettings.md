@@ -1,5 +1,3 @@
-# SPBlobCacheSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,10 +5,10 @@
 | **WebAppUrl** | Key | String | The URL of the web application | |
 | **Zone** | Key | String | The zone of the web application for which blob cache has to be configured | `Default`, `Intranet`, `Internet`, `Custom`, `Extranet` |
 | **EnableCache** | Required | Boolean | Specify if the blob cache has to be enabled | |
-| **Location** | Write | String | The location where the blob cache has to store its files | |
-| **MaxSizeInGB** | Write | UInt16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
-| **MaxAgeInSeconds** | Write | UInt32 | The maximum age (in seconds) that a browser caches a blob | |
 | **FileTypes** | Write | String | Specify the file types that must be stored by the blob cache | |
+| **Location** | Write | String | The location where the blob cache has to store its files | |
+| **MaxAgeInSeconds** | Write | UInt32 | The maximum age (in seconds) that a browser caches a blob | |
+| **MaxSizeInGB** | Write | UInt16 | The maximum size (in GB) of disk space the blob cache is allowed to use | |
 
 ## Description
 
@@ -71,4 +69,5 @@ Configuration Example
     }
 }
 ```
+
 

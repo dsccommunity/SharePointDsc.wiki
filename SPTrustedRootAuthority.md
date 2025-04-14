@@ -1,12 +1,10 @@
-# SPTrustedRootAuthority
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Specifies the name of the trusted root authority to create. | |
-| **CertificateThumbprint** | Write | String | Specifies the X.509 certificate of the trusted root authority, as a certificate thumbprint. | |
 | **CertificateFilePath** | Write | String | Specify the file path to the certificate if it is not stored in the local certificate store already. Private key should not be present. | |
+| **CertificateThumbprint** | Write | String | Specifies the X.509 certificate of the trusted root authority, as a certificate thumbprint. | |
 | **Ensure** | Write | String | Present ensures the trusted root authority exists, absent ensures it is removed | `Present`, `Absent` |
 
 ## Description
@@ -113,4 +111,5 @@ Configuration Example
     }
 }
 ```
+
 

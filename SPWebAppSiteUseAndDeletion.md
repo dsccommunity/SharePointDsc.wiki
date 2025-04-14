@@ -1,13 +1,11 @@
-# SPWebAppSiteUseAndDeletion
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
+| **AutomaticallyDeleteUnusedSiteCollections** | Write | Boolean | Should unused site collection be automatically deleted | |
 | **SendUnusedSiteCollectionNotifications** | Write | Boolean | Should emails be sent to notify site owners of unused site collections | |
 | **UnusedSiteNotificationPeriod** | Write | UInt32 | How many days should pass before a site is flagged as unused | |
-| **AutomaticallyDeleteUnusedSiteCollections** | Write | Boolean | Should unused site collection be automatically deleted | |
 | **UnusedSiteNotificationsBeforeDeletion** | Write | UInt32 | How many days before an unused site is deleted should an email be sent to the owner | |
 
 ## Description
@@ -54,4 +52,5 @@ Configuration Example
     }
 }
 ```
+
 

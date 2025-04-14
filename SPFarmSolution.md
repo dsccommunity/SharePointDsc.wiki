@@ -1,16 +1,14 @@
-# SPFarmSolution
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The filename of the WSP package | |
 | **LiteralPath** | Required | String | The full path to the WSP file | |
-| **WebAppUrls** | Write | StringArray[] | A list of the web applications to deploy this to | |
-| **Ensure** | Write | String | Present if the WSP should be deployed, or Absent if it should be removed | `Present`, `Absent` |
-| **Version** | Write | String | The version of the package that is being modified | |
 | **Deployed** | Write | Boolean | Should the solution be deployed to the farm, or just installed to the farm | |
+| **Ensure** | Write | String | Present if the WSP should be deployed, or Absent if it should be removed | `Present`, `Absent` |
 | **SolutionLevel** | Write | String | What compatability level should the WSP be deployed as? | `14`, `15`, `All` |
+| **Version** | Write | String | The version of the package that is being modified | |
+| **WebAppUrls** | Write | StringArray[] | A list of the web applications to deploy this to | |
 
 ## Description
 
@@ -61,4 +59,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,17 +1,15 @@
-# SPSearchCrawlRule
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Path** | Key | String | The name of the search service application | |
 | **ServiceAppName** | Required | String | The name of the search service application | |
-| **AuthenticationType** | Write | String | Authentication type used by the crawl rule | `DefaultRuleAccess`, `BasicAccountRuleAccess`, `CertificateRuleAccess`, `NTLMAccountRuleAccess`, `FormRuleAccess`, `CookieRuleAccess`, `AnonymousAccess` |
-| **RuleType** | Write | String | The type of the rule | `InclusionRule`, `ExclusionRule` |
-| **CrawlConfigurationRules** | Write | StringArray[] | The configuration options for this rule | `FollowLinksNoPageCrawl`, `CrawlComplexUrls`, `CrawlAsHTTP` |
 | **AuthenticationCredentials** | Write | PSCredential | The credentials used for this crawl rule (used for types BasicAccountRuleAccess and NTLMAccountRuleAccess) | |
+| **AuthenticationType** | Write | String | Authentication type used by the crawl rule | `DefaultRuleAccess`, `BasicAccountRuleAccess`, `CertificateRuleAccess`, `NTLMAccountRuleAccess`, `FormRuleAccess`, `CookieRuleAccess`, `AnonymousAccess` |
 | **CertificateName** | Write | String | The certificate used for this crawl rule (used for type CertificateRuleAccess) | |
+| **CrawlConfigurationRules** | Write | StringArray[] | The configuration options for this rule | `FollowLinksNoPageCrawl`, `CrawlComplexUrls`, `CrawlAsHTTP` |
 | **Ensure** | Write | String | Present if the crawl rule should exist, absent if it should not | `Present`, `Absent` |
+| **RuleType** | Write | String | The type of the rule | `InclusionRule`, `ExclusionRule` |
 
 ## Description
 
@@ -95,4 +93,5 @@ Configuration Example
     }
 }
 ```
+
 

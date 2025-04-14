@@ -1,13 +1,11 @@
-# SPConfigWizard
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **Ensure** | Write | String | Present to run the Configuration Wizard. Absent is currently not supported | `Present`, `Absent` |
 | **DatabaseUpgradeDays** | Write | StringArray[] | Specify on which dates running the Configuration Wizard is allowed | `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun` |
 | **DatabaseUpgradeTime** | Write | String | Specify in which time frame running the Configuration Wizard is allowed | |
+| **Ensure** | Write | String | Present to run the Configuration Wizard. Absent is currently not supported | `Present`, `Absent` |
 
 ## Description
 
@@ -82,4 +80,5 @@ Configuration Example
     }
 }
 ```
+
 

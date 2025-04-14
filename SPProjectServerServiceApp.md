@@ -1,13 +1,11 @@
-# SPProjectServerServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the service application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run the service app in | |
-| **ProxyName** | Write | String | The name of the Project Server Service Application Proxy | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
+| **ProxyName** | Write | String | The name of the Project Server Service Application Proxy | |
 
 ## Description
 
@@ -104,4 +102,5 @@ Configuration Example
     }
 }
 ```
+
 

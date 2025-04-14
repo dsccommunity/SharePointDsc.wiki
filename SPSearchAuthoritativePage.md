@@ -1,14 +1,12 @@
-# SPSearchAuthoritativePage
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | Search Service Application Name | |
 | **Path** | Key | String | Source URI for the authoritative page | |
-| **Level** | Write | Real32 | Level of Authoratitive Page, values between 0.0 and 2.0 | |
+| **ServiceAppName** | Key | String | Search Service Application Name | |
 | **Action** | Write | String | The resource will either make the page authoritative or demoted based on this value | `Authoratative`, `Demoted` |
 | **Ensure** | Write | String | Ensure the Authoritative is Present or Absent | `Present`, `Absent` |
+| **Level** | Write | Real32 | Level of Authoratitive Page, values between 0.0 and 2.0 | |
 
 ## Description
 
@@ -88,4 +86,5 @@ Configuration Example
     }
 }
 ```
+
 

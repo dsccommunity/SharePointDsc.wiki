@@ -1,16 +1,14 @@
-# SPShellAdmins
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
-| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
-| **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
-| **Databases** | Write | MSFT_SPDatabasePermissions[] | Shell Admin configuration of Databases | |
 | **AllDatabases** | Write | Boolean | Specify if all databases must get the same config as the general config | |
+| **Databases** | Write | MSFT_SPDatabasePermissions[] | Shell Admin configuration of Databases | |
 | **ExcludeDatabases** | Write | StringArray[] | Specify all databases that must be excluded from AllDatabases | |
+| **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
+| **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
+| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
 
 ### MSFT_SPDatabasePermissions
 
@@ -20,8 +18,8 @@
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the Database | |
 | **Members** | Write | StringArray[] | Exact list of accounts that will have to get Shell Admin permissions | |
-| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
 | **MembersToExclude** | Write | StringArray[] | List of all accounts that are not allowed to have Shell Admin permissions | |
+| **MembersToInclude** | Write | StringArray[] | List of all accounts that must be in the Shell Admins group | |
 
 ## Description
 
@@ -180,4 +178,5 @@ Configuration Example
     }
 }
 ```
+
 

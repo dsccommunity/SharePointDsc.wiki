@@ -1,14 +1,12 @@
-# SPAlternateUrl
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
+| **Url** | Key | String | The new alternate URL | |
 | **WebAppName** | Key | String | The name of the web application to apply the alternate URL to | |
 | **Zone** | Key | String | The Zone to use for the alternate URL | `Default`, `Intranet`, `Extranet`, `Custom`, `Internet` |
-| **Url** | Key | String | The new alternate URL | |
-| **Internal** | Write | Boolean | Specifies if the URL has to be configured as internal | |
 | **Ensure** | Write | String | Present ensures the URL is set for this zone on this web app, Absent ensures it is removed | `Present`, `Absent` |
+| **Internal** | Write | Boolean | Specifies if the URL has to be configured as internal | |
 
 ## Description
 
@@ -111,4 +109,5 @@ web application.
         }
     }
 ```
+
 

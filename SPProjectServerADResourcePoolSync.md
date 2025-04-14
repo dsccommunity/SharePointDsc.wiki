@@ -1,13 +1,11 @@
-# SPProjectServerADResourcePoolSync
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set permissions for | |
-| **GroupNames** | Write | StringArray[] | The names of groups in the current domain to sync resources from | |
-| **Ensure** | Write | String | Should the resource sync process be present or absent for this site? | `Present`, `Absent` |
 | **AutoReactivateUsers** | Write | Boolean | Should inactive users found in sync be automatically reactiviated? | |
+| **Ensure** | Write | String | Should the resource sync process be present or absent for this site? | `Present`, `Absent` |
+| **GroupNames** | Write | StringArray[] | The names of groups in the current domain to sync resources from | |
 
 ## Description
 
@@ -97,4 +95,5 @@ Configuration Example
     }
 }
 ```
+
 

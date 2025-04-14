@@ -1,24 +1,22 @@
-# SPCertificateSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **OrganizationalUnit** | Write | String | Specifies the default organizational unit | |
-| **Organization** | Write | String | Specifies the default organization | |
-| **Locality** | Write | String | Specifies the default locality | |
-| **State** | Write | String | Specifies the default state | |
+| **CertificateExpirationAttentionThreshold** | Write | UInt32 | Specifies the certificate expiration attention threshold | |
+| **CertificateExpirationErrorThreshold** | Write | UInt32 | Specifies the certificate expiration error threshold | |
+| **CertificateExpirationWarningThreshold** | Write | UInt32 | Specifies the certificate expiration warning threshold | |
+| **CertificateNotificationContacts** | Write | StringArray[] | Specifies the certificate notification contacts | |
 | **Country** | Write | String | Specifies the default country | |
-| **KeyAlgorithm** | Write | String | Specifies the default key algorithm | `ECC`, `RSA` |
-| **KeySize** | Write | UInt16 | Specifies the default key size (Default=2048) | `0`, `2048`, `4096`, `8192`, `16384` |
 | **EllipticCurve** | Write | String | Specifies the default elliptic curve (Default=nistP256) | `nistP256`, `nistP384`, `nistP521` |
 | **HashAlgorithm** | Write | String | Specifies the default hash algorithm (Default=SHA256 | `SHA256`, `SHA384`, `SHA512` |
+| **KeyAlgorithm** | Write | String | Specifies the default key algorithm | `ECC`, `RSA` |
+| **KeySize** | Write | UInt16 | Specifies the default key size (Default=2048) | `0`, `2048`, `4096`, `8192`, `16384` |
+| **Locality** | Write | String | Specifies the default locality | |
+| **Organization** | Write | String | Specifies the default organization | |
+| **OrganizationalUnit** | Write | String | Specifies the default organizational unit | |
 | **RsaSignaturePadding** | Write | String | Specifies the default RSA signature padding (Default=Pkcs1) | `Pkcs1`, `Pss` |
-| **CertificateExpirationAttentionThreshold** | Write | UInt32 | Specifies the certificate expiration attention threshold | |
-| **CertificateExpirationWarningThreshold** | Write | UInt32 | Specifies the certificate expiration warning threshold | |
-| **CertificateExpirationErrorThreshold** | Write | UInt32 | Specifies the certificate expiration error threshold | |
-| **CertificateNotificationContacts** | Write | StringArray[] | Specifies the certificate notification contacts | |
+| **State** | Write | String | Specifies the default state | |
 
 ## Description
 
@@ -102,4 +100,5 @@ Configuration Example
     }
 }
 ```
+
 

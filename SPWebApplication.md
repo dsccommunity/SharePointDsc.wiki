@@ -1,27 +1,25 @@
-# SPWebApplication
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the web application | |
-| **WebAppUrl** | Required | String | The URL of the web application | |
 | **ApplicationPool** | Required | String | The name of the application pool to run this site in | |
 | **ApplicationPoolAccount** | Required | String | The name of the managed account to run the app pool with | |
-| **Port** | Write | String | The port to run the site on | |
-| **HostHeader** | Write | String | The host header to use for the web app | |
-| **CertificateThumbprint** | Write | String | Specifies the certificate thumbprint of the SSL certificate to be used. Make sure the certificate is added to Certificate Management (SPSE only) | |
-| **UseServerNameIndication** | Write | Boolean | Specifies that the Secure Sockets Layer (SSL) binding of this IIS website should use Server Name Indication (SNI) (SPSE only) | |
+| **WebAppUrl** | Required | String | The URL of the web application | |
+| **AllowAnonymous** | Write | Boolean | Should anonymous access be enabled for this web app | |
 | **AllowLegacyEncryption** | Write | Boolean | Specifies that older SSL and TLS protocol versions and cipher suites are allowed to be used with this IIS website (SPSE only and requires Windows Server 2022) | |
-| **Path** | Write | String | The path on the local servers to host the IIS web site from | |
+| **CertificateThumbprint** | Write | String | Specifies the certificate thumbprint of the SSL certificate to be used. Make sure the certificate is added to Certificate Management (SPSE only) | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | The name of the first content database to be created with this web app | |
 | **DatabaseServer** | Write | String | The name of the database server to host the default content DB | |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
-| **AllowAnonymous** | Write | Boolean | Should anonymous access be enabled for this web app | |
-| **UseClassic** | Write | Boolean | Create the web application with Classic authentication (only used during creation of a new web application) | |
-| **SiteDataServers** | Write | MSFT_SPWebAppSiteDataServers[] | Configure target URIs for the Search crawlers | |
 | **Ensure** | Write | String | Present if the web app should exist, absent if it should not | `Present`, `Absent` |
+| **HostHeader** | Write | String | The host header to use for the web app | |
+| **Path** | Write | String | The path on the local servers to host the IIS web site from | |
+| **Port** | Write | String | The port to run the site on | |
+| **SiteDataServers** | Write | MSFT_SPWebAppSiteDataServers[] | Configure target URIs for the Search crawlers | |
+| **UseClassic** | Write | Boolean | Create the web application with Classic authentication (only used during creation of a new web application) | |
+| **UseServerNameIndication** | Write | Boolean | Specifies that the Secure Sockets Layer (SSL) binding of this IIS website should use Server Name Indication (SNI) (SPSE only) | |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ### MSFT_SPWebAppSiteDataServers
 
@@ -180,4 +178,5 @@ Configuration Example
     }
 }
 ```
+
 

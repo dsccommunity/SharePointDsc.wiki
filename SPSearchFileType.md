@@ -1,5 +1,3 @@
-# SPSearchFileType
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,9 +5,9 @@
 | **FileType** | Key | String | The name of the file type | |
 | **ServiceAppName** | Key | String | The name of the search service application | |
 | **Description** | Write | String | The description of the file type | |
-| **MimeType** | Write | String | The mime type of the file type | |
 | **Enabled** | Write | Boolean | The state of the file type | |
 | **Ensure** | Write | String | Present if the file type should exist, absent if it should not | `Present`, `Absent` |
+| **MimeType** | Write | String | The mime type of the file type | |
 
 ## Description
 
@@ -91,4 +89,5 @@ Configuration Example
     }
 }
 ```
+
 

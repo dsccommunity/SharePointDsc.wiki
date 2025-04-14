@@ -1,5 +1,3 @@
-# SPSearchResultSource
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,9 +5,9 @@
 | **Name** | Key | String | The name of the result source | |
 | **ScopeName** | Key | String | The scope at which the Result Source will be created. Options are SSA, SPSite or SPWeb | `SSA`, `SPSite`, `SPWeb` |
 | **ScopeUrl** | Key | String | The URI of the site where to create the result source. Use 'Global' if ScopeName is SSA | |
-| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with | |
-| **Query** | Required | String | The query to pass to the provider source | |
 | **ProviderType** | Required | String | The provider type to use for the result source | |
+| **Query** | Required | String | The query to pass to the provider source | |
+| **SearchServiceAppName** | Required | String | The name of the search service application to associate this result source with | |
 | **ConnectionUrl** | Write | String | The URI to connect to the remote location | |
 | **Ensure** | Write | String | Present if the result source should exist, absent if it should not | `Present`, `Absent` |
 
@@ -119,4 +117,5 @@ Configuration Example
     }
 }
 ```
+
 

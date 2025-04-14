@@ -1,15 +1,13 @@
-# SPDistributedCacheService
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | A name to assign to this resource - not really used. For example - AppFabricCachingService | |
-| **Ensure** | Write | String | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | `Present`, `Absent` |
 | **CacheSizeInMB** | Required | UInt32 | How many MB should be used for the cache. The maximum supported is 16384 | |
-| **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint | |
-| **ServerProvisionOrder** | Write | StringArray[] | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time | |
 | **CreateFirewallRules** | Required | Boolean | Should the Windows Firewall rules for distributed cache be created? | |
+| **ServiceAccount** | Required | String | The name of the service account to run the service as. This should already be registered as a managed account in SharePoint | |
+| **Ensure** | Write | String | Present to ensure the current server should be running distributed cache, absent to ensure that it isn't running | `Present`, `Absent` |
+| **ServerProvisionOrder** | Write | StringArray[] | A list of servers which specifies the order they should provision the cache in to ensure that two servers do not do it at the same time | |
 
 ## Description
 
@@ -196,4 +194,5 @@ Configuration Example
     }
 }
 ```
+
 

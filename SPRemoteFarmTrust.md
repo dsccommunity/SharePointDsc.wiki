@@ -1,12 +1,10 @@
-# SPRemoteFarmTrust
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | A name of the remote farm, used to create token issuer and root authority | |
-| **RemoteWebAppUrl** | Required | String | The URL of a web app in the remote farm, must use HTTPS | |
 | **LocalWebAppUrl** | Required | String | The URL of a local web app to connect the remote farm to | |
+| **RemoteWebAppUrl** | Required | String | The URL of a web app in the remote farm, must use HTTPS | |
 | **Ensure** | Write | String | Set to present to ensure the trust exists, or absent to ensure it is removed | `Present`, `Absent` |
 
 ## Description
@@ -54,4 +52,5 @@ Configuration Example
     }
 }
 ```
+
 

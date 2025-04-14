@@ -1,13 +1,11 @@
-# SPFarmPropertyBag
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Key** | Key | String | The key of the SPFarm property bag | |
-| **Value** | Write | String | Value of the SPfarm property bag | |
-| **ParameterType** | Write | String | Type of the data in the Value parameter | `Boolean`, `String`, `Int32` |
 | **Ensure** | Write | String | Set to present to ensure the SPfarm property exists, or absent to ensure it is removed | `Present`, `Absent` |
+| **ParameterType** | Write | String | Type of the data in the Value parameter | `Boolean`, `String`, `Int32` |
+| **Value** | Write | String | Value of the SPfarm property bag | |
 
 ## Description
 
@@ -151,4 +149,5 @@ Configuration Example
     }
 }
 ```
+
 

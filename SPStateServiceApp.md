@@ -1,15 +1,13 @@
-# SPStateServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the state service app | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
-| **DatabaseCredentials** | Write | PSCredential | The database credentials for accessing the database | |
 | **DatabaseName** | Required | String | The name of the database for the service app | |
+| **DatabaseCredentials** | Write | PSCredential | The database credentials for accessing the database | |
 | **DatabaseServer** | Write | String | The name of the database server | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database (unlikely, unless using an Azure SQL Managed Instance)? | |
 
 ## Description
@@ -56,4 +54,5 @@ Configuration Example
     }
 }
 ```
+
 

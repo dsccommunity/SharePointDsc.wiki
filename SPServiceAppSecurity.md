@@ -1,14 +1,12 @@
-# SPServiceAppSecurity
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to | |
 | **SecurityType** | Key | String | Administrators will set the administrators for the service app, SharingPermissions will set those granted access through the permissions button seen in the Sharing section of the ribbon in central admin | `Administrators`, `SharingPermissions` |
+| **ServiceAppName** | Key | String | The name of the service application you wish to apply security settings to | |
 | **Members** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to set the group to. Those not in this list will be removed | |
-| **MembersToInclude** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to add. Members not in this list will be left in the group | |
 | **MembersToExclude** | Write | StringArray[] | A list of members to remove. Members not in this list will be left in the group | |
+| **MembersToInclude** | Write | MSFT_SPServiceAppSecurityEntry[] | A list of members to add. Members not in this list will be left in the group | |
 
 ### MSFT_SPServiceAppSecurityEntry
 
@@ -16,8 +14,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Username** | Required | String | The username for the entry | |
 | **AccessLevels** | Required | StringArray[] | The access levels for the entry | |
+| **Username** | Required | String | The username for the entry | |
 
 ## Description
 
@@ -188,4 +186,5 @@ Configuration Example
     }
 }
 ```
+
 

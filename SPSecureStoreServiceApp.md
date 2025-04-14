@@ -1,22 +1,20 @@
-# SPSecureStoreServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the secure store service app | |
-| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
 | **ApplicationPool** | Required | String | The name of the application pool it will run in | |
 | **AuditingEnabled** | Required | Boolean | Is auditing enabled for this service app | |
 | **AuditlogMaxSize** | Write | UInt32 | What is the maximum size of the audit log in MB | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the database server to host the database | |
-| **FailoverDatabaseServer** | Write | String | The name of the database server hosting a failover instance of the database | |
-| **PartitionMode** | Write | Boolean | Is partition mode enabled for this service app | |
-| **Sharing** | Write | Boolean | Is sharing enabled for this service app | |
-| **MasterKey** | Write | PSCredential | Specify the Master Key to be used to encrypt the secrets. Only used during creation of the Service Application | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
+| **FailoverDatabaseServer** | Write | String | The name of the database server hosting a failover instance of the database | |
+| **MasterKey** | Write | PSCredential | Specify the Master Key to be used to encrypt the secrets. Only used during creation of the Service Application | |
+| **PartitionMode** | Write | Boolean | Is partition mode enabled for this service app | |
+| **ProxyName** | Write | String | The proxy name, if not specified will be /Name of service app/ Proxy | |
+| **Sharing** | Write | Boolean | Is sharing enabled for this service app | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ## Description
@@ -100,4 +98,5 @@ Configuration Example
     }
 }
 ```
+
 

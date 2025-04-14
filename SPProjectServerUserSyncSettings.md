@@ -1,13 +1,11 @@
-# SPProjectServerUserSyncSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The default zone URL of the Project site to set user sync settings for | |
-| **EnableProjectWebAppSync** | Required | Boolean | Enable Project Web App Sync | |
 | **EnableProjectSiteSync** | Required | Boolean | Enable Project Site Sync | |
 | **EnableProjectSiteSyncForSPTaskLists** | Required | Boolean | Enable Project Site Sync for SharePoint Task List Projects | |
+| **EnableProjectWebAppSync** | Required | Boolean | Enable Project Web App Sync | |
 
 ## Description
 
@@ -50,4 +48,5 @@ Configuration Example
     }
 }
 ```
+
 

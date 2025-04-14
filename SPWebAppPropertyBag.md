@@ -1,13 +1,11 @@
-# SPWebAppPropertyBag
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **WebAppUrl** | Key | String | The URL of the web application | |
 | **Key** | Key | String | The key of the SPWebApplication property | |
-| **Value** | Write | String | Value of the SPWebApplication property | |
+| **WebAppUrl** | Key | String | The URL of the web application | |
 | **Ensure** | Write | String | Set to present to ensure the SPWebApplication property exists, or absent to ensure it is removed | `Present`, `Absent` |
+| **Value** | Write | String | Value of the SPWebApplication property | |
 
 ## Description
 
@@ -85,4 +83,5 @@ Configuration Example
     }
 }
 ```
+
 

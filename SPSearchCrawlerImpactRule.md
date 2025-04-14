@@ -1,15 +1,13 @@
-# SPSearchCrawlerImpactRule
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ServiceAppName** | Key | String | Search Service Application Name | |
 | **Name** | Key | String | The Site for the crawl impact rule | |
-| **Behavior** | Read | String | The Behavior (RequestLimit or WaitTime) for this crawl impact rule | |
+| **ServiceAppName** | Key | String | Search Service Application Name | |
+| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
 | **RequestLimit** | Write | UInt32 | The RequestLimit setting for the crawl impact rule | |
 | **WaitTime** | Write | UInt32 | The WaitTime setting for the crawl impact rule | |
-| **Ensure** | Write | String | Ensure the crawl rule is Present or Absent | `Present`, `Absent` |
+| **Behavior** | Read | String | The Behavior (RequestLimit or WaitTime) for this crawl impact rule | |
 
 ## Description
 
@@ -88,4 +86,5 @@ Configuration Example
     }
 }
 ```
+
 

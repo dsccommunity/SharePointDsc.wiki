@@ -1,5 +1,3 @@
-# SPInstall
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,9 +5,9 @@
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **BinaryDir** | Required | String | The directory that contains all of the SharePoint binaries | |
 | **ProductKey** | Required | String | The product key to use during the installation | |
-| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
 | **DataPath** | Write | String | The data directory to use in the installation, leave blank to use the setup defaults | |
 | **Ensure** | Write | String | Present to install SharePoint. Absent is currently not supported | `Present`, `Absent` |
+| **InstallPath** | Write | String | The install directory to use in the installation, leave blank to use the setup defaults | |
 
 ## Description
 
@@ -161,4 +159,5 @@ Configuration Example
     }
 }
 ```
+
 

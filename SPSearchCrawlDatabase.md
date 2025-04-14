@@ -1,15 +1,13 @@
-# SPSearchCrawlDatabase
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | String | The name of the crawl database | |
 | **ServiceAppName** | Key | String | The name of the search service application | |
-| **DatabaseServer** | Write | String | The server that should host the crawl databases | |
-| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
+| **DatabaseServer** | Write | String | The server that should host the crawl databases | |
 | **Ensure** | Write | String | Present if the crawl database should exist, absent if it should not | `Present`, `Absent` |
+| **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
 
 ## Description
 
@@ -83,4 +81,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,18 +1,16 @@
-# SPTrustedSecurityTokenIssuer
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the SPTrustedSecurityTokenIssuer | |
 | **Description** | Write | String | Description of the SPTrustedSecurityTokenIssuer | |
+| **Ensure** | Write | String | Present if the SPTrustedSecurityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
+| **IsTrustBroker** | Write | Boolean | Specifies whether the trust is established with a self-issuer partner app | |
+| **MetadataEndPoint** | Write | String | URL that SharePoint will reach to download the JSON metadata file of the issuer | |
 | **RegisteredIssuerNameIdentifier** | Write | String | The security principal identifier of the security token issuer | |
 | **RegisteredIssuerNameRealm** | Write | String | The realm of the security token issuer | |
-| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
 | **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
-| **MetadataEndPoint** | Write | String | URL that SharePoint will reach to download the JSON metadata file of the issuer | |
-| **IsTrustBroker** | Write | Boolean | Specifies whether the trust is established with a self-issuer partner app | |
-| **Ensure** | Write | String | Present if the SPTrustedSecurityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
+| **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
 
 ## Description
 
@@ -153,4 +151,5 @@ Configuration Example
     }
 }
 ```
+
 

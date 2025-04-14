@@ -1,21 +1,19 @@
-# SPWebApplicationExtension
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the parent web application | |
+| **Zone** | Key | String | Specifies one of the five zones with which the internal URL of this new extension is to be associated. | `Default`, `Intranet`, `Internet`, `Extranet`, `Custom` |
 | **Name** | Required | String | The name of the web application extension | |
 | **Url** | Required | String | The URL of the web application extension | |
-| **Zone** | Key | String | Specifies one of the five zones with which the internal URL of this new extension is to be associated. | `Default`, `Intranet`, `Internet`, `Extranet`, `Custom` |
-| **Port** | Write | String | The port to run the site on | |
-| **HostHeader** | Write | String | The host header to use for the web app extension | |
-| **CertificateThumbprint** | Write | String | Specifies the certificate thumbprint of the SSL certificate to be used. Make sure the certificate is added to Certificate Management (SPSE only) | |
-| **UseServerNameIndication** | Write | Boolean | Specifies that the Secure Sockets Layer (SSL) binding of this IIS website should use Server Name Indication (SNI) (SPSE only) | |
-| **AllowLegacyEncryption** | Write | Boolean | Specifies that older SSL and TLS protocol versions and cipher suites are allowed to be used with this IIS website (SPSE only and requires Windows Server 2022) | |
-| **Path** | Write | String | The path on the local servers to host the IIS web site from | |
 | **AllowAnonymous** | Write | Boolean | Should anonymous access be enabled for this web app extension | |
+| **AllowLegacyEncryption** | Write | Boolean | Specifies that older SSL and TLS protocol versions and cipher suites are allowed to be used with this IIS website (SPSE only and requires Windows Server 2022) | |
+| **CertificateThumbprint** | Write | String | Specifies the certificate thumbprint of the SSL certificate to be used. Make sure the certificate is added to Certificate Management (SPSE only) | |
 | **Ensure** | Write | String | Present if the web app should exist, absent if it should not | `Present`, `Absent` |
+| **HostHeader** | Write | String | The host header to use for the web app extension | |
+| **Path** | Write | String | The path on the local servers to host the IIS web site from | |
+| **Port** | Write | String | The port to run the site on | |
+| **UseServerNameIndication** | Write | Boolean | Specifies that the Secure Sockets Layer (SSL) binding of this IIS website should use Server Name Indication (SNI) (SPSE only) | |
 
 ## Description
 
@@ -108,4 +106,5 @@ Configuration Example
     }
 }
 ```
+
 

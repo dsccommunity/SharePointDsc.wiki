@@ -1,5 +1,3 @@
-# SPSearchMetadataCategory
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -8,8 +6,8 @@
 | **ServiceAppName** | Key | String | The name of the search service app that this Metadata Category exists within | |
 | **AutoCreateNewManagedProperties** | Write | Boolean | Specifies that when a new crawled property in this category is found, a corresponding managed property is created and mapped to this new crawled property | |
 | **DiscoverNewProperties** | Write | Boolean | Specifies that if there are unknown properties in this category, these new properties are discovered during a crawl. | |
-| **MapToContents** | Write | Boolean | Specifies that all crawled properties of type string are mapped to corresponding managed properties of this category. | |
 | **Ensure** | Write | String | Present if the result source should exist, absent if it should not | `Present`, `Absent` |
+| **MapToContents** | Write | Boolean | Specifies that all crawled properties of type string are mapped to corresponding managed properties of this category. | |
 
 ## Description
 
@@ -57,4 +55,5 @@ Configuration Example
     }
 }
 ```
+
 

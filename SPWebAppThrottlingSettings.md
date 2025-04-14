@@ -1,21 +1,19 @@
-# SPWebAppThrottlingSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
-| **ListViewThreshold** | Write | UInt32 | What should the list view threshold for this site be set to | |
-| **AllowObjectModelOverride** | Write | Boolean | Should object model code be able to be override the list view threshold | |
 | **AdminThreshold** | Write | UInt32 | What is the list view threshold for site administrators | |
-| **ListViewLookupThreshold** | Write | UInt32 | What is the maximum number of lookup fields in a single list view | |
-| **HappyHourEnabled** | Write | Boolean | Should the happy hour window be enabled for this web app | |
-| **HappyHour** | Write | MSFT_SPWebApplicationHappyHour | The time window for happy hour | |
-| **UniquePermissionThreshold** | Write | UInt32 | What is the limit for unique permissions on a single object in this web app | |
-| **RequestThrottling** | Write | Boolean | Is request throttling enabled on this web app | |
+| **AllowObjectModelOverride** | Write | Boolean | Should object model code be able to be override the list view threshold | |
 | **ChangeLogEnabled** | Write | Boolean | Is the change log enabled for this web app | |
 | **ChangeLogExpiryDays** | Write | UInt32 | How many days does the change log store data for | |
 | **EventHandlersEnabled** | Write | Boolean | Are event handlers enabled in the web application | |
+| **HappyHour** | Write | MSFT_SPWebApplicationHappyHour | The time window for happy hour | |
+| **HappyHourEnabled** | Write | Boolean | Should the happy hour window be enabled for this web app | |
+| **ListViewLookupThreshold** | Write | UInt32 | What is the maximum number of lookup fields in a single list view | |
+| **ListViewThreshold** | Write | UInt32 | What should the list view threshold for this site be set to | |
+| **RequestThrottling** | Write | Boolean | Is request throttling enabled on this web app | |
+| **UniquePermissionThreshold** | Write | UInt32 | What is the limit for unique permissions on a single object in this web app | |
 
 ### MSFT_SPWebApplicationHappyHour
 
@@ -23,9 +21,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
+| **Duration** | Write | UInt32 | | |
 | **Hour** | Write | UInt32 | | |
 | **Minute** | Write | UInt32 | | |
-| **Duration** | Write | UInt32 | | |
 
 ## Description
 
@@ -78,4 +76,5 @@ Configuration Example
     }
 }
 ```
+
 

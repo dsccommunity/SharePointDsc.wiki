@@ -1,13 +1,11 @@
-# SPWebAppPolicy
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
 | **Members** | Write | MSFT_SPWebPolicyPermissions[] | Exact list of accounts that will have to get Web Policy permissions | |
-| **MembersToInclude** | Write | MSFT_SPWebPolicyPermissions[] | List of all accounts that must be in the Web Policy group | |
 | **MembersToExclude** | Write | MSFT_SPWebPolicyPermissions[] | List of all accounts that are not allowed to have any Web Policy permissions | |
+| **MembersToInclude** | Write | MSFT_SPWebPolicyPermissions[] | List of all accounts that must be in the Web Policy group | |
 | **SetCacheAccountsPolicy** | Write | Boolean | Include the Cache Accounts in the policy or not | |
 
 ### MSFT_SPWebPolicyPermissions
@@ -17,9 +15,9 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Username** | Required | String | Name of the account | |
-| **PermissionLevel** | Write | StringArray[] | Permission level of the account | `Deny All`, `Deny Write`, `Full Read`, `Full Control` |
-| **IdentityType** | Write | String | Identity type for this entry, either claims or native. If not specified it will default to whatever mode the web application is in. | `Claims`, `Native` |
 | **ActAsSystemAccount** | Write | Boolean | Specifies if the account is allowed to act as a system account | |
+| **IdentityType** | Write | String | Identity type for this entry, either claims or native. If not specified it will default to whatever mode the web application is in. | `Claims`, `Native` |
+| **PermissionLevel** | Write | StringArray[] | Permission level of the account | `Deny All`, `Deny Write`, `Full Read`, `Full Control` |
 
 ## Description
 
@@ -132,4 +130,5 @@ Configuration Example
     }
 }
 ```
+
 

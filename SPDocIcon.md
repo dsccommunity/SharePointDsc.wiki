@@ -1,14 +1,12 @@
-# SPDocIcon
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **FileType** | Key | String | Specifies the file type to configure the docicon for | |
-| **IconFile** | Write | String | Specifies the full path to the image file for the file type | |
 | **EditText** | Write | String | Specifies the edit text for the file type | |
-| **OpenControl** | Write | String | Specifies the Open Control command for the file type | |
 | **Ensure** | Write | String | Present to configure the file type. Absent is remove the file type | `Present`, `Absent` |
+| **IconFile** | Write | String | Specifies the full path to the image file for the file type | |
+| **OpenControl** | Write | String | Specifies the Open Control command for the file type | |
 
 ## Description
 
@@ -92,4 +90,5 @@ Configuration Example
     }
 }
 ```
+
 

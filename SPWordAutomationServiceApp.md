@@ -1,30 +1,28 @@
-# SPWordAutomationServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | THe name of the service application | |
-| **Ensure** | Write | String | Present to ensure the app exists, absent to ensure that it does not | `Present`, `Absent` |
+| **AddToDefault** | Write | Boolean | Should the service application be added to the default proxy group? | |
 | **ApplicationPool** | Write | String | The name of the application pool to run the service app in | |
+| **ConversionProcesses** | Write | UInt32 | How many conversion processes can be run at once | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the server that will host the database | |
-| **SupportedFileFormats** | Write | StringArray[] | The list of supported file types | `docx`, `doc`, `mht`, `rtf`, `xml` |
-| **DisableEmbeddedFonts** | Write | Boolean | Should embedded fonts be disabled | |
-| **MaximumMemoryUsage** | Write | UInt32 | What is the maximum amount of memory the service app should use (in MB) | |
-| **RecycleThreshold** | Write | UInt32 | What is the recycle threshold for this service app | |
 | **DisableBinaryFileScan** | Write | Boolean | Should binary file scans be disabled | |
-| **ConversionProcesses** | Write | UInt32 | How many conversion processes can be run at once | |
+| **DisableEmbeddedFonts** | Write | Boolean | Should embedded fonts be disabled | |
+| **Ensure** | Write | String | Present to ensure the app exists, absent to ensure that it does not | `Present`, `Absent` |
 | **JobConversionFrequency** | Write | UInt32 | How frequently should new jobs be started from the queue (in minutes) | |
-| **NumberOfConversionsPerProcess** | Write | UInt32 | How many document conversions should be included in a single process | |
-| **TimeBeforeConversionIsMonitored** | Write | UInt32 | How long can a conversion be run before it becomes monitored | |
-| **MaximumConversionAttempts** | Write | UInt32 | What is the maximum number of attempts to convert a document | |
-| **MaximumSyncConversionRequests** | Write | UInt32 | What is the maximum number of sync conversion requests for the service app | |
 | **KeepAliveTimeout** | Write | UInt32 | How long is the keep alive timeout set to for the service app | |
+| **MaximumConversionAttempts** | Write | UInt32 | What is the maximum number of attempts to convert a document | |
 | **MaximumConversionTime** | Write | UInt32 | What is the maximum time in seconds for a document conversion to be allowed to run | |
-| **AddToDefault** | Write | Boolean | Should the service application be added to the default proxy group? | |
+| **MaximumMemoryUsage** | Write | UInt32 | What is the maximum amount of memory the service app should use (in MB) | |
+| **MaximumSyncConversionRequests** | Write | UInt32 | What is the maximum number of sync conversion requests for the service app | |
+| **NumberOfConversionsPerProcess** | Write | UInt32 | How many document conversions should be included in a single process | |
+| **RecycleThreshold** | Write | UInt32 | What is the recycle threshold for this service app | |
+| **SupportedFileFormats** | Write | StringArray[] | The list of supported file types | `docx`, `doc`, `mht`, `rtf`, `xml` |
+| **TimeBeforeConversionIsMonitored** | Write | UInt32 | How long can a conversion be run before it becomes monitored | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -174,4 +172,5 @@ Configuration Example
     }
 }
 ```
+
 

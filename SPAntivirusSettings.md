@@ -1,16 +1,14 @@
-# SPAntivirusSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
-| **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded | |
-| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload | |
 | **AllowDownloadInfected** | Write | Boolean | Should documents that are infected be allowed to be downloaded | |
 | **AttemptToClean** | Write | Boolean | Should infected documents be handed to the AV engine to attempt cleaning | |
-| **TimeoutDuration** | Write | UInt16 | What is the timeout for an AV scan in seconds | |
 | **NumberOfThreads** | Write | UInt16 | How many concurrent threads should the AV engine be able to run on a server | |
+| **ScanOnDownload** | Write | Boolean | Should documents be scanned before being downloaded | |
+| **ScanOnUpload** | Write | Boolean | Should documents be scanned on upload | |
+| **TimeoutDuration** | Write | UInt16 | What is the timeout for an AV scan in seconds | |
 
 ## Description
 
@@ -57,4 +55,5 @@ Configuration Example
     }
 }
 ```
+
 

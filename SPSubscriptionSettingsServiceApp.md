@@ -1,16 +1,14 @@
-# SPSubscriptionSettingsServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the subscription settings service app | |
 | **ApplicationPool** | Required | String | The name of the application pool the service app runs in | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | The name of the database for the service app | |
 | **DatabaseServer** | Write | String | The name of the database server | |
 | **Ensure** | Write | String | Present if the service app should exist, absent if it should not | `Present`, `Absent` |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -95,4 +93,5 @@ Configuration Example
     }
 }
 ```
+
 

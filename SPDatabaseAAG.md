@@ -1,13 +1,11 @@
-# SPDatabaseAAG
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **DatabaseName** | Key | String | The name of the database to put in the AlwaysOn group | |
 | **AGName** | Required | String | Name of the AlwaysOn group on the SQL server - this must already exist | |
-| **FileShare** | Write | String | The fileshare to use for the SQL backup when adding to the group | |
 | **Ensure** | Write | String | Present if the database should be in this AlwaysOn group, or Absent if it should not be in the group | `Present`, `Absent` |
+| **FileShare** | Write | String | The fileshare to use for the SQL backup when adding to the group | |
 
 ## Description
 
@@ -132,4 +130,5 @@ Configuration Example
     }
 }
 ```
+
 

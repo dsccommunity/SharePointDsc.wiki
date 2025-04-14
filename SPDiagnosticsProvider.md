@@ -1,14 +1,12 @@
-# SPDiagnosticsProvider
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the Diagnostics Provider to configure | |
-| **Retention** | Write | UInt16 | Sets the retention period in days | |
-| **MaxTotalSizeInBytes** | Write | UInt64 | Sets the maximum retention size in bytes | |
 | **Enabled** | Write | Boolean | True enables the Diagnostics Provider | |
 | **Ensure** | Write | String | Present to configure the diagnostics provider | `Present`, `Absent` |
+| **MaxTotalSizeInBytes** | Write | UInt64 | Sets the maximum retention size in bytes | |
+| **Retention** | Write | UInt16 | Sets the retention period in days | |
 
 ## Description
 
@@ -56,4 +54,5 @@ Configuration Example
     }
 }
 ```
+
 

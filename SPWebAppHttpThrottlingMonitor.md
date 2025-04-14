@@ -1,5 +1,3 @@
-# SPWebAppHttpThrottlingMonitor
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,10 +5,10 @@
 | **WebAppUrl** | Key | String | The URL of the web app to set the throttling monitor for | |
 | **Category** | Required | String | Specifies the name of the performance counter category | |
 | **Counter** | Required | String | Specifies the name of the performance counter | |
-| **HealthScoreBuckets** | Write | UInt32Array[] | Specifies bucket ranges to use in determining the calculation of the server Health Score for this counter | |
 | **CounterInstance** | Write | String | Specifies the instance of the performance counter | |
-| **IsDescending** | Write | Boolean | Specifies that this counter is interpreted in descending order | |
 | **Ensure** | Write | String | Present if the throttling monitor should exist, absent if it should not | `Present`, `Absent` |
+| **HealthScoreBuckets** | Write | UInt32Array[] | Specifies bucket ranges to use in determining the calculation of the server Health Score for this counter | |
+| **IsDescending** | Write | Boolean | Specifies that this counter is interpreted in descending order | |
 
 ## Description
 
@@ -97,4 +95,5 @@ Configuration Example
     }
 }
 ```
+
 

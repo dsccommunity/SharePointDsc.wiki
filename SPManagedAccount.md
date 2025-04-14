@@ -1,5 +1,3 @@
-# SPManagedAccount
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,9 +5,9 @@
 | **AccountName** | Key | String | The username of the account | |
 | **Account** | Write | PSCredential | The credential with password of the account | |
 | **EmailNotification** | Write | UInt32 | How many days before a password change should an email be sent | |
+| **Ensure** | Write | String | Present ensures managed account exists, absent ensures it is removed | `Present`, `Absent` |
 | **PreExpireDays** | Write | UInt32 | How many days before a password expires should it be changed | |
 | **Schedule** | Write | String | What is the schedule for the password reset | |
-| **Ensure** | Write | String | Present ensures managed account exists, absent ensures it is removed | `Present`, `Absent` |
 
 ## Description
 
@@ -99,4 +97,5 @@ Configuration Example
     }
 }
 ```
+
 

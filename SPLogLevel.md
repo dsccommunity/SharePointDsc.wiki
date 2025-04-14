@@ -1,5 +1,3 @@
-# SPLogLevel
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -15,8 +13,8 @@
 | --- | --- | --- | --- | --- |
 | **Area** | Key | String | Log Item Area | |
 | **Name** | Key | String | Log Item Name | |
-| **TraceLevel** | Write | String | Minimum severity to capture in the trace logs  | `None`, `Unexpected`, `Monitorable`, `High`, `Medium`, `Verbose`, `VerboseEx`, `Default` |
 | **EventLevel** | Write | String | Minimum severity to capture in the event logs | `None`, `ErrorCritical`, `Error`, `Warning`, `Information`, `Verbose`, `Default` |
+| **TraceLevel** | Write | String | Minimum severity to capture in the trace logs  | `None`, `Unexpected`, `Monitorable`, `High`, `Medium`, `Verbose`, `VerboseEx`, `Default` |
 
 ## Description
 
@@ -149,4 +147,5 @@ Configuration Example
     }
 }
 ```
+
 

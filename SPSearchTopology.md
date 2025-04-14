@@ -1,17 +1,15 @@
-# SPSearchTopology
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **ServiceAppName** | Key | String | The name of the search service application for this topology | |
 | **Admin** | Required | StringArray[] | A list of servers that will run the admin component | |
-| **Crawler** | Required | StringArray[] | A list of servers that will run the crawler component | |
-| **ContentProcessing** | Required | StringArray[] | A list of servers that will run the content processing component | |
 | **AnalyticsProcessing** | Required | StringArray[] | A list of servers that will run the analytics processing component | |
-| **QueryProcessing** | Required | StringArray[] | A list of servers that will run the query processing component | |
-| **IndexPartition** | Required | StringArray[] | A list of servers that will host the first (0) index partition | |
+| **ContentProcessing** | Required | StringArray[] | A list of servers that will run the content processing component | |
+| **Crawler** | Required | StringArray[] | A list of servers that will run the crawler component | |
 | **FirstPartitionDirectory** | Required | String | The local directory servers will use to store the first index partition | |
+| **IndexPartition** | Required | StringArray[] | A list of servers that will host the first (0) index partition | |
+| **QueryProcessing** | Required | StringArray[] | A list of servers that will run the query processing component | |
 
 ## Description
 
@@ -76,4 +74,5 @@ Configuration Example
     }
 }
 ```
+
 

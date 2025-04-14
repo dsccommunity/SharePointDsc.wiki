@@ -1,20 +1,18 @@
-# SPWeb
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Url** | Key | String | The URL of the web | |
-| **Ensure** | Write | String | Present if the web should exist or Absent if it should be removed | `Present`, `Absent` |
+| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
+| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
 | **Description** | Write | String | The description to apply to the web | |
-| **Name** | Write | String | The Name of the web | |
+| **Ensure** | Write | String | Present if the web should exist or Absent if it should be removed | `Present`, `Absent` |
 | **Language** | Write | UInt32 | The Lanhuage (LCID) of the web | |
+| **Name** | Write | String | The Name of the web | |
+| **RequestAccessEmail** | Write | String | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. | |
 | **Template** | Write | String | The WebTemplate to use to create the web | |
 | **UniquePermissions** | Write | Boolean | True if the web should have unique permissions, otherwise false. | |
 | **UseParentTopNav** | Write | Boolean | True if the web should use the parent nav bar, otherwise false. | |
-| **AddToQuickLaunch** | Write | Boolean | True if the web should be in the quick launch of the parent web, otherwise false. | |
-| **AddToTopNav** | Write | Boolean | True if the web should be added to the top nav bar of the parent web, otherwise false. | |
-| **RequestAccessEmail** | Write | String | The e-mail address to which requests for access are sent. Set to emtpy string to disable access requests. | |
 
 ## Description
 
@@ -143,4 +141,5 @@ Configuration Example
     }
 }
 ```
+
 

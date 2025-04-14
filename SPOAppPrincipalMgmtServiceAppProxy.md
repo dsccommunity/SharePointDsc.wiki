@@ -1,12 +1,10 @@
-# SPOAppPrincipalMgmtServiceAppProxy
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the SPO application principal management service application proxy | |
-| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 | **OnlineTenantUri** | Required | String | URL to SharePoint Online Tenant | |
+| **Ensure** | Write | String | Present ensures service app proxy exists, absent ensures it is removed | `Present`, `Absent` |
 
 ## Description
 
@@ -54,4 +52,5 @@ Configuration Example
     }
 }
 ```
+
 

@@ -1,5 +1,3 @@
-# SPServiceAppProxyGroup
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -7,8 +5,8 @@
 | **Name** | Key | String | Name of the Proxy Group to create | |
 | **Ensure** | Write | String | Present creates the proxy group if it does not already exist, Absent will delete the proxy group if it exists | `Present`, `Absent` |
 | **ServiceAppProxies** | Write | StringArray[] | List of service application proxies that belong in this proxy group, all others will be removed | |
-| **ServiceAppProxiesToInclude** | Write | StringArray[] | List of service application proxies to add to this proxy group, existing proxies will remain | |
 | **ServiceAppProxiesToExclude** | Write | StringArray[] | List of service application proxies to remove from this proxy grop, all others will remain | |
+| **ServiceAppProxiesToInclude** | Write | StringArray[] | List of service application proxies to add to this proxy group, existing proxies will remain | |
 
 ## Description
 
@@ -74,4 +72,5 @@ Configuration Example
     }
 }
 ```
+
 

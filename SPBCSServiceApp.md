@@ -1,17 +1,15 @@
-# SPBCSServiceApp
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the BCS service app | |
-| **ProxyName** | Write | String | The name of the BCS service application proxy | |
 | **ApplicationPool** | Required | String | The application pool it should run in | |
+| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 | **DatabaseName** | Write | String | Name of the database to create for the service app | |
 | **DatabaseServer** | Write | String | Name of the database server to host the database on | |
 | **Ensure** | Write | String | Present ensures service app exists, absent ensures it is removed | `Present`, `Absent` |
+| **ProxyName** | Write | String | The name of the BCS service application proxy | |
 | **UseSQLAuthentication** | Write | Boolean | Should SQL Server authentication be used to connect to the database? | |
-| **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL credentials to use to connect to the instance | |
 
 ## Description
 
@@ -97,4 +95,5 @@ Configuration Example
     }
 }
 ```
+
 

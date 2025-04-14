@@ -1,20 +1,18 @@
-# SPWebAppAuthentication
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
-| **Default** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Default zone. | |
-| **Intranet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Intranet zone. | |
-| **Internet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Internet zone. | |
-| **Extranet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Extranet zone. | |
 | **Custom** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Custom zone. | |
-| **DefaultSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Default zone. | |
-| **IntranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Intranet zone. | |
-| **InternetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Internet zone. | |
-| **ExtranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Extranet zone. | |
 | **CustomSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Custom zone. | |
+| **Default** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Default zone. | |
+| **DefaultSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Default zone. | |
+| **Extranet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Extranet zone. | |
+| **ExtranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Extranet zone. | |
+| **Internet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Internet zone. | |
+| **InternetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Internet zone. | |
+| **Intranet** | Write | MSFT_SPWebAppAuthenticationMode[] | Specifies the authentication for the Intranet zone. | |
+| **IntranetSettings** | Write | MSFT_SPWebAppZoneSettings | Specifies the zone settings for the Intranet zone. | |
 
 ### MSFT_SPWebAppAuthenticationMode
 
@@ -23,11 +21,11 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **AuthenticationMethod** | Required | String | Specifies the used authentication method | `Classic`, `WindowsAuthentication`, `FBA`, `Federated` |
-| **WindowsAuthMethod** | Write | String | Method of Windows authentication (NTLM or Kerberos, only for Windows Authentication) | `NTLM`, `Kerberos` |
-| **UseBasicAuth** | Write | Boolean | Use Basic Authentication (only for Windows Authentication) | |
 | **AuthenticationProvider** | Write | String | Name of the TrustedIdentityTokenIssuer (only for Federated) | |
 | **MembershipProvider** | Write | String | Name of Membership Provider (only for FBA) | |
 | **RoleProvider** | Write | String | Name of the Role Manager (only for FBA) | |
+| **UseBasicAuth** | Write | Boolean | Use Basic Authentication (only for Windows Authentication) | |
+| **WindowsAuthMethod** | Write | String | Method of Windows authentication (NTLM or Kerberos, only for Windows Authentication) | `NTLM`, `Kerberos` |
 
 ### MSFT_SPWebAppZoneSettings
 
@@ -328,4 +326,5 @@ Configuration Example
     }
 }
 ```
+
 

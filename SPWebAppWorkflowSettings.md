@@ -1,13 +1,11 @@
-# SPWebAppWorkflowSettings
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **WebAppUrl** | Key | String | The URL of the web application | |
+| **EmailToNoPermissionWorkflowParticipantsEnable** | Write | Boolean | Are documents sent via email to external participants of workflow | |
 | **ExternalWorkflowParticipantsEnabled** | Write | Boolean | Are external workflow participants enabled in the web app | |
 | **UserDefinedWorkflowsEnabled** | Write | Boolean | Are user defined workflows enabled in this web app | |
-| **EmailToNoPermissionWorkflowParticipantsEnable** | Write | Boolean | Are documents sent via email to external participants of workflow | |
 
 ## Description
 
@@ -52,4 +50,5 @@ Configuration Example
     }
 }
 ```
+
 

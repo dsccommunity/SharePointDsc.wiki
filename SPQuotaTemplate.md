@@ -1,15 +1,13 @@
-# SPQuotaTemplate
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | The name of the quota template | |
+| **Ensure** | Write | String | Present to create this template, absent to ensure it does not exist | `Present`, `Absent` |
+| **MaximumUsagePointsSolutions** | Write | UInt32 | The maximum number of performance points for sandbox solutions for this template | |
 | **StorageMaxInMB** | Write | UInt32 | The maximum storage for sites of this template in MB | |
 | **StorageWarningInMB** | Write | UInt32 | The amount of storage for sites of this template that triggers a warning | |
-| **MaximumUsagePointsSolutions** | Write | UInt32 | The maximum number of performance points for sandbox solutions for this template | |
 | **WarningUsagePointsSolutions** | Write | UInt32 | The warning number of performance points for sandbox solutions for this template | |
-| **Ensure** | Write | String | Present to create this template, absent to ensure it does not exist | `Present`, `Absent` |
 
 ## Description
 
@@ -57,4 +55,5 @@ Configuration Example
     }
 }
 ```
+
 

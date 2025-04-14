@@ -1,19 +1,17 @@
-# SPSecurityTokenServiceConfig
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **Name** | Required | String | The name of the security token service | |
+| **AllowMetadataOverHttp** | Write | Boolean | True set the security token service to allow metadata exchange over HTTP | |
+| **AllowOAuthOverHttp** | Write | Boolean | True set the security token service to allow OAuth over HTTP | |
+| **Ensure** | Write | String | Present ensures the configurations are applied | `Present`, `Absent` |
+| **FormsTokenLifetime** | Write | UInt32 | Timespan in minutes to set FormsTokenLifetime | |
+| **LogonTokenCacheExpirationWindow** | Write | UInt32 | Timespan in minutes to set LogonTokenCacheExpirationWindow | |
 | **NameIdentifier** | Write | String | The identifier for the security token service | |
 | **UseSessionCookies** | Write | Boolean | True set the security token service to use cookies | |
-| **AllowOAuthOverHttp** | Write | Boolean | True set the security token service to allow OAuth over HTTP | |
-| **AllowMetadataOverHttp** | Write | Boolean | True set the security token service to allow metadata exchange over HTTP | |
-| **FormsTokenLifetime** | Write | UInt32 | Timespan in minutes to set FormsTokenLifetime | |
 | **WindowsTokenLifetime** | Write | UInt32 | Timespan in minutes to set WindowsTokenLifetime | |
-| **LogonTokenCacheExpirationWindow** | Write | UInt32 | Timespan in minutes to set LogonTokenCacheExpirationWindow | |
-| **Ensure** | Write | String | Present ensures the configurations are applied | `Present`, `Absent` |
 
 ## Description
 
@@ -64,4 +62,5 @@ Configuration Example
     }
 }
 ```
+
 
