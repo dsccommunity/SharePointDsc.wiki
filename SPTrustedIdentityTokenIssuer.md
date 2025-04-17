@@ -6,18 +6,19 @@
 | **ClaimsMappings** | Required | MSFT_SPClaimTypeMapping[] | Array of MSFT_SPClaimTypeMapping to use with cmdlet New-SPClaimTypeMapping | |
 | **Description** | Required | String | Description of the SPTrustedIdentityTokenIssuer | |
 | **IdentifierClaim** | Required | String | Identity claim type that uniquely identifies the user | |
-| **AuthorizationEndPointUri** | Write | String | Required for OIDC trust: specify the sign-in URL of the issuer | |
+| **AuthorizationEndPointUri** | Write | String | Specific to OIDC: specify the sign-in URL of the issuer | |
 | **ClaimProviderName** | Write | String | Name of a claims provider to set with this SPTrustedIdentityTokenIssuer | |
-| **DefaultClientIdentifier** | Write | String | Required for OIDC trust: specify the client identifier of the issuer | |
+| **DefaultClientIdentifier** | Write | String | Specific to OIDC: specify the client identifier of the issuer | |
 | **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
-| **ProviderSignOutUri** | Write | String | Sign-out URL | |
-| **Realm** | Write | String | Default Realm that is passed to identity provider | |
-| **RegisteredIssuerName** | Write | String | Required for OIDC trust: Specify the identity of the issuer | |
+| **MetadataEndPoint** | Write | String | Uri of the metadata endpoint of the identity provider | |
+| **ProviderSignOutUri** | Write | String | Specific to SAML: Sign-out URL | |
+| **Realm** | Write | String | Specific to SAML: Default Realm that is passed to identity provider | |
+| **RegisteredIssuerName** | Write | String | Specify the identity of the issuer | |
 | **SigningCertificateFilePath** | Write | String | Specify the file path to the signing certificate if it is not stored in the local certificate store already | |
 | **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
-| **SignInUrl** | Write | String | URL of the identity provider where user is redirected to for authentication | |
-| **SignOutUrl** | Write | String | Required for OIDC trust: specify the sign-out URL of the issuer | |
-| **UseWReplyParameter** | Write | Boolean | WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
+| **SignInUrl** | Write | String | Specific to SAML: URL of the identity provider where user is redirected to for authentication | |
+| **SignOutUrl** | Write | String | Specific to OIDC: specify the sign-out URL of the issuer | |
+| **UseWReplyParameter** | Write | Boolean | Specific to SAML: WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
 
 ### MSFT_SPClaimTypeMapping
 
@@ -58,8 +59,9 @@ certiificate store because SharePoint does not accept it.
 The SigningCertificateFilePath must be the file path to the public key of
 the signing certificate.
 
-For an OIDC trust, the specific mandatory parameters are RegisteredIssuerName, 
-AuthorizationEndPointUri, DefaultClientIdentifier and SignOutUrl.
+For an OIDC trust, the specific mandatory parameters are either 
+MetadataEndPoint, or parameters AuthorizationEndPointUri, 
+RegisteredIssuerName, DefaultClientIdentifier and SignOutUrl.
 
 The ClaimsMappings property is an array of MSFT_SPClaimTypeMapping to use
 with cmdlet New-SPClaimTypeMapping. Each MSFT_SPClaimTypeMapping requires
@@ -80,8 +82,8 @@ parameter, the token issuer is created.
 ### Example 1
 
 
-This example deploys a trusted token issuer to the local farm, using
-a certificate in the local certificate store.
+This example deploys a trusted token issuer for SAML protocol,
+using a certificate in the local certificate store.
 
 
 ```powershell
@@ -102,25 +104,26 @@ Configuration Example
         {
             Name                         = "Contoso"
             Description                  = "Contoso"
-            Realm                        = "https://sharepoint.contoso.com"
-            SignInUrl                    = "https://adfs.contoso.com/adfs/ls/"
-            IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-            ClaimsMappings               =  @(
-                MSFT_SPClaimTypeMapping {
-                    Name              = "Email"
-                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+            Realm                        = "urn:sharepoint:spsites"
+            SigningCertificateThumbPrint = "F0D3D9D8E38C1D55A3CEF3AAD1C18AD6A90D5628"
+            SignInUrl                    = "https://adfs.contoso.local/adfs/ls/"
+            ProviderSignOutUri           = "https://adfs.contoso.local/adfs/ls/"
+            IdentifierClaim              = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+            ClaimsMappings               = @(
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "upn"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
                 }
-                MSFT_SPClaimTypeMapping {
-                    Name              = "Role"
-                    IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
-                    LocalClaimType    = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "group"
+                    IncomingClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
                 }
             )
-            SigningCertificateThumbPrint = "F0D3D9D8E38C1D55A3CEF3AAD1C18AD6A90D5628"
-            ClaimProviderName            = "LDAPCP"
-            ProviderSignOutUri           = "https://adfs.contoso.com/adfs/ls/"
+            ClaimProviderName            = "LDAPCPSE"
             Ensure                       = "Present"
-            PsDscRunAsCredential         = $SetupAccount
+            PsDscRunAsCredential         = $FarmAdminAccount
         }
     }
 }
@@ -129,8 +132,8 @@ Configuration Example
 ### Example 2
 
 
-This example deploys a trusted token issuer to the local farm, using
-a certificate in a file path.
+This example deploys a trusted token issuer for SAML protocol,
+using a certificate in a file path.
 
 
 ```powershell
@@ -151,25 +154,125 @@ Configuration Example
         {
             Name                       = "Contoso"
             Description                = "Contoso"
-            Realm                      = "https://sharepoint.contoso.com"
-            SignInUrl                  = "https://adfs.contoso.com/adfs/ls/"
-            IdentifierClaim            = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-            ClaimsMappings             =  @(
-                MSFT_SPClaimTypeMapping {
-                    Name              = "Email"
-                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+            Realm                      = "urn:sharepoint:spsites"
+            SigningCertificateFilePath = "F:\Data\DSC\AdfsSigningCertificate.cer"
+            SignInUrl                  = "https://adfs.contoso.local/adfs/ls/"
+            ProviderSignOutUri         = "https://adfs.contoso.local/adfs/ls/"
+            IdentifierClaim            = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+            ClaimsMappings             = @(
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "upn"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
                 }
-                MSFT_SPClaimTypeMapping {
-                    Name              = "Role"
-                    IncomingClaimType = "http://schemas.xmlsoap.org/ExternalSTSGroupType"
-                    LocalClaimType    = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "group"
+                    IncomingClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
                 }
             )
-            SigningCertificateFilePath = "F:\Data\DSC\FakeSigning.cer"
-            ClaimProviderName          = "LDAPCP"
-            ProviderSignOutUri         = "https://adfs.contoso.com/adfs/ls/"
+            ClaimProviderName          = "LDAPCPSE"
             Ensure                     = "Present"
-            PsDscRunAsCredential       = $SetupAccount
+            PsDscRunAsCredential       = $FarmAdminAccount
+        }
+    }
+}
+```
+
+### Example 3
+
+
+This example deploys a trusted token issuer for OIDC protocol,
+using a MetadataEndPoint.
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPTrustedIdentityTokenIssuer SampleSPTrust
+        {
+            Name                    = "Contoso"
+            Description             = "Contoso"
+            DefaultClientIdentifier = "11111111-1111-1111-1111-111111111111"
+            MetadataEndPoint        = "https://adfs.contoso.local/adfs/.well-known/openid-configuration"
+            IdentifierClaim         = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+            ClaimsMappings          = @(
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "upn"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+                }
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "group"
+                    IncomingClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                }
+            )
+            ClaimProviderName       = "LDAPCPSE"
+            Ensure                  = "Present"
+            PsDscRunAsCredential    = $FarmAdminAccount
+        }
+    }
+}
+```
+
+### Example 4
+
+
+This example deploys a trusted token issuer for OIDC protocol,
+using manually specified parameters.
+
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $SetupAccount
+    )
+
+    Import-DscResource -ModuleName SharePointDsc
+
+    node localhost
+    {
+        SPTrustedIdentityTokenIssuer SampleSPTrust
+        {
+            Name                       = "Contoso"
+            Description                = "Contoso"
+            DefaultClientIdentifier    = "11111111-1111-1111-1111-111111111111"
+            RegisteredIssuerName       = "https://adfs.contoso.local/adfs"
+            AuthorizationEndPointUri   = "https://adfs.contoso.local/adfs/oauth2/authorize"
+            SignOutUrl                 = "https://adfs.contoso.local/adfs/oauth2/logout"
+            SigningCertificateFilePath = "$SetupPath\Certificates\ADFS Signing.cer"
+            IdentifierClaim            = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+            ClaimsMappings             = @(
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "upn"
+                    IncomingClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"
+                }
+                MSFT_SPClaimTypeMapping
+                {
+                    Name              = "group"
+                    IncomingClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                }
+            )
+            ClaimProviderName          = "LDAPCPSE"
+            Ensure                     = "Present"
+            PsDscRunAsCredential       = $FarmAdminAccount
         }
     }
 }
