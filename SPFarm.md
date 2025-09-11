@@ -13,7 +13,9 @@
 | **CentralAdministrationAuth** | Write | String | The authentication provider of the CentralAdministration web application | `NTLM`, `Kerberos` |
 | **CentralAdministrationPort** | Write | UInt32 | What port will Central Admin be provisioned to - default is 9999 | |
 | **CentralAdministrationUrl** | Write | String | Vanity URL for Central Administration | |
+| **DatabaseConnectionEncryption** | Write | String | SharePoint Subscription Edition 25H1 and later - Specifies whether TLS encryption is used for the connection between SharePoint and the database. | `Mandatory`, `Optional`, `Strict` |
 | **DatabaseCredentials** | Write | PSCredential | If using SQL authentication, the SQL login to use to connect to the instance | |
+| **DatabaseServerCertificateHostName** | Write | String | SharePoint Subscription Edition 25H1 and later - Sets the host name to use when validating the server certificate for the connection. | |
 | **DeveloperDashboard** | Write | String | Specifies the state of the Developer Dashboard ('OnDemand' is SP2013 only) | `Off`, `On`, `OnDemand` |
 | **Ensure** | Write | String | Present to create/join the farm. Absent is currently not supported | `Present`, `Absent` |
 | **ServerRole** | Write | String | SharePoint 2016 & 2019 only - the MinRole role to enroll this server as | `Application`, `ApplicationWithSearch`, `Custom`, `DistributedCache`, `Search`, `SingleServerFarm`, `WebFrontEnd`, `WebFrontEndWithDistributedCache` |

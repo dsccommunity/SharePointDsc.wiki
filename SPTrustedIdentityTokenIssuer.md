@@ -11,6 +11,7 @@
 | **DefaultClientIdentifier** | Write | String | Specific to OIDC: specify the client identifier of the issuer | |
 | **Ensure** | Write | String | Present if the SPTrustedIdentityTokenIssuer should be created, or Absent if it should be removed | `Present`, `Absent` |
 | **MetadataEndPoint** | Write | String | Uri of the metadata endpoint of the identity provider | |
+| **OidcScope** | Write | String | Specific to OIDC: specify the list of scopes (space separated) sent to the identity provider during the sign-in | |
 | **ProviderSignOutUri** | Write | String | Specific to SAML: Sign-out URL | |
 | **Realm** | Write | String | Specific to SAML: Default Realm that is passed to identity provider | |
 | **RegisteredIssuerName** | Write | String | Specify the identity of the issuer | |
@@ -18,6 +19,7 @@
 | **SigningCertificateThumbprint** | Write | String | Specify the thumbprint of the signing certificate, which must be located in certificate store LocalMachine\My | |
 | **SignInUrl** | Write | String | Specific to SAML: URL of the identity provider where user is redirected to for authentication | |
 | **SignOutUrl** | Write | String | Specific to OIDC: specify the sign-out URL of the issuer | |
+| **UseStateToRedirect** | Write | Boolean | Specific to OIDC: Instruct SharePoint to redirect users upon successful sign-in using the state parameter | |
 | **UseWReplyParameter** | Write | Boolean | Specific to SAML: WReply parameter allows SharePoint to specify the return URL to the 3rd party STS upon successful authentication | |
 
 ### MSFT_SPClaimTypeMapping
